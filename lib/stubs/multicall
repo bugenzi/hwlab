@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# Stands in for a multi-call binary such as kmod, which is modprobe, lsmod and
+# modinfo by name: recorded names go to their stub, the rest to the real binary.
+
+name=${0##*/}
+
+if [[ -x @STAGE@/bin/$name ]]; then
+  exec "@STAGE@/bin/$name" "$@"
+else
+  exec -a "$name" "@REAL@" "$@"
+fi

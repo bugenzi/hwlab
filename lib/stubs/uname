@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# The host's uname, reporting the profile's architecture. Bound over
+# /usr/bin/uname, because Omarchy's detectors call that path with a clean environment.
+
+set -o pipefail
+"@STAGE@/uname.real" "$@" | sed 's/\b@HOST@\b/@ARCH@/g'

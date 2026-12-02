@@ -1,0 +1,45 @@
+#!/bin/bash
+
+# hwlab:summary=Run a shell or command as if on a laptop
+
+set -euo pipefail
+source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../lib/hwlab.sh"
+source "$HWLAB_ROOT/lib/stage.sh"
+
+usage() {
+  cat <<USAGE
+Usage: hwlab run <profile> [--omarchy DIR] [--report] [--keep] [-- command...]
+
+Starts an interactive shell, or runs the command, where /sys and /proc report the
+laptop. --omarchy puts that Omarchy tree first on PATH, --report lists what the
+command would have run and changed, --keep leaves the run's files in place.
+USAGE
+}
+
+omarchy="" report=0 keep=0 profile=""
+while (( $# )); do
+  case $1 in
+    --omarchy) omarchy=$(hwlab_omarchy "$2"); shift ;;
+    --report) report=1 ;;
+    --keep) keep=1 ;;
+    -h | --help) usage; exit 0 ;;
+    --) shift; break ;;
+    *) profile=$1 ;;
+  esac
+  shift
+done
+if [[ -z $profile ]]; then
+  usage >&2
+  exit 1
+fi
+profile=$(hwlab_profile "$profile")
+(( $# )) || set -- bash --norc -i
+
+hwlab_stage_begin "$profile" "$keep"
+
+status=0
+HWLAB_PS1="[hwlab:$(basename "$profile" .json)] \w # " hwlab_sandbox "$omarchy" "$@" || status=$?
+if (( report )); then
+  hwlab_result "$profile" "$status" | hwlab_report
+fi
+exit "$status"

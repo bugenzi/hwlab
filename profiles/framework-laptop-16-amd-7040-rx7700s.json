@@ -1,0 +1,529 @@
+{
+  "title": "Framework Laptop 16 (AMD Ryzen 7040, Radeon RX 7700S module)",
+  "source": "DMI and PCI from linux-hardware.org probe of computer FD513BE0870B (github.com/linuxhw/DMI and linuxhw/LsPCI, Notebook/Framework/Laptop/Laptop 16, NixOS 24.11, kernel 6.11.7). Power supplies, lid and input names filled in by hand (not in the probe): Framework's BAT1/ACAD naming, the keyboard module and PIXA3854 touchpad names from Framework 16 kernel logs.",
+  "arch": "x86_64",
+  "dmi": {
+    "bios_date": "03/27/2024",
+    "bios_release": "3.3",
+    "bios_vendor": "INSYDE Corp.",
+    "bios_version": "03.03",
+    "board_name": "FRANMZCP07",
+    "board_vendor": "Framework",
+    "board_version": "A7",
+    "chassis_type": "10",
+    "chassis_vendor": "Framework",
+    "chassis_version": "AG",
+    "product_family": "16in Laptop",
+    "product_name": "Laptop 16 (AMD Ryzen 7040 Series)",
+    "product_sku": "FRAGACCP0G",
+    "product_version": "AG",
+    "sys_vendor": "Framework"
+  },
+  "pci": [
+    {
+      "slot": "0000:00:00.0",
+      "vendor": "0x1022",
+      "device": "0x14e8",
+      "class": "0x060000",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "00:00.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14e8]"
+    },
+    {
+      "slot": "0000:00:00.2",
+      "vendor": "0x1022",
+      "device": "0x14e9",
+      "class": "0x080600",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "00:00.2 IOMMU [0806]: Advanced Micro Devices, Inc. [AMD] Device [1022:14e9]"
+    },
+    {
+      "slot": "0000:00:01.0",
+      "vendor": "0x1022",
+      "device": "0x14ea",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:01.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ea]"
+    },
+    {
+      "slot": "0000:00:01.1",
+      "vendor": "0x1022",
+      "device": "0x14ed",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1022",
+      "subsystem_device": "0x1453",
+      "revision": "0x00",
+      "lspci": "00:01.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ed]"
+    },
+    {
+      "slot": "0000:00:01.2",
+      "vendor": "0x1022",
+      "device": "0x14ed",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1022",
+      "subsystem_device": "0x1453",
+      "revision": "0x00",
+      "lspci": "00:01.2 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ed]"
+    },
+    {
+      "slot": "0000:00:02.0",
+      "vendor": "0x1022",
+      "device": "0x14ea",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:02.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ea]"
+    },
+    {
+      "slot": "0000:00:02.2",
+      "vendor": "0x1022",
+      "device": "0x14ee",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1022",
+      "subsystem_device": "0x1453",
+      "revision": "0x00",
+      "lspci": "00:02.2 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ee]"
+    },
+    {
+      "slot": "0000:00:02.4",
+      "vendor": "0x1022",
+      "device": "0x14ee",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1022",
+      "subsystem_device": "0x1453",
+      "revision": "0x00",
+      "lspci": "00:02.4 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ee]"
+    },
+    {
+      "slot": "0000:00:03.0",
+      "vendor": "0x1022",
+      "device": "0x14ea",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:03.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ea]"
+    },
+    {
+      "slot": "0000:00:03.1",
+      "vendor": "0x1022",
+      "device": "0x14ef",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1022",
+      "subsystem_device": "0x1453",
+      "revision": "0x00",
+      "lspci": "00:03.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Family 19h USB4/Thunderbolt PCIe tunnel [1022:14ef]"
+    },
+    {
+      "slot": "0000:00:04.0",
+      "vendor": "0x1022",
+      "device": "0x14ea",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:04.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ea]"
+    },
+    {
+      "slot": "0000:00:04.1",
+      "vendor": "0x1022",
+      "device": "0x14ef",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1022",
+      "subsystem_device": "0x1453",
+      "revision": "0x00",
+      "lspci": "00:04.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Family 19h USB4/Thunderbolt PCIe tunnel [1022:14ef]"
+    },
+    {
+      "slot": "0000:00:08.0",
+      "vendor": "0x1022",
+      "device": "0x14ea",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:08.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ea]"
+    },
+    {
+      "slot": "0000:00:08.1",
+      "vendor": "0x1022",
+      "device": "0x14eb",
+      "class": "0x060400",
+      "subsystem_vendor": "0x0005",
+      "subsystem_device": "0xf111",
+      "revision": "0x00",
+      "lspci": "00:08.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Device [1022:14eb]"
+    },
+    {
+      "slot": "0000:00:08.2",
+      "vendor": "0x1022",
+      "device": "0x14eb",
+      "class": "0x060400",
+      "subsystem_vendor": "0x0005",
+      "subsystem_device": "0xf111",
+      "revision": "0x00",
+      "lspci": "00:08.2 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Device [1022:14eb]"
+    },
+    {
+      "slot": "0000:00:08.3",
+      "vendor": "0x1022",
+      "device": "0x14eb",
+      "class": "0x060400",
+      "subsystem_vendor": "0x0005",
+      "subsystem_device": "0xf111",
+      "revision": "0x00",
+      "lspci": "00:08.3 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Device [1022:14eb]"
+    },
+    {
+      "slot": "0000:00:14.0",
+      "vendor": "0x1022",
+      "device": "0x790b",
+      "class": "0x0c0500",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x71",
+      "lspci": "00:14.0 SMBus [0c05]: Advanced Micro Devices, Inc. [AMD] FCH SMBus Controller [1022:790b] (rev 71)"
+    },
+    {
+      "slot": "0000:00:14.3",
+      "vendor": "0x1022",
+      "device": "0x790e",
+      "class": "0x060100",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x51",
+      "lspci": "00:14.3 ISA bridge [0601]: Advanced Micro Devices, Inc. [AMD] FCH LPC Bridge [1022:790e] (rev 51)"
+    },
+    {
+      "slot": "0000:00:18.0",
+      "vendor": "0x1022",
+      "device": "0x14f0",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:18.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f0]"
+    },
+    {
+      "slot": "0000:00:18.1",
+      "vendor": "0x1022",
+      "device": "0x14f1",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:18.1 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f1]"
+    },
+    {
+      "slot": "0000:00:18.2",
+      "vendor": "0x1022",
+      "device": "0x14f2",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:18.2 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f2]"
+    },
+    {
+      "slot": "0000:00:18.3",
+      "vendor": "0x1022",
+      "device": "0x14f3",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:18.3 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f3]"
+    },
+    {
+      "slot": "0000:00:18.4",
+      "vendor": "0x1022",
+      "device": "0x14f4",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:18.4 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f4]"
+    },
+    {
+      "slot": "0000:00:18.5",
+      "vendor": "0x1022",
+      "device": "0x14f5",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:18.5 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f5]"
+    },
+    {
+      "slot": "0000:00:18.6",
+      "vendor": "0x1022",
+      "device": "0x14f6",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:18.6 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f6]"
+    },
+    {
+      "slot": "0000:00:18.7",
+      "vendor": "0x1022",
+      "device": "0x14f7",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:18.7 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Device [1022:14f7]"
+    },
+    {
+      "slot": "0000:01:00.0",
+      "vendor": "0x1002",
+      "device": "0x1478",
+      "class": "0x060400",
+      "revision": "0x12",
+      "lspci": "01:00.0 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 10 XL Upstream Port of PCI Express Switch [1002:1478] (rev 12)"
+    },
+    {
+      "slot": "0000:02:00.0",
+      "vendor": "0x1002",
+      "device": "0x1479",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1002",
+      "subsystem_device": "0x1479",
+      "revision": "0x12",
+      "lspci": "02:00.0 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 10 XL Downstream Port of PCI Express Switch [1002:1479] (rev 12)"
+    },
+    {
+      "slot": "0000:03:00.0",
+      "vendor": "0x1002",
+      "device": "0x7480",
+      "class": "0x030000",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0007",
+      "revision": "0xc1",
+      "lspci": "03:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 33 [Radeon RX 7600/7600 XT/7600M XT/7600S/7700S / PRO W7600] [1002:7480] (rev c1)"
+    },
+    {
+      "slot": "0000:03:00.1",
+      "vendor": "0x1002",
+      "device": "0xab30",
+      "class": "0x040300",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "03:00.1 Audio device [0403]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 31 HDMI/DP Audio [1002:ab30]"
+    },
+    {
+      "slot": "0000:04:00.0",
+      "vendor": "0x15b7",
+      "device": "0x5042",
+      "class": "0x010802",
+      "subsystem_vendor": "0x15b7",
+      "subsystem_device": "0x5042",
+      "revision": "0x01",
+      "lspci": "04:00.0 Non-Volatile memory controller [0108]: Sandisk Corp WD Black SN770M NVMe SSD (DRAM-less) [15b7:5042] (rev 01)"
+    },
+    {
+      "slot": "0000:05:00.0",
+      "vendor": "0x14c3",
+      "device": "0x0616",
+      "class": "0x028000",
+      "subsystem_vendor": "0x14c3",
+      "subsystem_device": "0xe616",
+      "revision": "0x00",
+      "lspci": "05:00.0 Network controller [0280]: MEDIATEK Corp. MT7922 802.11ax PCI Express Wireless Network Adapter [14c3:0616]"
+    },
+    {
+      "slot": "0000:06:00.0",
+      "vendor": "0x144d",
+      "device": "0xa80c",
+      "class": "0x010802",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xa801",
+      "revision": "0x00",
+      "lspci": "06:00.0 Non-Volatile memory controller [0108]: Samsung Electronics Co Ltd NVMe SSD Controller S4LV008[Pascal] [144d:a80c]"
+    },
+    {
+      "slot": "0000:c5:00.0",
+      "vendor": "0x1002",
+      "device": "0x15bf",
+      "class": "0x030000",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0xc2",
+      "lspci": "c5:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 [1002:15bf] (rev c2)"
+    },
+    {
+      "slot": "0000:c5:00.1",
+      "vendor": "0x1002",
+      "device": "0x1640",
+      "class": "0x040300",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "c5:00.1 Audio device [0403]: Advanced Micro Devices, Inc. [AMD/ATI] Rembrandt Radeon High Definition Audio Controller [1002:1640]"
+    },
+    {
+      "slot": "0000:c5:00.2",
+      "vendor": "0x1022",
+      "device": "0x15c7",
+      "class": "0x108000",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "c5:00.2 Encryption controller [1080]: Advanced Micro Devices, Inc. [AMD] Family 19h (Model 74h) CCP/PSP 3.0 Device [1022:15c7]"
+    },
+    {
+      "slot": "0000:c5:00.3",
+      "vendor": "0x1022",
+      "device": "0x15b9",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "c5:00.3 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Device [1022:15b9]"
+    },
+    {
+      "slot": "0000:c5:00.4",
+      "vendor": "0x1022",
+      "device": "0x15ba",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "c5:00.4 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Device [1022:15ba]"
+    },
+    {
+      "slot": "0000:c5:00.5",
+      "vendor": "0x1022",
+      "device": "0x15e2",
+      "class": "0x048000",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x63",
+      "lspci": "c5:00.5 Multimedia controller [0480]: Advanced Micro Devices, Inc. [AMD] ACP/ACP3X/ACP6x Audio Coprocessor [1022:15e2] (rev 63)"
+    },
+    {
+      "slot": "0000:c5:00.6",
+      "vendor": "0x1022",
+      "device": "0x15e3",
+      "class": "0x040300",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "c5:00.6 Audio device [0403]: Advanced Micro Devices, Inc. [AMD] Family 17h/19h HD Audio Controller [1022:15e3]"
+    },
+    {
+      "slot": "0000:c6:00.0",
+      "vendor": "0x1022",
+      "device": "0x14ec",
+      "class": "0x130000",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "c6:00.0 Non-Essential Instrumentation [1300]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ec]"
+    },
+    {
+      "slot": "0000:c6:00.1",
+      "vendor": "0x1022",
+      "device": "0x1502",
+      "class": "0x118000",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "c6:00.1 Signal processing controller [1180]: Advanced Micro Devices, Inc. [AMD] AMD IPU Device [1022:1502]"
+    },
+    {
+      "slot": "0000:c7:00.0",
+      "vendor": "0x1022",
+      "device": "0x14ec",
+      "class": "0x130000",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "c7:00.0 Non-Essential Instrumentation [1300]: Advanced Micro Devices, Inc. [AMD] Device [1022:14ec]"
+    },
+    {
+      "slot": "0000:c7:00.3",
+      "vendor": "0x1022",
+      "device": "0x15c0",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "c7:00.3 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Device [1022:15c0]"
+    },
+    {
+      "slot": "0000:c7:00.4",
+      "vendor": "0x1022",
+      "device": "0x15c1",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "c7:00.4 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Device [1022:15c1]"
+    },
+    {
+      "slot": "0000:c7:00.5",
+      "vendor": "0x1022",
+      "device": "0x1668",
+      "class": "0x0c0340",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "c7:00.5 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Pink Sardine USB4/Thunderbolt NHI controller #1 [1022:1668]"
+    },
+    {
+      "slot": "0000:c7:00.6",
+      "vendor": "0x1022",
+      "device": "0x1669",
+      "class": "0x0c0340",
+      "subsystem_vendor": "0xf111",
+      "subsystem_device": "0x0005",
+      "revision": "0x00",
+      "lspci": "c7:00.6 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Pink Sardine USB4/Thunderbolt NHI controller #2 [1022:1669]"
+    }
+  ],
+  "power_supply": {
+    "ACAD": {
+      "type": "Mains"
+    },
+    "BAT1": {
+      "type": "Battery",
+      "present": "1",
+      "scope": "System",
+      "technology": "Li-ion",
+      "manufacturer": "NVT",
+      "model_name": "FRANDBAT",
+      "energy_full_design": "85000000"
+    }
+  },
+  "lid": [
+    "LID0"
+  ],
+  "input": [
+    {
+      "name": "Lid Switch",
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+    },
+    {
+      "name": "Power Button",
+      "id": "Bus=0019 Vendor=0000 Product=0001 Version=0000"
+    },
+    {
+      "name": "Video Bus",
+      "id": "Bus=0019 Vendor=0000 Product=0006 Version=0000"
+    },
+    {
+      "name": "FRMW0004:00 32AC:0006 Wireless Radio Control",
+      "id": "Bus=0018 Vendor=32ac Product=0006 Version=0100"
+    },
+    {
+      "name": "FRMW0004:00 32AC:0006 Consumer Control",
+      "id": "Bus=0018 Vendor=32ac Product=0006 Version=0100"
+    },
+    {
+      "name": "Framework Laptop 16 Keyboard Module - ANSI Keyboard",
+      "id": "Bus=0003 Vendor=32ac Product=0012 Version=0111"
+    },
+    {
+      "name": "Framework Laptop 16 Keyboard Module - ANSI Consumer Control",
+      "id": "Bus=0003 Vendor=32ac Product=0012 Version=0111"
+    },
+    {
+      "name": "Framework Laptop 16 Keyboard Module - ANSI System Control",
+      "id": "Bus=0003 Vendor=32ac Product=0012 Version=0111"
+    },
+    {
+      "name": "PIXA3854:00 093A:0274 Mouse",
+      "id": "Bus=0018 Vendor=093a Product=0274 Version=0100"
+    },
+    {
+      "name": "PIXA3854:00 093A:0274 Touchpad",
+      "id": "Bus=0018 Vendor=093a Product=0274 Version=0100"
+    },
+    {
+      "name": "HD-Audio Generic Headphone Mic",
+      "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
+    }
+  ]
+}

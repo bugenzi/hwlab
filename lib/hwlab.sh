@@ -1,0 +1,59 @@
+# Shared by every hwlab command. Sourced, so no shebang.
+
+HWLAB_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+HWLAB_PROFILES=${HWLAB_PROFILES:-$HWLAB_ROOT/profiles}
+HWLAB_RUNS=${XDG_CACHE_HOME:-$HOME/.cache}/hwlab/runs
+
+# Commands that change the machine. Inside the sandbox they're recorded instead.
+HWLAB_RECORDED=(
+  pacman yay paru systemctl modprobe rmmod depmod dkms udevadm mkinitcpio
+  limine limine-update limine-entry-tool efibootmgr bootctl sbctl fwupdmgr
+  reboot poweroff useradd usermod groupadd gpasswd plymouth-set-default-theme rfkill iw
+  omarchy-pkg-add omarchy-pkg-aur-add omarchy-pkg-drop omarchy-pkg-present omarchy-pkg-missing
+  omarchy-boot-cmdline omarchy-boot-rebuild omarchy-notification-send
+  sudo
+)
+
+# Directories setup writes to. Each run gets a throwaway copy, and its changes are reported.
+HWLAB_WRITABLE=(/etc /usr/lib/systemd/system-sleep)
+
+# DMI fields never captured: those that name one physical unit rather than the model,
+# and firmware versions, which tell how out of date a machine is. Only Omarchy's N1x
+# setup reads a firmware version; such a profile states it by hand.
+HWLAB_PRIVATE_DMI=(
+  product_serial product_uuid board_serial chassis_serial board_asset_tag chassis_asset_tag
+  bios_version bios_date bios_release ec_firmware_release board_version chassis_version
+)
+
+hwlab_die() {
+  echo "hwlab: $*" >&2
+  exit 1
+}
+
+# Resolves a profile name, or any part of one that names a single profile, to its file.
+hwlab_profile() {
+  local name=$1 matches
+
+  if [[ -f $HWLAB_PROFILES/$name.json ]]; then
+    echo "$HWLAB_PROFILES/$name.json"
+    return
+  fi
+
+  mapfile -t matches < <(find "$HWLAB_PROFILES" -maxdepth 1 -name "*$name*.json" | sort)
+  case ${#matches[@]} in
+    1) echo "${matches[0]}" ;;
+    0) hwlab_die "no profile '$name'; see hwlab ls" ;;
+    *) hwlab_die "'$name' matches several profiles: $(basename -a -s .json "${matches[@]}" | paste -sd ' ')" ;;
+  esac
+}
+
+hwlab_title() {
+  jq -r '.title // ([.dmi.sys_vendor, (.dmi.product_version // .dmi.product_name)] | map(select(.)) | join(" "))' "$1"
+}
+
+hwlab_omarchy() {
+  local dir
+  dir=$(realpath -- "$1")
+  [[ -x $dir/bin/omarchy-hw-match ]] || hwlab_die "$dir isn't an Omarchy tree (no bin/omarchy-hw-match)"
+  echo "$dir"
+}

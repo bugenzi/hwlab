@@ -1,0 +1,461 @@
+{
+  "title": "Apple MacBookPro16,1 (16-inch, 2019, T2)",
+  "source": "DMI and lspci from linux-hardware.org probe hwid FD3CE2B826A3 (github.com/linuxhw/LsPCI and linuxhw/DMI, NixOS 24.05, kernel 6.9.8); the probe's external Thunderbolt 4 dock (0a:00.0-0c:00.0) dropped. Power supplies, lid and input names filled by hand from t2linux docs (keyboard/trackpad 05ac:0340 via apple-bce/t2bce), not captured.",
+  "arch": "x86_64",
+  "dmi": {
+    "bios_date": "04/17/2024",
+    "bios_release": "0.1",
+    "bios_vendor": "Apple Inc.",
+    "bios_version": "2022.100.22.0.0 (iBridge: 21.16.5077.0.0,0)",
+    "board_name": "Mac-E1008331FDC96864",
+    "board_vendor": "Apple Inc.",
+    "board_version": "MacBookPro16,1",
+    "chassis_type": "9",
+    "chassis_vendor": "Apple Inc.",
+    "chassis_version": "Mac-E1008331FDC96864",
+    "product_family": "MacBook Pro",
+    "product_name": "MacBookPro16,1",
+    "product_version": "1.0",
+    "sys_vendor": "Apple Inc."
+  },
+  "pci": [
+    {
+      "slot": "0000:00:00.0",
+      "vendor": "0x8086",
+      "device": "0x3e20",
+      "class": "0x060000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x0d",
+      "lspci": "00:00.0 Host bridge [0600]: Intel Corporation Device [8086:3e20] (rev 0d)"
+    },
+    {
+      "slot": "0000:00:01.0",
+      "vendor": "0x8086",
+      "device": "0x1901",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x0d",
+      "lspci": "00:01.0 PCI bridge [0604]: Intel Corporation 6th-10th Gen Core Processor PCIe Controller (x16) [8086:1901] (rev 0d)"
+    },
+    {
+      "slot": "0000:00:01.1",
+      "vendor": "0x8086",
+      "device": "0x1905",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x0d",
+      "lspci": "00:01.1 PCI bridge [0604]: Intel Corporation Xeon E3-1200 v5/E3-1500 v5/6th Gen Core Processor PCIe Controller (x8) [8086:1905] (rev 0d)"
+    },
+    {
+      "slot": "0000:00:01.2",
+      "vendor": "0x8086",
+      "device": "0x1909",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x0d",
+      "lspci": "00:01.2 PCI bridge [0604]: Intel Corporation Xeon E3-1200 v5/E3-1500 v5/6th Gen Core Processor PCIe Controller (x4) [8086:1909] (rev 0d)"
+    },
+    {
+      "slot": "0000:00:02.0",
+      "vendor": "0x8086",
+      "device": "0x3e9b",
+      "class": "0x030000",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x019c",
+      "revision": "0x02",
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation CoffeeLake-H GT2 [UHD Graphics 630] [8086:3e9b] (rev 02)"
+    },
+    {
+      "slot": "0000:00:12.0",
+      "vendor": "0x8086",
+      "device": "0xa379",
+      "class": "0x118000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x10",
+      "lspci": "00:12.0 Signal processing controller [1180]: Intel Corporation Cannon Lake PCH Thermal Controller [8086:a379] (rev 10)"
+    },
+    {
+      "slot": "0000:00:14.0",
+      "vendor": "0x8086",
+      "device": "0xa36d",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x10",
+      "lspci": "00:14.0 USB controller [0c03]: Intel Corporation Cannon Lake PCH USB 3.1 xHCI Host Controller [8086:a36d] (rev 10)"
+    },
+    {
+      "slot": "0000:00:14.2",
+      "vendor": "0x8086",
+      "device": "0xa36f",
+      "class": "0x050000",
+      "revision": "0x10",
+      "lspci": "00:14.2 RAM memory [0500]: Intel Corporation Cannon Lake PCH Shared SRAM [8086:a36f] (rev 10)"
+    },
+    {
+      "slot": "0000:00:16.0",
+      "vendor": "0x8086",
+      "device": "0xa360",
+      "class": "0x078000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x10",
+      "lspci": "00:16.0 Communication controller [0780]: Intel Corporation Cannon Lake PCH HECI Controller [8086:a360] (rev 10)"
+    },
+    {
+      "slot": "0000:00:1b.0",
+      "vendor": "0x8086",
+      "device": "0xa340",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0xf0",
+      "lspci": "00:1b.0 PCI bridge [0604]: Intel Corporation Cannon Lake PCH PCI Express Root Port #17 [8086:a340] (rev f0)"
+    },
+    {
+      "slot": "0000:00:1c.0",
+      "vendor": "0x8086",
+      "device": "0xa338",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0xf0",
+      "lspci": "00:1c.0 PCI bridge [0604]: Intel Corporation Cannon Lake PCH PCI Express Root Port #1 [8086:a338] (rev f0)"
+    },
+    {
+      "slot": "0000:00:1e.0",
+      "vendor": "0x8086",
+      "device": "0xa328",
+      "class": "0x078000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x10",
+      "lspci": "00:1e.0 Communication controller [0780]: Intel Corporation Cannon Lake PCH Serial IO UART Host Controller [8086:a328] (rev 10)"
+    },
+    {
+      "slot": "0000:00:1f.0",
+      "vendor": "0x8086",
+      "device": "0xa313",
+      "class": "0x060100",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x10",
+      "lspci": "00:1f.0 ISA bridge [0601]: Intel Corporation Device [8086:a313] (rev 10)"
+    },
+    {
+      "slot": "0000:00:1f.4",
+      "vendor": "0x8086",
+      "device": "0xa323",
+      "class": "0x0c0500",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x10",
+      "lspci": "00:1f.4 SMBus [0c05]: Intel Corporation Cannon Lake PCH SMBus Controller [8086:a323] (rev 10)"
+    },
+    {
+      "slot": "0000:00:1f.5",
+      "vendor": "0x8086",
+      "device": "0xa324",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x10",
+      "lspci": "00:1f.5 Serial bus controller [0c80]: Intel Corporation Cannon Lake PCH SPI Controller [8086:a324] (rev 10)"
+    },
+    {
+      "slot": "0000:01:00.0",
+      "vendor": "0x1002",
+      "device": "0x1478",
+      "class": "0x060400",
+      "revision": "0x40",
+      "lspci": "01:00.0 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 10 XL Upstream Port of PCI Express Switch [1002:1478] (rev 40)"
+    },
+    {
+      "slot": "0000:02:00.0",
+      "vendor": "0x1002",
+      "device": "0x1479",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1002",
+      "subsystem_device": "0x1479",
+      "revision": "0x00",
+      "lspci": "02:00.0 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 10 XL Downstream Port of PCI Express Switch [1002:1479]"
+    },
+    {
+      "slot": "0000:03:00.0",
+      "vendor": "0x1002",
+      "device": "0x7340",
+      "class": "0x030000",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x020f",
+      "revision": "0x40",
+      "lspci": "03:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 14 [Radeon RX 5500/5500M / Pro 5500M] [1002:7340] (rev 40)"
+    },
+    {
+      "slot": "0000:03:00.1",
+      "vendor": "0x1002",
+      "device": "0xab38",
+      "class": "0x040300",
+      "subsystem_vendor": "0x1002",
+      "subsystem_device": "0xab38",
+      "revision": "0x00",
+      "lspci": "03:00.1 Audio device [0403]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 10 HDMI Audio [1002:ab38]"
+    },
+    {
+      "slot": "0000:04:00.0",
+      "vendor": "0x106b",
+      "device": "0x2005",
+      "class": "0x018002",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x1800",
+      "revision": "0x01",
+      "lspci": "04:00.0 Mass storage controller [0180]: Apple Inc. ANS2 NVMe Controller [106b:2005] (rev 01)"
+    },
+    {
+      "slot": "0000:04:00.1",
+      "vendor": "0x106b",
+      "device": "0x1801",
+      "class": "0x000000",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x1801",
+      "revision": "0x01",
+      "lspci": "04:00.1 Non-VGA unclassified device [0000]: Apple Inc. T2 Bridge Controller [106b:1801] (rev 01)"
+    },
+    {
+      "slot": "0000:04:00.2",
+      "vendor": "0x106b",
+      "device": "0x1802",
+      "class": "0x000000",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x1802",
+      "revision": "0x01",
+      "lspci": "04:00.2 Non-VGA unclassified device [0000]: Apple Inc. T2 Secure Enclave Processor [106b:1802] (rev 01)"
+    },
+    {
+      "slot": "0000:04:00.3",
+      "vendor": "0x106b",
+      "device": "0x1803",
+      "class": "0x040100",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x1887",
+      "revision": "0x01",
+      "lspci": "04:00.3 Multimedia audio controller [0401]: Apple Inc. Apple Audio Device [106b:1803] (rev 01)"
+    },
+    {
+      "slot": "0000:05:00.0",
+      "vendor": "0x14e4",
+      "device": "0x4464",
+      "class": "0x028000",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x07bf",
+      "revision": "0x04",
+      "lspci": "05:00.0 Network controller [0280]: Broadcom Inc. and subsidiaries BCM4364 802.11ac Wireless Network Adapter [14e4:4464] (rev 04)"
+    },
+    {
+      "slot": "0000:06:00.0",
+      "vendor": "0x8086",
+      "device": "0x15ea",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x06",
+      "lspci": "06:00.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)"
+    },
+    {
+      "slot": "0000:07:00.0",
+      "vendor": "0x8086",
+      "device": "0x15ea",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x06",
+      "lspci": "07:00.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)"
+    },
+    {
+      "slot": "0000:07:01.0",
+      "vendor": "0x8086",
+      "device": "0x15ea",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x06",
+      "lspci": "07:01.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)"
+    },
+    {
+      "slot": "0000:07:02.0",
+      "vendor": "0x8086",
+      "device": "0x15ea",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x06",
+      "lspci": "07:02.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)"
+    },
+    {
+      "slot": "0000:07:04.0",
+      "vendor": "0x8086",
+      "device": "0x15ea",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x06",
+      "lspci": "07:04.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)"
+    },
+    {
+      "slot": "0000:08:00.0",
+      "vendor": "0x8086",
+      "device": "0x15eb",
+      "class": "0x088000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x06",
+      "lspci": "08:00.0 System peripheral [0880]: Intel Corporation JHL7540 Thunderbolt 3 NHI [Titan Ridge 4C 2018] [8086:15eb] (rev 06)"
+    },
+    {
+      "slot": "0000:09:00.0",
+      "vendor": "0x8086",
+      "device": "0x15ec",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x06",
+      "lspci": "09:00.0 USB controller [0c03]: Intel Corporation JHL7540 Thunderbolt 3 USB Controller [Titan Ridge 4C 2018] [8086:15ec] (rev 06)"
+    },
+    {
+      "slot": "0000:7c:00.0",
+      "vendor": "0x8086",
+      "device": "0x15ea",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x06",
+      "lspci": "7c:00.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)"
+    },
+    {
+      "slot": "0000:7d:00.0",
+      "vendor": "0x8086",
+      "device": "0x15ea",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x06",
+      "lspci": "7d:00.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)"
+    },
+    {
+      "slot": "0000:7d:01.0",
+      "vendor": "0x8086",
+      "device": "0x15ea",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x06",
+      "lspci": "7d:01.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)"
+    },
+    {
+      "slot": "0000:7d:02.0",
+      "vendor": "0x8086",
+      "device": "0x15ea",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x06",
+      "lspci": "7d:02.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)"
+    },
+    {
+      "slot": "0000:7d:04.0",
+      "vendor": "0x8086",
+      "device": "0x15ea",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x06",
+      "lspci": "7d:04.0 PCI bridge [0604]: Intel Corporation JHL7540 Thunderbolt 3 Bridge [Titan Ridge 4C 2018] [8086:15ea] (rev 06)"
+    },
+    {
+      "slot": "0000:7e:00.0",
+      "vendor": "0x8086",
+      "device": "0x15eb",
+      "class": "0x088000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x06",
+      "lspci": "7e:00.0 System peripheral [0880]: Intel Corporation JHL7540 Thunderbolt 3 NHI [Titan Ridge 4C 2018] [8086:15eb] (rev 06)"
+    },
+    {
+      "slot": "0000:7f:00.0",
+      "vendor": "0x8086",
+      "device": "0x15ec",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x06",
+      "lspci": "7f:00.0 USB controller [0c03]: Intel Corporation JHL7540 Thunderbolt 3 USB Controller [Titan Ridge 4C 2018] [8086:15ec] (rev 06)"
+    }
+  ],
+  "power_supply": {
+    "ADP1": {
+      "type": "Mains"
+    },
+    "BAT0": {
+      "type": "Battery",
+      "present": "1",
+      "manufacturer": "SMP",
+      "model_name": "bq20z451",
+      "technology": "Li-ion",
+      "energy_full_design": "99800000"
+    }
+  },
+  "lid": [
+    "LID0"
+  ],
+  "input": [
+    {
+      "name": "Lid Switch",
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+    },
+    {
+      "name": "Power Button",
+      "id": "Bus=0019 Vendor=0000 Product=0001 Version=0000"
+    },
+    {
+      "name": "Sleep Button",
+      "id": "Bus=0019 Vendor=0000 Product=0003 Version=0000"
+    },
+    {
+      "name": "Video Bus",
+      "id": "Bus=0019 Vendor=0000 Product=0006 Version=0000"
+    },
+    {
+      "name": "Apple Inc. Apple Internal Keyboard / Trackpad",
+      "id": "Bus=0003 Vendor=05ac Product=0340 Version=0110"
+    },
+    {
+      "name": "Apple Inc. Apple Internal Keyboard / Trackpad Mouse",
+      "id": "Bus=0003 Vendor=05ac Product=0340 Version=0110"
+    },
+    {
+      "name": "Apple Inc. Apple Internal Keyboard / Trackpad Touchpad",
+      "id": "Bus=0003 Vendor=05ac Product=0340 Version=0110"
+    },
+    {
+      "name": "Apple Inc. Touch Bar Display",
+      "id": "Bus=0003 Vendor=05ac Product=8302 Version=0110"
+    },
+    {
+      "name": "Apple Inc. Touch Bar Display Touchpad",
+      "id": "Bus=0003 Vendor=05ac Product=8302 Version=0110"
+    },
+    {
+      "name": "Apple Inc. Ambient Light Sensor",
+      "id": "Bus=0003 Vendor=05ac Product=8262 Version=0110"
+    },
+    {
+      "name": "Apple Inc. Headset Jack",
+      "id": "Bus=0003 Vendor=05ac Product=8103 Version=0110"
+    }
+  ]
+}

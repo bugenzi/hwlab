@@ -1,0 +1,60 @@
+{
+  "title": "Lenovo ThinkPad T14s Gen 6 (Snapdragon, 21N1, LCD)",
+  "source": "DMI from ubuntu/stubble hwids/txt/x1e78100-lenovo-thinkpad-t14s-21n1.txt; device tree from torvalds/linux arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dts. Snapdragon laptops have no ACPI lid: the lid is a gpio-keys switch in the device tree. Power supplies are the names qcom_battmgr registers. PCI lists only the WCN7850 Wi-Fi card the device tree describes (slot assumed); NVMe and root ports are left out. soc0 per the kernel's socinfo (QCOM_ID_X1E80100 = 555). No serials.",
+  "arch": "aarch64",
+  "dmi": {
+    "sys_vendor": "LENOVO",
+    "product_name": "21N10001US",
+    "product_family": "ThinkPad T14s Gen 6",
+    "product_version": "ThinkPad T14s Gen 6",
+    "product_sku": "LENOVO_MT_21N1_BU_Think_FM_ThinkPad T14s Gen 6",
+    "board_vendor": "LENOVO",
+    "board_name": "21N10001US",
+    "bios_vendor": "LENOVO",
+    "bios_version": "N42ET53W (1.27 )",
+    "bios_release": "1.27",
+    "ec_firmware_release": "1.15",
+    "chassis_type": "10"
+  },
+  "device_tree": {
+    "compatible": [
+      "lenovo,thinkpad-t14s-lcd",
+      "lenovo,thinkpad-t14s",
+      "qcom,x1e78100",
+      "qcom,x1e80100"
+    ],
+    "model": "Lenovo ThinkPad T14s Gen 6 (LCD)"
+  },
+  "soc0": {
+    "family": "Snapdragon",
+    "machine": "X1E80100",
+    "soc_id": "555"
+  },
+  "pci": [
+    {
+      "slot": "0004:01:00.0",
+      "vendor": "0x17cb",
+      "device": "0x1107",
+      "class": "0x028000",
+      "lspci": "0004:01:00.0 Network controller [0280]: Qualcomm Technologies, Inc WCN785x Wi-Fi 7(802.11be) 320MHz 2x2 [FastConnect 7800] [17cb:1107] (rev 01)"
+    }
+  ],
+  "power_supply": {
+    "qcom-battmgr-bat": {
+      "type": "Battery",
+      "technology": "Li-ion"
+    },
+    "qcom-battmgr-ac": {
+      "type": "Mains"
+    },
+    "qcom-battmgr-usb": {
+      "type": "USB"
+    }
+  },
+  "lid": [],
+  "input": [
+    {
+      "name": "gpio-keys"
+    }
+  ]
+}

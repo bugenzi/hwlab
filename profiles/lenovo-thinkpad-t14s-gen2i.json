@@ -1,0 +1,350 @@
+{
+  "title": "LENOVO ThinkPad T14s Gen 2i",
+  "source": "captured with hwlab capture from a ThinkPad T14s Gen 2i (20WN); firmware versions and accessories left out",
+  "arch": "x86_64",
+  "dmi": {
+    "bios_vendor": "LENOVO",
+    "board_name": "20WNS1B010",
+    "board_vendor": "LENOVO",
+    "chassis_type": "10",
+    "chassis_vendor": "LENOVO",
+    "product_family": "ThinkPad T14s Gen 2i",
+    "product_name": "20WNS1B010",
+    "product_sku": "LENOVO_MT_20WN_BU_Think_FM_ThinkPad T14s Gen 2i",
+    "product_version": "ThinkPad T14s Gen 2i",
+    "sys_vendor": "LENOVO"
+  },
+  "pci": [
+    {
+      "slot": "0000:00:00.0",
+      "vendor": "0x8086",
+      "device": "0x9a14",
+      "class": "0x060000",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x01",
+      "lspci": "00:00.0 Host bridge [0600]: Intel Corporation Tiger Lake-UP3/H35 4 cores Host Bridge/DRAM Registers [8086:9a14] (rev 01)"
+    },
+    {
+      "slot": "0000:00:02.0",
+      "vendor": "0x8086",
+      "device": "0x9a49",
+      "class": "0x030000",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x01",
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] [8086:9a49] (rev 01)"
+    },
+    {
+      "slot": "0000:00:04.0",
+      "vendor": "0x8086",
+      "device": "0x9a03",
+      "class": "0x118000",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x01",
+      "lspci": "00:04.0 Signal processing controller [1180]: Intel Corporation TigerLake-LP Dynamic Tuning Processor Participant [8086:9a03] (rev 01)"
+    },
+    {
+      "slot": "0000:00:06.0",
+      "vendor": "0x8086",
+      "device": "0x9a09",
+      "class": "0x060400",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x01",
+      "lspci": "00:06.0 PCI bridge [0604]: Intel Corporation 11th Gen Core Processor PCIe Controller [8086:9a09] (rev 01)"
+    },
+    {
+      "slot": "0000:00:07.0",
+      "vendor": "0x8086",
+      "device": "0x9a25",
+      "class": "0x060400",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x01",
+      "lspci": "00:07.0 PCI bridge [0604]: Intel Corporation Tiger Lake-LP Thunderbolt 4 PCI Express Root Port #1 [8086:9a25] (rev 01)"
+    },
+    {
+      "slot": "0000:00:07.2",
+      "vendor": "0x8086",
+      "device": "0x9a27",
+      "class": "0x060400",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x01",
+      "lspci": "00:07.2 PCI bridge [0604]: Intel Corporation Tiger Lake-LP Thunderbolt 4 PCI Express Root Port #2 [8086:9a27] (rev 01)"
+    },
+    {
+      "slot": "0000:00:08.0",
+      "vendor": "0x8086",
+      "device": "0x9a11",
+      "class": "0x088000",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x01",
+      "lspci": "00:08.0 System peripheral [0880]: Intel Corporation GNA Scoring Accelerator module [8086:9a11] (rev 01)"
+    },
+    {
+      "slot": "0000:00:0d.0",
+      "vendor": "0x8086",
+      "device": "0x9a13",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x01",
+      "lspci": "00:0d.0 USB controller [0c03]: Intel Corporation Tiger Lake-LP Thunderbolt 4 USB Controller [8086:9a13] (rev 01)"
+    },
+    {
+      "slot": "0000:00:0d.2",
+      "vendor": "0x8086",
+      "device": "0x9a1b",
+      "class": "0x0c0340",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x01",
+      "lspci": "00:0d.2 USB controller [0c03]: Intel Corporation Tiger Lake-LP Thunderbolt 4 NHI #0 [8086:9a1b] (rev 01)"
+    },
+    {
+      "slot": "0000:00:0d.3",
+      "vendor": "0x8086",
+      "device": "0x9a1d",
+      "class": "0x0c0340",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x01",
+      "lspci": "00:0d.3 USB controller [0c03]: Intel Corporation Tiger Lake-LP Thunderbolt 4 NHI #1 [8086:9a1d] (rev 01)"
+    },
+    {
+      "slot": "0000:00:14.0",
+      "vendor": "0x8086",
+      "device": "0xa0ed",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x20",
+      "lspci": "00:14.0 USB controller [0c03]: Intel Corporation 500 Series Chipset Family On-Package USB 3.2 Gen 2x1 (10 Gbs) xHCI Host Controller [8086:a0ed] (rev 20)"
+    },
+    {
+      "slot": "0000:00:14.2",
+      "vendor": "0x8086",
+      "device": "0xa0ef",
+      "class": "0x050000",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x20",
+      "lspci": "00:14.2 RAM memory [0500]: Intel Corporation 500 Series Chipset Family On-Package Shared SRAM [8086:a0ef] (rev 20)"
+    },
+    {
+      "slot": "0000:00:14.3",
+      "vendor": "0x8086",
+      "device": "0xa0f0",
+      "class": "0x028000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0070",
+      "revision": "0x20",
+      "lspci": "00:14.3 Network controller [0280]: Intel Corporation Wi-Fi 6 AX201 [8086:a0f0] (rev 20)"
+    },
+    {
+      "slot": "0000:00:15.0",
+      "vendor": "0x8086",
+      "device": "0xa0e8",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x20",
+      "lspci": "00:15.0 Serial bus controller [0c80]: Intel Corporation 500 Series Chipset Family On-Package I2C Controller #0 [8086:a0e8] (rev 20)"
+    },
+    {
+      "slot": "0000:00:15.1",
+      "vendor": "0x8086",
+      "device": "0xa0e9",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x20",
+      "lspci": "00:15.1 Serial bus controller [0c80]: Intel Corporation 500 Series Chipset Family On-Package I2C Controller #1 [8086:a0e9] (rev 20)"
+    },
+    {
+      "slot": "0000:00:16.0",
+      "vendor": "0x8086",
+      "device": "0xa0e0",
+      "class": "0x078000",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x20",
+      "lspci": "00:16.0 Communication controller [0780]: Intel Corporation 500 Series Chipset Family On-Package CSME HECI #1 [8086:a0e0] (rev 20)"
+    },
+    {
+      "slot": "0000:00:16.3",
+      "vendor": "0x8086",
+      "device": "0xa0e3",
+      "class": "0x070002",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x20",
+      "lspci": "00:16.3 Serial controller [0700]: Intel Corporation 500 Series Chipset Family On-Package CSME Keyboard and Text (KT) Redirection [8086:a0e3] (rev 20)"
+    },
+    {
+      "slot": "0000:00:1f.0",
+      "vendor": "0x8086",
+      "device": "0xa082",
+      "class": "0x060100",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x20",
+      "lspci": "00:1f.0 ISA bridge [0601]: Intel Corporation 500 Series Chipset Family On-Package eSPI Controller [8086:a082] (rev 20)"
+    },
+    {
+      "slot": "0000:00:1f.3",
+      "vendor": "0x8086",
+      "device": "0xa0c8",
+      "class": "0x040380",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x20",
+      "lspci": "00:1f.3 Audio device [0403]: Intel Corporation 500 Series Chipset Family On-Package High Definition Audio (HD Audio) [8086:a0c8] (rev 20)"
+    },
+    {
+      "slot": "0000:00:1f.4",
+      "vendor": "0x8086",
+      "device": "0xa0a3",
+      "class": "0x0c0500",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x20",
+      "lspci": "00:1f.4 SMBus [0c05]: Intel Corporation 500 Series Chipset Family On-Package System Management Bus (SMBus) [8086:a0a3] (rev 20)"
+    },
+    {
+      "slot": "0000:00:1f.5",
+      "vendor": "0x8086",
+      "device": "0xa0a4",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x20",
+      "lspci": "00:1f.5 Serial bus controller [0c80]: Intel Corporation 500 Series Chipset Family On-Package SPI (flash) Controller [8086:a0a4] (rev 20)"
+    },
+    {
+      "slot": "0000:00:1f.6",
+      "vendor": "0x8086",
+      "device": "0x15fb",
+      "class": "0x020000",
+      "subsystem_vendor": "0x17aa",
+      "subsystem_device": "0x22d1",
+      "revision": "0x20",
+      "lspci": "00:1f.6 Ethernet controller [0200]: Intel Corporation Ethernet Connection (13) I219-LM [8086:15fb] (rev 20)"
+    },
+    {
+      "slot": "0000:04:00.0",
+      "vendor": "0x144d",
+      "device": "0xa808",
+      "class": "0x010802",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xa801",
+      "revision": "0x00",
+      "lspci": "04:00.0 Non-Volatile memory controller [0108]: Samsung Electronics Co Ltd NVMe SSD Controller SM981/PM981/PM983 [144d:a808]"
+    }
+  ],
+  "power_supply": {
+    "AC": {
+      "type": "Mains",
+      "online": "1"
+    },
+    "BAT0": {
+      "type": "Battery",
+      "technology": "Li-poly",
+      "energy_full_design": "57000000",
+      "present": "1"
+    },
+    "ucsi-source-psy-USBC000:001": {
+      "type": "USB",
+      "scope": "System"
+    },
+    "ucsi-source-psy-USBC000:002": {
+      "type": "USB",
+      "scope": "System"
+    }
+  },
+  "lid": [
+    "LID"
+  ],
+  "input": [
+    {
+      "name": "Sleep Button",
+      "id": "Bus=0019 Vendor=0000 Product=0003 Version=0000"
+    },
+    {
+      "name": "Lid Switch",
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+    },
+    {
+      "name": "Power Button",
+      "id": "Bus=0019 Vendor=0000 Product=0001 Version=0000"
+    },
+    {
+      "name": "AT Translated Set 2 keyboard",
+      "id": "Bus=0011 Vendor=0001 Product=0001 Version=ab83"
+    },
+    {
+      "name": "ThinkPad Extra Buttons",
+      "id": "Bus=0019 Vendor=17aa Product=5054 Version=4101"
+    },
+    {
+      "name": "Video Bus",
+      "id": "Bus=0019 Vendor=0000 Product=0006 Version=0000"
+    },
+    {
+      "name": "Intel HID events",
+      "id": "Bus=0019 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "PC Speaker",
+      "id": "Bus=0010 Vendor=001f Product=0001 Version=0100"
+    },
+    {
+      "name": "ELAN0676:00 04F3:3195 Mouse",
+      "id": "Bus=0018 Vendor=04f3 Product=3195 Version=0100"
+    },
+    {
+      "name": "ELAN0676:00 04F3:3195 Touchpad",
+      "id": "Bus=0018 Vendor=04f3 Product=3195 Version=0100"
+    },
+    {
+      "name": "ELAN901C:00 04F3:2D4C",
+      "id": "Bus=0018 Vendor=04f3 Product=2d4c Version=0100"
+    },
+    {
+      "name": "ELAN901C:00 04F3:2D4C UNKNOWN",
+      "id": "Bus=0018 Vendor=04f3 Product=2d4c Version=0100"
+    },
+    {
+      "name": "ELAN901C:00 04F3:2D4C UNKNOWN",
+      "id": "Bus=0018 Vendor=04f3 Product=2d4c Version=0100"
+    },
+    {
+      "name": "TPPS/2 Elan TrackPoint",
+      "id": "Bus=0011 Vendor=0002 Product=000a Version=0063"
+    },
+    {
+      "name": "sof-hda-dsp Mic",
+      "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "sof-hda-dsp Headphone",
+      "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "sof-hda-dsp HDMI/DP,pcm=3",
+      "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "sof-hda-dsp HDMI/DP,pcm=4",
+      "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "sof-hda-dsp HDMI/DP,pcm=5",
+      "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
+    }
+  ]
+}

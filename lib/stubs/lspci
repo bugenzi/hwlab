@@ -1,0 +1,40 @@
+#!/bin/bash
+
+# lspci for the profile's PCI devices, honoring -n/-nn, -s and -d.
+
+devices="@STAGE@/lspci"
+
+if [[ ! -f $devices ]]; then
+  echo "pcilib: Cannot open /proc/bus/pci" >&2
+  echo "lspci: Cannot find any working access method." >&2
+  exit 1
+fi
+
+numeric=0 slot="" ids=""
+while (( $# )); do
+  case $1 in
+    -n | -nn) numeric=1 ;;
+    -s) slot=$2; shift ;;
+    -s*) slot=${1#-s} ;;
+    -d) ids=$2; shift ;;
+    -d*) ids=${1#-d} ;;
+  esac
+  shift
+done
+slot=${slot#0000:}
+
+while IFS= read -r line; do
+  [[ -n $slot && ${line%% *} != "$slot" ]] && continue
+
+  if [[ -n $ids ]]; then
+    [[ $line =~ \[([0-9a-f]{4}):([0-9a-f]{4})\] ]] || continue
+    [[ -z ${ids%%:*} || ${ids%%:*} == "${BASH_REMATCH[1]}" ]] || continue
+    [[ -z ${ids#*:} || ${ids#*:} == "${BASH_REMATCH[2]}" ]] || continue
+  fi
+
+  if (( numeric )); then
+    echo "$line"
+  else
+    sed -E 's/ \[[0-9a-f]{4}:[0-9a-f]{4}\]//g; s/ \[[0-9a-f]{4}\]:/:/' <<<"$line"
+  fi
+done <"$devices"

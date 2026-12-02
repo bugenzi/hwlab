@@ -1,0 +1,305 @@
+{
+  "title": "Apple MacBookPro12,1 (Retina 13-inch, Early 2015)",
+  "source": "DMI and lspci from linux-hardware.org probe hwid 01E66C460DEC (github.com/linuxhw/LsPCI and linuxhw/DMI). Power supplies, lid and input names filled by hand (USB keyboard/trackpad 05ac:0273 driven by hid-apple and bcm5974), not captured.",
+  "arch": "x86_64",
+  "dmi": {
+    "bios_date": "02/05/2020",
+    "bios_release": "0.1",
+    "bios_vendor": "Apple Inc.",
+    "bios_version": "190.0.0.0.0",
+    "board_name": "Mac-E43C1C25D4880AD6",
+    "board_vendor": "Apple Inc.",
+    "board_version": "MacBookPro12,1",
+    "chassis_type": "9",
+    "chassis_vendor": "Apple Inc.",
+    "chassis_version": "Mac-E43C1C25D4880AD6",
+    "product_family": "MacBook Pro",
+    "product_name": "MacBookPro12,1",
+    "product_version": "1.0",
+    "sys_vendor": "Apple Inc."
+  },
+  "pci": [
+    {
+      "slot": "0000:00:00.0",
+      "vendor": "0x8086",
+      "device": "0x1604",
+      "class": "0x060000",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x013f",
+      "revision": "0x09",
+      "lspci": "00:00.0 Host bridge [0600]: Intel Corporation Broadwell-U Host Bridge -OPI [8086:1604] (rev 09)"
+    },
+    {
+      "slot": "0000:00:02.0",
+      "vendor": "0x8086",
+      "device": "0x162b",
+      "class": "0x030000",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x013f",
+      "revision": "0x09",
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Iris Graphics 6100 [8086:162b] (rev 09)"
+    },
+    {
+      "slot": "0000:00:03.0",
+      "vendor": "0x8086",
+      "device": "0x160c",
+      "class": "0x040300",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x013f",
+      "revision": "0x09",
+      "lspci": "00:03.0 Audio device [0403]: Intel Corporation Broadwell-U Audio Controller [8086:160c] (rev 09)"
+    },
+    {
+      "slot": "0000:00:14.0",
+      "vendor": "0x8086",
+      "device": "0x9cb1",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x03",
+      "lspci": "00:14.0 USB controller [0c03]: Intel Corporation Wildcat Point-LP USB xHCI Controller [8086:9cb1] (rev 03)"
+    },
+    {
+      "slot": "0000:00:15.0",
+      "vendor": "0x8086",
+      "device": "0x9ce0",
+      "class": "0x080102",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x9ce0",
+      "revision": "0x03",
+      "lspci": "00:15.0 DMA controller [0801]: Intel Corporation Wildcat Point-LP Serial IO DMA Controller [8086:9ce0] (rev 03)"
+    },
+    {
+      "slot": "0000:00:15.4",
+      "vendor": "0x8086",
+      "device": "0x9ce6",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x9ce6",
+      "revision": "0x03",
+      "lspci": "00:15.4 Serial bus controller [0c80]: Intel Corporation Wildcat Point-LP Serial IO GSPI Controller #1 [8086:9ce6] (rev 03)"
+    },
+    {
+      "slot": "0000:00:16.0",
+      "vendor": "0x8086",
+      "device": "0x9cba",
+      "class": "0x078000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x03",
+      "lspci": "00:16.0 Communication controller [0780]: Intel Corporation Wildcat Point-LP MEI Controller #1 [8086:9cba] (rev 03)"
+    },
+    {
+      "slot": "0000:00:1b.0",
+      "vendor": "0x8086",
+      "device": "0x9ca0",
+      "class": "0x040300",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x03",
+      "lspci": "00:1b.0 Audio device [0403]: Intel Corporation Wildcat Point-LP High Definition Audio Controller [8086:9ca0] (rev 03)"
+    },
+    {
+      "slot": "0000:00:1c.0",
+      "vendor": "0x8086",
+      "device": "0x9c90",
+      "class": "0x060400",
+      "revision": "0xe3",
+      "lspci": "00:1c.0 PCI bridge [0604]: Intel Corporation Wildcat Point-LP PCI Express Root Port #1 [8086:9c90] (rev e3)"
+    },
+    {
+      "slot": "0000:00:1c.1",
+      "vendor": "0x8086",
+      "device": "0x9c92",
+      "class": "0x060400",
+      "revision": "0xe3",
+      "lspci": "00:1c.1 PCI bridge [0604]: Intel Corporation Wildcat Point-LP PCI Express Root Port #2 [8086:9c92] (rev e3)"
+    },
+    {
+      "slot": "0000:00:1c.2",
+      "vendor": "0x8086",
+      "device": "0x9c94",
+      "class": "0x060400",
+      "revision": "0xe3",
+      "lspci": "00:1c.2 PCI bridge [0604]: Intel Corporation Wildcat Point-LP PCI Express Root Port #3 [8086:9c94] (rev e3)"
+    },
+    {
+      "slot": "0000:00:1c.4",
+      "vendor": "0x8086",
+      "device": "0x9c98",
+      "class": "0x060400",
+      "revision": "0xe3",
+      "lspci": "00:1c.4 PCI bridge [0604]: Intel Corporation Wildcat Point-LP PCI Express Root Port #5 [8086:9c98] (rev e3)"
+    },
+    {
+      "slot": "0000:00:1c.5",
+      "vendor": "0x8086",
+      "device": "0x9c9a",
+      "class": "0x060400",
+      "revision": "0xe3",
+      "lspci": "00:1c.5 PCI bridge [0604]: Intel Corporation Wildcat Point-LP PCI Express Root Port #6 [8086:9c9a] (rev e3)"
+    },
+    {
+      "slot": "0000:00:1f.0",
+      "vendor": "0x8086",
+      "device": "0x9cc3",
+      "class": "0x060100",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x03",
+      "lspci": "00:1f.0 ISA bridge [0601]: Intel Corporation Wildcat Point-LP LPC Controller [8086:9cc3] (rev 03)"
+    },
+    {
+      "slot": "0000:00:1f.3",
+      "vendor": "0x8086",
+      "device": "0x9ca2",
+      "class": "0x0c0500",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x03",
+      "lspci": "00:1f.3 SMBus [0c05]: Intel Corporation Wildcat Point-LP SMBus Controller [8086:9ca2] (rev 03)"
+    },
+    {
+      "slot": "0000:00:1f.6",
+      "vendor": "0x8086",
+      "device": "0x9ca4",
+      "class": "0x118000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x03",
+      "lspci": "00:1f.6 Signal processing controller [1180]: Intel Corporation Wildcat Point-LP Thermal Management Controller [8086:9ca4] (rev 03)"
+    },
+    {
+      "slot": "0000:02:00.0",
+      "vendor": "0x14e4",
+      "device": "0x1570",
+      "class": "0x048000",
+      "subsystem_vendor": "0x14e4",
+      "subsystem_device": "0x1570",
+      "revision": "0x00",
+      "lspci": "02:00.0 Multimedia controller [0480]: Broadcom Inc. and subsidiaries 720p FaceTime HD Camera [14e4:1570]"
+    },
+    {
+      "slot": "0000:03:00.0",
+      "vendor": "0x14e4",
+      "device": "0x43ba",
+      "class": "0x028000",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x0133",
+      "revision": "0x01",
+      "lspci": "03:00.0 Network controller [0280]: Broadcom Inc. and subsidiaries BCM43602 802.11ac Wireless LAN SoC [14e4:43ba] (rev 01)"
+    },
+    {
+      "slot": "0000:04:00.0",
+      "vendor": "0x144d",
+      "device": "0xa801",
+      "class": "0x010601",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xa801",
+      "revision": "0x01",
+      "lspci": "04:00.0 SATA controller [0106]: Samsung Electronics Co Ltd Device [144d:a801] (rev 01)"
+    },
+    {
+      "slot": "0000:05:00.0",
+      "vendor": "0x8086",
+      "device": "0x156d",
+      "class": "0x060400",
+      "revision": "0x00",
+      "lspci": "05:00.0 PCI bridge [0604]: Intel Corporation DSL5520 Thunderbolt 2 Bridge [Falcon Ridge 4C 2013] [8086:156d]"
+    },
+    {
+      "slot": "0000:06:00.0",
+      "vendor": "0x8086",
+      "device": "0x156d",
+      "class": "0x060400",
+      "revision": "0x00",
+      "lspci": "06:00.0 PCI bridge [0604]: Intel Corporation DSL5520 Thunderbolt 2 Bridge [Falcon Ridge 4C 2013] [8086:156d]"
+    },
+    {
+      "slot": "0000:06:03.0",
+      "vendor": "0x8086",
+      "device": "0x156d",
+      "class": "0x060400",
+      "revision": "0x00",
+      "lspci": "06:03.0 PCI bridge [0604]: Intel Corporation DSL5520 Thunderbolt 2 Bridge [Falcon Ridge 4C 2013] [8086:156d]"
+    },
+    {
+      "slot": "0000:06:04.0",
+      "vendor": "0x8086",
+      "device": "0x156d",
+      "class": "0x060400",
+      "revision": "0x00",
+      "lspci": "06:04.0 PCI bridge [0604]: Intel Corporation DSL5520 Thunderbolt 2 Bridge [Falcon Ridge 4C 2013] [8086:156d]"
+    },
+    {
+      "slot": "0000:06:05.0",
+      "vendor": "0x8086",
+      "device": "0x156d",
+      "class": "0x060400",
+      "revision": "0x00",
+      "lspci": "06:05.0 PCI bridge [0604]: Intel Corporation DSL5520 Thunderbolt 2 Bridge [Falcon Ridge 4C 2013] [8086:156d]"
+    },
+    {
+      "slot": "0000:06:06.0",
+      "vendor": "0x8086",
+      "device": "0x156d",
+      "class": "0x060400",
+      "revision": "0x00",
+      "lspci": "06:06.0 PCI bridge [0604]: Intel Corporation DSL5520 Thunderbolt 2 Bridge [Falcon Ridge 4C 2013] [8086:156d]"
+    },
+    {
+      "slot": "0000:07:00.0",
+      "vendor": "0x8086",
+      "device": "0x156c",
+      "class": "0x088000",
+      "revision": "0x00",
+      "lspci": "07:00.0 System peripheral [0880]: Intel Corporation DSL5520 Thunderbolt 2 NHI [Falcon Ridge 4C 2013] [8086:156c]"
+    }
+  ],
+  "power_supply": {
+    "ADP1": {
+      "type": "Mains"
+    },
+    "BAT0": {
+      "type": "Battery",
+      "present": "1",
+      "manufacturer": "SMP",
+      "model_name": "bq20z451",
+      "technology": "Li-ion",
+      "energy_full_design": "74900000"
+    }
+  },
+  "lid": [
+    "LID0"
+  ],
+  "input": [
+    {
+      "name": "Lid Switch",
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+    },
+    {
+      "name": "Power Button",
+      "id": "Bus=0019 Vendor=0000 Product=0001 Version=0000"
+    },
+    {
+      "name": "Sleep Button",
+      "id": "Bus=0019 Vendor=0000 Product=0003 Version=0000"
+    },
+    {
+      "name": "Video Bus",
+      "id": "Bus=0019 Vendor=0000 Product=0006 Version=0000"
+    },
+    {
+      "name": "Apple Inc. Apple Internal Keyboard / Trackpad",
+      "id": "Bus=0003 Vendor=05ac Product=0273 Version=0110"
+    },
+    {
+      "name": "bcm5974",
+      "id": "Bus=0003 Vendor=05ac Product=0273 Version=0110"
+    },
+    {
+      "name": "HDA Intel PCH Headphone",
+      "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
+    }
+  ]
+}

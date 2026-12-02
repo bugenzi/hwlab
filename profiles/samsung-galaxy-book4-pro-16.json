@@ -1,0 +1,342 @@
+{
+  "title": "Samsung Galaxy Book4 Pro 16 (NP960XGK, Intel Meteor Lake)",
+  "source": "DMI and lspci from linux-hardware.org probe hwid 9D5ED94729DF (github.com/linuxhw/LsPCI and linuxhw/DMI, Fedora 41, kernel 6.11.4). Power supplies, lid and input names filled by hand, not captured.",
+  "arch": "x86_64",
+  "dmi": {
+    "bios_date": "10/30/2024",
+    "bios_release": "5.32",
+    "bios_vendor": "American Megatrends International, LLC.",
+    "bios_version": "P12RHA.550.241030.04",
+    "board_name": "NP960XGK-KG2US",
+    "board_vendor": "SAMSUNG ELECTRONICS CO., LTD.",
+    "board_version": "SGLB675A0L-C01-G001-S0001+10.0.22631",
+    "chassis_type": "10",
+    "chassis_vendor": "SAMSUNG ELECTRONICS CO., LTD.",
+    "chassis_version": "N/A",
+    "product_family": "Galaxy Book4 Pro",
+    "product_name": "960XGK",
+    "product_sku": "SCAI-PROT-A5A5-MTLH-PRHA",
+    "product_version": "P12RHA",
+    "sys_vendor": "SAMSUNG ELECTRONICS CO., LTD."
+  },
+  "pci": [
+    {
+      "slot": "0000:00:00.0",
+      "vendor": "0x8086",
+      "device": "0x7d01",
+      "class": "0x060000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x04",
+      "lspci": "00:00.0 Host bridge [0600]: Intel Corporation Device [8086:7d01] (rev 04)"
+    },
+    {
+      "slot": "0000:00:02.0",
+      "vendor": "0x8086",
+      "device": "0x7d55",
+      "class": "0x030000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x08",
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Meteor Lake-P [Intel Arc Graphics] [8086:7d55] (rev 08)"
+    },
+    {
+      "slot": "0000:00:04.0",
+      "vendor": "0x8086",
+      "device": "0x7d03",
+      "class": "0x118000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x04",
+      "lspci": "00:04.0 Signal processing controller [1180]: Intel Corporation Meteor Lake-P Dynamic Tuning Technology [8086:7d03] (rev 04)"
+    },
+    {
+      "slot": "0000:00:05.0",
+      "vendor": "0x8086",
+      "device": "0x7d19",
+      "class": "0x048000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x04",
+      "lspci": "00:05.0 Multimedia controller [0480]: Intel Corporation Meteor Lake IPU [8086:7d19] (rev 04)"
+    },
+    {
+      "slot": "0000:00:06.0",
+      "vendor": "0x8086",
+      "device": "0x7e4d",
+      "class": "0x060400",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x20",
+      "lspci": "00:06.0 PCI bridge [0604]: Intel Corporation Device [8086:7e4d] (rev 20)"
+    },
+    {
+      "slot": "0000:00:07.0",
+      "vendor": "0x8086",
+      "device": "0x7ec4",
+      "class": "0x060400",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x02",
+      "lspci": "00:07.0 PCI bridge [0604]: Intel Corporation Meteor Lake-P Thunderbolt 4 PCI Express Root Port #0 [8086:7ec4] (rev 02)"
+    },
+    {
+      "slot": "0000:00:07.1",
+      "vendor": "0x8086",
+      "device": "0x7ec5",
+      "class": "0x060400",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x02",
+      "lspci": "00:07.1 PCI bridge [0604]: Intel Corporation Meteor Lake-P Thunderbolt 4 PCI Express Root Port #1 [8086:7ec5] (rev 02)"
+    },
+    {
+      "slot": "0000:00:08.0",
+      "vendor": "0x8086",
+      "device": "0x7e4c",
+      "class": "0x088000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x20",
+      "lspci": "00:08.0 System peripheral [0880]: Intel Corporation Meteor Lake-P Gaussian & Neural-Network Accelerator [8086:7e4c] (rev 20)"
+    },
+    {
+      "slot": "0000:00:0a.0",
+      "vendor": "0x8086",
+      "device": "0x7d0d",
+      "class": "0x118000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x01",
+      "lspci": "00:0a.0 Signal processing controller [1180]: Intel Corporation Meteor Lake-P Platform Monitoring Technology [8086:7d0d] (rev 01)"
+    },
+    {
+      "slot": "0000:00:0b.0",
+      "vendor": "0x8086",
+      "device": "0x7d1d",
+      "class": "0x120000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x04",
+      "lspci": "00:0b.0 Processing accelerators [1200]: Intel Corporation Meteor Lake NPU [8086:7d1d] (rev 04)"
+    },
+    {
+      "slot": "0000:00:0d.0",
+      "vendor": "0x8086",
+      "device": "0x7ec0",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x02",
+      "lspci": "00:0d.0 USB controller [0c03]: Intel Corporation Meteor Lake-P Thunderbolt 4 USB Controller [8086:7ec0] (rev 02)"
+    },
+    {
+      "slot": "0000:00:0d.2",
+      "vendor": "0x8086",
+      "device": "0x7ec2",
+      "class": "0x0c0340",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x02",
+      "lspci": "00:0d.2 USB controller [0c03]: Intel Corporation Meteor Lake-P Thunderbolt 4 NHI #0 [8086:7ec2] (rev 02)"
+    },
+    {
+      "slot": "0000:00:12.0",
+      "vendor": "0x8086",
+      "device": "0x7e45",
+      "class": "0x070000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x20",
+      "lspci": "00:12.0 Serial controller [0700]: Intel Corporation Meteor Lake-P Integrated Sensor Hub [8086:7e45] (rev 20)"
+    },
+    {
+      "slot": "0000:00:14.0",
+      "vendor": "0x8086",
+      "device": "0x7e7d",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x20",
+      "lspci": "00:14.0 USB controller [0c03]: Intel Corporation Meteor Lake-P USB 3.2 Gen 2x1 xHCI Host Controller [8086:7e7d] (rev 20)"
+    },
+    {
+      "slot": "0000:00:14.2",
+      "vendor": "0x8086",
+      "device": "0x7e7f",
+      "class": "0x050000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x20",
+      "lspci": "00:14.2 RAM memory [0500]: Intel Corporation Device [8086:7e7f] (rev 20)"
+    },
+    {
+      "slot": "0000:00:14.3",
+      "vendor": "0x8086",
+      "device": "0x7e40",
+      "class": "0x028000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0094",
+      "revision": "0x20",
+      "lspci": "00:14.3 Network controller [0280]: Intel Corporation Meteor Lake PCH CNVi WiFi [8086:7e40] (rev 20)"
+    },
+    {
+      "slot": "0000:00:15.0",
+      "vendor": "0x8086",
+      "device": "0x7e78",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x20",
+      "lspci": "00:15.0 Serial bus controller [0c80]: Intel Corporation Meteor Lake-P Serial IO I2C Controller #0 [8086:7e78] (rev 20)"
+    },
+    {
+      "slot": "0000:00:15.1",
+      "vendor": "0x8086",
+      "device": "0x7e79",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x20",
+      "lspci": "00:15.1 Serial bus controller [0c80]: Intel Corporation Meteor Lake-P Serial IO I2C Controller #1 [8086:7e79] (rev 20)"
+    },
+    {
+      "slot": "0000:00:15.2",
+      "vendor": "0x8086",
+      "device": "0x7e7a",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x20",
+      "lspci": "00:15.2 Serial bus controller [0c80]: Intel Corporation Meteor Lake-P Serial IO I2C Controller #2 [8086:7e7a] (rev 20)"
+    },
+    {
+      "slot": "0000:00:15.3",
+      "vendor": "0x8086",
+      "device": "0x7e7b",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x20",
+      "lspci": "00:15.3 Serial bus controller [0c80]: Intel Corporation Meteor Lake-P Serial IO I2C Controller #3 [8086:7e7b] (rev 20)"
+    },
+    {
+      "slot": "0000:00:16.0",
+      "vendor": "0x8086",
+      "device": "0x7e70",
+      "class": "0x078000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x20",
+      "lspci": "00:16.0 Communication controller [0780]: Intel Corporation Meteor Lake-P CSME HECI #1 [8086:7e70] (rev 20)"
+    },
+    {
+      "slot": "0000:00:1f.0",
+      "vendor": "0x8086",
+      "device": "0x7e02",
+      "class": "0x060100",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x20",
+      "lspci": "00:1f.0 ISA bridge [0601]: Intel Corporation Device [8086:7e02] (rev 20)"
+    },
+    {
+      "slot": "0000:00:1f.3",
+      "vendor": "0x8086",
+      "device": "0x7e28",
+      "class": "0x040100",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x20",
+      "lspci": "00:1f.3 Multimedia audio controller [0401]: Intel Corporation Meteor Lake-P HD Audio Controller [8086:7e28] (rev 20)"
+    },
+    {
+      "slot": "0000:00:1f.4",
+      "vendor": "0x8086",
+      "device": "0x7e22",
+      "class": "0x0c0500",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x20",
+      "lspci": "00:1f.4 SMBus [0c05]: Intel Corporation Meteor Lake-P SMBus Controller [8086:7e22] (rev 20)"
+    },
+    {
+      "slot": "0000:00:1f.5",
+      "vendor": "0x8086",
+      "device": "0x7e23",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xc890",
+      "revision": "0x20",
+      "lspci": "00:1f.5 Serial bus controller [0c80]: Intel Corporation Meteor Lake-P SPI Controller [8086:7e23] (rev 20)"
+    },
+    {
+      "slot": "0000:01:00.0",
+      "vendor": "0x1e95",
+      "device": "0x1007",
+      "class": "0x010802",
+      "subsystem_vendor": "0x126f",
+      "subsystem_device": "0x2267",
+      "revision": "0x03",
+      "lspci": "01:00.0 Non-Volatile memory controller [0108]: Solid State Storage Technology Corporation CL4-8D512 NVMe SSD M.2 (DRAM-less) [1e95:1007] (rev 03)"
+    }
+  ],
+  "power_supply": {
+    "ADP1": {
+      "type": "Mains"
+    },
+    "BAT1": {
+      "type": "Battery",
+      "present": "1",
+      "manufacturer": "SAMSUNG Electronics",
+      "model_name": "SAMSUNG Battery",
+      "technology": "Li-ion",
+      "energy_full_design": "76000000"
+    }
+  },
+  "lid": [
+    "LID0"
+  ],
+  "input": [
+    {
+      "name": "Lid Switch",
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+    },
+    {
+      "name": "Power Button",
+      "id": "Bus=0019 Vendor=0000 Product=0001 Version=0000"
+    },
+    {
+      "name": "Sleep Button",
+      "id": "Bus=0019 Vendor=0000 Product=0003 Version=0000"
+    },
+    {
+      "name": "Video Bus",
+      "id": "Bus=0019 Vendor=0000 Product=0006 Version=0000"
+    },
+    {
+      "name": "AT Translated Set 2 keyboard",
+      "id": "Bus=0011 Vendor=0001 Product=0001 Version=ab83"
+    },
+    {
+      "name": "Samsung WMI hotkeys",
+      "id": "Bus=0019 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "Intel HID events",
+      "id": "Bus=0019 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "ELAN0E12:00 04F3:3264 Mouse",
+      "id": "Bus=0018 Vendor=04f3 Product=3264 Version=0100"
+    },
+    {
+      "name": "ELAN0E12:00 04F3:3264 Touchpad",
+      "id": "Bus=0018 Vendor=04f3 Product=3264 Version=0100"
+    },
+    {
+      "name": "sof-hda-dsp Headphone",
+      "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
+    }
+  ]
+}

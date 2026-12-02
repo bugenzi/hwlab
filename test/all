@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# Runs every test, even after one fails, so one failure can't hide the rest.
+
+set -uo pipefail
+
+ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+
+failed=()
+for test in "$ROOT"/test/*-test.sh; do
+  echo "==> ${test##*/}"
+  bash "$test" || failed+=("${test##*/}")
+done
+
+if (( ${#failed[@]} )); then
+  echo "Failed: ${failed[*]}" >&2
+  exit 1
+fi
+echo "All tests passed."

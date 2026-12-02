@@ -1,0 +1,344 @@
+{
+  "title": "ASUS ROG Flow Z13 (2025, GZ302EAC, Ryzen AI Max+ 395)",
+  "source": "DMI: sys_vendor 'ASUS', product_family 'ROG Flow Z13', BIOS GZ302EAC.304 as reported in omacom/omarchy#8329 (comment by the owner); product_name/board_name follow ASUS's '<family> <model>_<model>' pattern (assumed). PCI: subsystem 1043:1fb3 and ACP at c4:00.5 rev 70 from CachyOS/linux-cachyos#880; GPU 1002:1586 and NPU 1022:17f0 are the Strix Halo IDs; Wi-Fi MT7925 (14c3:7925); bus layout, bridges and USB controller IDs filled in by hand from the Strix Halo family in pci.ids. Detachable keyboard 0b05:1a30 from omacom/omarchy#5452. Names from the host's hwdata pci.ids.",
+  "arch": "x86_64",
+  "dmi": {
+    "bios_vendor": "American Megatrends International, LLC.",
+    "bios_version": "GZ302EAC.304",
+    "sys_vendor": "ASUS",
+    "product_name": "ROG Flow Z13 GZ302EAC_GZ302EAC",
+    "product_family": "ROG Flow Z13",
+    "product_version": "1.0",
+    "board_vendor": "ASUSTeK COMPUTER INC.",
+    "board_name": "GZ302EAC",
+    "board_version": "1.0",
+    "chassis_vendor": "ASUSTeK COMPUTER INC.",
+    "chassis_type": "32",
+    "chassis_version": "1.0"
+  },
+  "pci": [
+    {
+      "slot": "0000:00:00.0",
+      "vendor": "0x1022",
+      "device": "0x1507",
+      "class": "0x060000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x00",
+      "lspci": "00:00.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Strix/Strix Halo Root Complex [1022:1507]"
+    },
+    {
+      "slot": "0000:00:00.2",
+      "vendor": "0x1022",
+      "device": "0x1508",
+      "class": "0x080600",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x00",
+      "lspci": "00:00.2 IOMMU [0806]: Advanced Micro Devices, Inc. [AMD] Strix/Strix Halo IOMMU [1022:1508]"
+    },
+    {
+      "slot": "0000:00:01.0",
+      "vendor": "0x1022",
+      "device": "0x1509",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:01.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Strix/Strix Halo Dummy Host Bridge [1022:1509]"
+    },
+    {
+      "slot": "0000:00:01.1",
+      "vendor": "0x1022",
+      "device": "0x150a",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1022",
+      "subsystem_device": "0x1453",
+      "revision": "0x00",
+      "lspci": "00:01.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Strix/Strix Halo PCIe USB4 Bridge [1022:150a]"
+    },
+    {
+      "slot": "0000:00:01.2",
+      "vendor": "0x1022",
+      "device": "0x150b",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1022",
+      "subsystem_device": "0x1453",
+      "revision": "0x00",
+      "lspci": "00:01.2 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Strix/Strix Halo GPP Bridge [1022:150b]"
+    },
+    {
+      "slot": "0000:00:02.0",
+      "vendor": "0x1022",
+      "device": "0x1509",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:02.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Strix/Strix Halo Dummy Host Bridge [1022:1509]"
+    },
+    {
+      "slot": "0000:00:02.1",
+      "vendor": "0x1022",
+      "device": "0x150b",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1022",
+      "subsystem_device": "0x1453",
+      "revision": "0x00",
+      "lspci": "00:02.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Strix/Strix Halo GPP Bridge [1022:150b]"
+    },
+    {
+      "slot": "0000:00:02.2",
+      "vendor": "0x1022",
+      "device": "0x150b",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1022",
+      "subsystem_device": "0x1453",
+      "revision": "0x00",
+      "lspci": "00:02.2 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Strix/Strix Halo GPP Bridge [1022:150b]"
+    },
+    {
+      "slot": "0000:00:08.0",
+      "vendor": "0x1022",
+      "device": "0x1509",
+      "class": "0x060000",
+      "revision": "0x00",
+      "lspci": "00:08.0 Host bridge [0600]: Advanced Micro Devices, Inc. [AMD] Strix/Strix Halo Dummy Host Bridge [1022:1509]"
+    },
+    {
+      "slot": "0000:00:08.1",
+      "vendor": "0x1022",
+      "device": "0x150c",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x00",
+      "lspci": "00:08.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Strix/Strix Halo Internal GPP Bridge to Bus [C:A] [1022:150c]"
+    },
+    {
+      "slot": "0000:00:08.2",
+      "vendor": "0x1022",
+      "device": "0x150c",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x00",
+      "lspci": "00:08.2 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Strix/Strix Halo Internal GPP Bridge to Bus [C:A] [1022:150c]"
+    },
+    {
+      "slot": "0000:00:08.3",
+      "vendor": "0x1022",
+      "device": "0x150c",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x00",
+      "lspci": "00:08.3 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Strix/Strix Halo Internal GPP Bridge to Bus [C:A] [1022:150c]"
+    },
+    {
+      "slot": "0000:00:14.0",
+      "vendor": "0x1022",
+      "device": "0x790b",
+      "class": "0x0c0500",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x71",
+      "lspci": "00:14.0 SMBus [0c05]: Advanced Micro Devices, Inc. [AMD] FCH SMBus Controller [1022:790b] (rev 71)"
+    },
+    {
+      "slot": "0000:00:14.3",
+      "vendor": "0x1022",
+      "device": "0x790e",
+      "class": "0x060100",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x51",
+      "lspci": "00:14.3 ISA bridge [0601]: Advanced Micro Devices, Inc. [AMD] FCH LPC Bridge [1022:790e] (rev 51)"
+    },
+    {
+      "slot": "0000:c2:00.0",
+      "vendor": "0x14c3",
+      "device": "0x7925",
+      "class": "0x028000",
+      "subsystem_vendor": "0x14c3",
+      "subsystem_device": "0x7925",
+      "revision": "0x00",
+      "lspci": "c2:00.0 Network controller [0280]: MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe Wireless Network Adapter [Filogic 360] [14c3:7925]"
+    },
+    {
+      "slot": "0000:c3:00.0",
+      "vendor": "0x144d",
+      "device": "0xa80c",
+      "class": "0x010802",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xa801",
+      "revision": "0x00",
+      "lspci": "c3:00.0 Non-Volatile memory controller [0108]: Samsung Electronics Co Ltd NVMe SSD Controller S4LV008[Pascal] [144d:a80c]"
+    },
+    {
+      "slot": "0000:c4:00.0",
+      "vendor": "0x1002",
+      "device": "0x1586",
+      "class": "0x038000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0xc1",
+      "lspci": "c4:00.0 Display controller [0380]: Advanced Micro Devices, Inc. [AMD/ATI] Strix Halo [Radeon Graphics / Radeon 8050S Graphics / Radeon 8060S Graphics] [1002:1586] (rev c1)"
+    },
+    {
+      "slot": "0000:c4:00.1",
+      "vendor": "0x1002",
+      "device": "0x1640",
+      "class": "0x040300",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x00",
+      "lspci": "c4:00.1 Audio device [0403]: Advanced Micro Devices, Inc. [AMD/ATI] Radeon High Definition Audio Controller [1002:1640]"
+    },
+    {
+      "slot": "0000:c4:00.2",
+      "vendor": "0x1022",
+      "device": "0x17e0",
+      "class": "0x108000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x00",
+      "lspci": "c4:00.2 Encryption controller [1080]: Advanced Micro Devices, Inc. [AMD] Strix/Krackan/Strix Halo CCP/ASP [1022:17e0]"
+    },
+    {
+      "slot": "0000:c4:00.4",
+      "vendor": "0x1022",
+      "device": "0x1587",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x00",
+      "lspci": "c4:00.4 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Strix Halo USB 3.1 xHCI [1022:1587]"
+    },
+    {
+      "slot": "0000:c4:00.5",
+      "vendor": "0x1022",
+      "device": "0x15e2",
+      "class": "0x048000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x70",
+      "lspci": "c4:00.5 Multimedia controller [0480]: Advanced Micro Devices, Inc. [AMD] Audio Coprocessor [1022:15e2] (rev 70)"
+    },
+    {
+      "slot": "0000:c4:00.6",
+      "vendor": "0x1022",
+      "device": "0x15e3",
+      "class": "0x040300",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x00",
+      "lspci": "c4:00.6 Audio device [0403]: Advanced Micro Devices, Inc. [AMD] Ryzen HD Audio Controller [1022:15e3]"
+    },
+    {
+      "slot": "0000:c5:00.0",
+      "vendor": "0x1022",
+      "device": "0x150d",
+      "class": "0x130000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x00",
+      "lspci": "c5:00.0 Non-Essential Instrumentation [1300]: Advanced Micro Devices, Inc. [AMD] Strix/Strix Halo PCIe Dummy Function [1022:150d]"
+    },
+    {
+      "slot": "0000:c5:00.1",
+      "vendor": "0x1022",
+      "device": "0x17f0",
+      "class": "0x118000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x11",
+      "lspci": "c5:00.1 Signal processing controller [1180]: Advanced Micro Devices, Inc. [AMD] Strix/Krackan/Strix Halo Neural Processing Unit [1022:17f0] (rev 11)"
+    },
+    {
+      "slot": "0000:c6:00.0",
+      "vendor": "0x1022",
+      "device": "0x150d",
+      "class": "0x130000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x00",
+      "lspci": "c6:00.0 Non-Essential Instrumentation [1300]: Advanced Micro Devices, Inc. [AMD] Strix/Strix Halo PCIe Dummy Function [1022:150d]"
+    },
+    {
+      "slot": "0000:c6:00.3",
+      "vendor": "0x1022",
+      "device": "0x1588",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x00",
+      "lspci": "c6:00.3 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Strix Halo USB 3.1 xHCI [1022:1588]"
+    },
+    {
+      "slot": "0000:c6:00.4",
+      "vendor": "0x1022",
+      "device": "0x1589",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x00",
+      "lspci": "c6:00.4 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Strix Halo USB 3.1 xHCI [1022:1589]"
+    },
+    {
+      "slot": "0000:c6:00.5",
+      "vendor": "0x1022",
+      "device": "0x158b",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1fb3",
+      "revision": "0x00",
+      "lspci": "c6:00.5 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] Strix Halo USB 3.1 xHCI [1022:158b]"
+    }
+  ],
+  "power_supply": {
+    "ACAD": {
+      "type": "Mains"
+    },
+    "BAT0": {
+      "type": "Battery",
+      "present": "1",
+      "scope": "System",
+      "technology": "Li-ion",
+      "manufacturer": "ASUSTeK",
+      "model_name": "GZ30257",
+      "energy_full_design": "70000000"
+    }
+  },
+  "lid": [],
+  "input": [
+    {
+      "name": "Power Button",
+      "id": "Bus=0019 Vendor=0000 Product=0001 Version=0000"
+    },
+    {
+      "name": "Video Bus",
+      "id": "Bus=0019 Vendor=0000 Product=0006 Version=0000"
+    },
+    {
+      "name": "Asus WMI hotkeys",
+      "id": "Bus=0019 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "ASUSTeK Computer Inc. GZ302EA-Keyboard",
+      "id": "Bus=0003 Vendor=0b05 Product=1a30 Version=0110"
+    },
+    {
+      "name": "ASUSTeK Computer Inc. GZ302EA-Keyboard Mouse",
+      "id": "Bus=0003 Vendor=0b05 Product=1a30 Version=0110"
+    },
+    {
+      "name": "ASUSTeK Computer Inc. GZ302EA-Keyboard Touchpad",
+      "id": "Bus=0003 Vendor=0b05 Product=1a30 Version=0110"
+    },
+    {
+      "name": "ELAN9008:00 04F3:4313",
+      "id": "Bus=0018 Vendor=04f3 Product=4313 Version=0100"
+    },
+    {
+      "name": "Intel HID switches",
+      "id": "Bus=0019 Vendor=0000 Product=0000 Version=0000"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+#!/bin/bash
+
+# hwlab:summary=Dry-run Omarchy's hardware setup as if on a laptop
+
+set -euo pipefail
+source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../lib/hwlab.sh"
+source "$HWLAB_ROOT/lib/stage.sh"
+
+usage() {
+  cat <<USAGE
+Usage: hwlab apply-hardware <profile> [--omarchy DIR] [--json] [--keep]
+
+Runs omarchy-apply-hardware from the Omarchy tree (/usr/share/omarchy by default)
+as if on the laptop, then lists the setup steps that ran and what they would have
+installed, enabled and written. --json prints that as one JSON object.
+USAGE
+}
+
+omarchy=/usr/share/omarchy keep=0 json=0 profile=""
+while (( $# )); do
+  case $1 in
+    --omarchy) omarchy=$2; shift ;;
+    --keep) keep=1 ;;
+    --json) json=1 ;;
+    -h | --help) usage; exit 0 ;;
+    *) profile=$1 ;;
+  esac
+  shift
+done
+if [[ -z $profile ]]; then
+  usage >&2
+  exit 1
+fi
+profile=$(hwlab_profile "$profile")
+omarchy=$(hwlab_omarchy "$omarchy")
+
+hwlab_stage_begin "$profile" "$keep"
+
+status=0
+hwlab_sandbox "$omarchy" omarchy-apply-hardware --install-user "$USER" >"$HWLAB_STAGE/output" 2>&1 || status=$?
+
+result=$(hwlab_result "$profile" "$status" "$omarchy")
+
+if (( json )); then
+  echo "$result"
+else
+  echo "steps run:"
+  jq -r '.steps[] | "  \(.)"' <<<"$result"
+  echo
+  echo "end of the install log:"
+  if [[ -f $HWLAB_STAGE/varlog/omarchy-install.log ]]; then
+    tail -n 4 "$HWLAB_STAGE/varlog/omarchy-install.log" | sed 's/^/  /'
+  else
+    # Setup ended before it logged anything; its own output says why.
+    tail -n 4 "$HWLAB_STAGE/output" | sed 's/^/  /'
+  fi
+  hwlab_report <<<"$result"
+fi
+exit "$status"

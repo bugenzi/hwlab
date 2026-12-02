@@ -1,0 +1,391 @@
+{
+  "title": "Razer Blade 16 (2024, RZ09-0510, Core i9-14900HX, RTX 4090)",
+  "source": "DMI and PCI from linux-hardware.org probe of computer E8F595BE10A6 (github.com/linuxhw/DMI and linuxhw/LsPCI, Notebook/Razer/Blade/Blade 16 - RZ09-0510, Arch, kernel 6.10.8-zen). The iGPU is absent from the probe (dGPU-only MUX mode). Power supplies, lid and input names filled in by hand.",
+  "arch": "x86_64",
+  "dmi": {
+    "bios_date": "12/14/2023",
+    "bios_release": "1.2",
+    "bios_vendor": "Razer",
+    "bios_version": "1.02",
+    "board_name": "SO6100",
+    "board_vendor": "Razer",
+    "board_version": "4",
+    "chassis_type": "10",
+    "chassis_vendor": "Razer",
+    "ec_firmware_release": "1.0",
+    "product_family": "1A58300A Razer Blade",
+    "product_name": "Blade 16 - RZ09-0510",
+    "product_sku": "RZ09-05102EJ9",
+    "product_version": "10.04",
+    "sys_vendor": "Razer"
+  },
+  "pci": [
+    {
+      "slot": "0000:00:00.0",
+      "vendor": "0x8086",
+      "device": "0xa702",
+      "class": "0x060000",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x01",
+      "lspci": "00:00.0 Host bridge [0600]: Intel Corporation Device [8086:a702] (rev 01)"
+    },
+    {
+      "slot": "0000:00:01.0",
+      "vendor": "0x8086",
+      "device": "0xa70d",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x01",
+      "lspci": "00:01.0 PCI bridge [0604]: Intel Corporation Raptor Lake PCI Express 5.0 Graphics Port (PEG010) [8086:a70d] (rev 01)"
+    },
+    {
+      "slot": "0000:00:04.0",
+      "vendor": "0x8086",
+      "device": "0xa71d",
+      "class": "0x118000",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x01",
+      "lspci": "00:04.0 Signal processing controller [1180]: Intel Corporation Raptor Lake Dynamic Platform and Thermal Framework Processor Participant [8086:a71d] (rev 01)"
+    },
+    {
+      "slot": "0000:00:08.0",
+      "vendor": "0x8086",
+      "device": "0xa74f",
+      "class": "0x088000",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x01",
+      "lspci": "00:08.0 System peripheral [0880]: Intel Corporation GNA Scoring Accelerator module [8086:a74f] (rev 01)"
+    },
+    {
+      "slot": "0000:00:0a.0",
+      "vendor": "0x8086",
+      "device": "0xa77d",
+      "class": "0x118000",
+      "revision": "0x01",
+      "lspci": "00:0a.0 Signal processing controller [1180]: Intel Corporation Raptor Lake Crashlog and Telemetry [8086:a77d] (rev 01)"
+    },
+    {
+      "slot": "0000:00:14.0",
+      "vendor": "0x8086",
+      "device": "0x7a60",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x11",
+      "lspci": "00:14.0 USB controller [0c03]: Intel Corporation Raptor Lake USB 3.2 Gen 2x2 (20 Gb/s) XHCI Host Controller [8086:7a60] (rev 11)"
+    },
+    {
+      "slot": "0000:00:14.2",
+      "vendor": "0x8086",
+      "device": "0x7a27",
+      "class": "0x050000",
+      "revision": "0x11",
+      "lspci": "00:14.2 RAM memory [0500]: Intel Corporation Raptor Lake-S PCH Shared SRAM [8086:7a27] (rev 11)"
+    },
+    {
+      "slot": "0000:00:15.0",
+      "vendor": "0x8086",
+      "device": "0x7a4c",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x11",
+      "lspci": "00:15.0 Serial bus controller [0c80]: Intel Corporation Raptor Lake Serial IO I2C Host Controller #0 [8086:7a4c] (rev 11)"
+    },
+    {
+      "slot": "0000:00:16.0",
+      "vendor": "0x8086",
+      "device": "0x7a68",
+      "class": "0x078000",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x11",
+      "lspci": "00:16.0 Communication controller [0780]: Intel Corporation Raptor Lake CSME HECI #1 [8086:7a68] (rev 11)"
+    },
+    {
+      "slot": "0000:00:1a.0",
+      "vendor": "0x8086",
+      "device": "0x7a48",
+      "class": "0x060400",
+      "revision": "0x11",
+      "lspci": "00:1a.0 PCI bridge [0604]: Intel Corporation Raptor Lake PCI Express Root Port #25 [8086:7a48] (rev 11)"
+    },
+    {
+      "slot": "0000:00:1b.0",
+      "vendor": "0x8086",
+      "device": "0x7a44",
+      "class": "0x060400",
+      "revision": "0x11",
+      "lspci": "00:1b.0 PCI bridge [0604]: Intel Corporation Raptor Lake PCI Express Root Port #21 [8086:7a44] (rev 11)"
+    },
+    {
+      "slot": "0000:00:1c.0",
+      "vendor": "0x8086",
+      "device": "0x7a38",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x11",
+      "lspci": "00:1c.0 PCI bridge [0604]: Intel Corporation Raptor Lake PCI Express Root Port #1 [8086:7a38] (rev 11)"
+    },
+    {
+      "slot": "0000:00:1c.7",
+      "vendor": "0x8086",
+      "device": "0x7a3f",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x11",
+      "lspci": "00:1c.7 PCI bridge [0604]: Intel Corporation Device [8086:7a3f] (rev 11)"
+    },
+    {
+      "slot": "0000:00:1d.0",
+      "vendor": "0x8086",
+      "device": "0x7a34",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x11",
+      "lspci": "00:1d.0 PCI bridge [0604]: Intel Corporation Device [8086:7a34] (rev 11)"
+    },
+    {
+      "slot": "0000:00:1f.0",
+      "vendor": "0x8086",
+      "device": "0x7a0c",
+      "class": "0x060100",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x11",
+      "lspci": "00:1f.0 ISA bridge [0601]: Intel Corporation Device [8086:7a0c] (rev 11)"
+    },
+    {
+      "slot": "0000:00:1f.3",
+      "vendor": "0x8086",
+      "device": "0x7a50",
+      "class": "0x040100",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x11",
+      "lspci": "00:1f.3 Multimedia audio controller [0401]: Intel Corporation Raptor Lake High Definition Audio Controller [8086:7a50] (rev 11)"
+    },
+    {
+      "slot": "0000:00:1f.4",
+      "vendor": "0x8086",
+      "device": "0x7a23",
+      "class": "0x0c0500",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x11",
+      "lspci": "00:1f.4 SMBus [0c05]: Intel Corporation Raptor Lake-S PCH SMBus Controller [8086:7a23] (rev 11)"
+    },
+    {
+      "slot": "0000:00:1f.5",
+      "vendor": "0x8086",
+      "device": "0x7a24",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x11",
+      "lspci": "00:1f.5 Serial bus controller [0c80]: Intel Corporation Raptor Lake SPI (flash) Controller [8086:7a24] (rev 11)"
+    },
+    {
+      "slot": "0000:01:00.0",
+      "vendor": "0x10de",
+      "device": "0x2757",
+      "class": "0x030000",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0xa1",
+      "lspci": "01:00.0 VGA compatible controller [0300]: NVIDIA Corporation GN21-X11 [10de:2757] (rev a1)"
+    },
+    {
+      "slot": "0000:01:00.1",
+      "vendor": "0x10de",
+      "device": "0x22bb",
+      "class": "0x040300",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0xa1",
+      "lspci": "01:00.1 Audio device [0403]: NVIDIA Corporation Device [10de:22bb] (rev a1)"
+    },
+    {
+      "slot": "0000:02:00.0",
+      "vendor": "0x8086",
+      "device": "0x1133",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x02",
+      "lspci": "02:00.0 PCI bridge [0604]: Intel Corporation Device [8086:1133] (rev 02)"
+    },
+    {
+      "slot": "0000:03:00.0",
+      "vendor": "0x8086",
+      "device": "0x1133",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x02",
+      "lspci": "03:00.0 PCI bridge [0604]: Intel Corporation Device [8086:1133] (rev 02)"
+    },
+    {
+      "slot": "0000:03:01.0",
+      "vendor": "0x8086",
+      "device": "0x1133",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x02",
+      "lspci": "03:01.0 PCI bridge [0604]: Intel Corporation Device [8086:1133] (rev 02)"
+    },
+    {
+      "slot": "0000:03:02.0",
+      "vendor": "0x8086",
+      "device": "0x1133",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x02",
+      "lspci": "03:02.0 PCI bridge [0604]: Intel Corporation Device [8086:1133] (rev 02)"
+    },
+    {
+      "slot": "0000:03:03.0",
+      "vendor": "0x8086",
+      "device": "0x1133",
+      "class": "0x060400",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x02",
+      "lspci": "03:03.0 PCI bridge [0604]: Intel Corporation Device [8086:1133] (rev 02)"
+    },
+    {
+      "slot": "0000:04:00.0",
+      "vendor": "0x8086",
+      "device": "0x1134",
+      "class": "0x0c0340",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x00",
+      "lspci": "04:00.0 USB controller [0c03]: Intel Corporation Device [8086:1134]"
+    },
+    {
+      "slot": "0000:06:00.0",
+      "vendor": "0x8086",
+      "device": "0x1135",
+      "class": "0x0c0330",
+      "revision": "0x00",
+      "lspci": "06:00.0 USB controller [0c03]: Intel Corporation Device [8086:1135]"
+    },
+    {
+      "slot": "0000:6c:00.0",
+      "vendor": "0x144d",
+      "device": "0xa80a",
+      "class": "0x010802",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xa801",
+      "revision": "0x00",
+      "lspci": "6c:00.0 Non-Volatile memory controller [0108]: Samsung Electronics Co Ltd NVMe SSD Controller PM9A1/PM9A3/980PRO [144d:a80a]"
+    },
+    {
+      "slot": "0000:6d:00.0",
+      "vendor": "0x10ec",
+      "device": "0x525a",
+      "class": "0xff0000",
+      "subsystem_vendor": "0x1a58",
+      "subsystem_device": "0x300a",
+      "revision": "0x01",
+      "lspci": "6d:00.0 Unassigned class [ff00]: Realtek Semiconductor Co., Ltd. RTS525A PCI Express Card Reader [10ec:525a] (rev 01)"
+    },
+    {
+      "slot": "0000:6e:00.0",
+      "vendor": "0x8086",
+      "device": "0x272b",
+      "class": "0x028000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x00f4",
+      "revision": "0x1a",
+      "lspci": "6e:00.0 Network controller [0280]: Intel Corporation Wi-Fi 7(802.11be) AX1775*/AX1790*/BE20*/BE401/BE1750* 2x2 [8086:272b] (rev 1a)"
+    },
+    {
+      "slot": "0000:6f:00.0",
+      "vendor": "0x144d",
+      "device": "0xa80a",
+      "class": "0x010802",
+      "subsystem_vendor": "0x144d",
+      "subsystem_device": "0xa801",
+      "revision": "0x00",
+      "lspci": "6f:00.0 Non-Volatile memory controller [0108]: Samsung Electronics Co Ltd NVMe SSD Controller PM9A1/PM9A3/980PRO [144d:a80a]"
+    }
+  ],
+  "power_supply": {
+    "AC0": {
+      "type": "Mains"
+    },
+    "BAT0": {
+      "type": "Battery",
+      "present": "1",
+      "scope": "System",
+      "technology": "Li-ion",
+      "manufacturer": "Razer",
+      "model_name": "Razer Blade",
+      "energy_full_design": "95200000"
+    }
+  },
+  "lid": [
+    "LID0"
+  ],
+  "input": [
+    {
+      "name": "Lid Switch",
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+    },
+    {
+      "name": "Power Button",
+      "id": "Bus=0019 Vendor=0000 Product=0001 Version=0000"
+    },
+    {
+      "name": "Video Bus",
+      "id": "Bus=0019 Vendor=0000 Product=0006 Version=0000"
+    },
+    {
+      "name": "Intel HID events",
+      "id": "Bus=0019 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "Razer Razer Blade",
+      "id": "Bus=0003 Vendor=1532 Product=029f Version=0111"
+    },
+    {
+      "name": "Razer Razer Blade Keyboard",
+      "id": "Bus=0003 Vendor=1532 Product=029f Version=0111"
+    },
+    {
+      "name": "Razer Razer Blade Consumer Control",
+      "id": "Bus=0003 Vendor=1532 Product=029f Version=0111"
+    },
+    {
+      "name": "Razer Razer Blade System Control",
+      "id": "Bus=0003 Vendor=1532 Product=029f Version=0111"
+    },
+    {
+      "name": "PNP0C50:00 06CB:CF1B Mouse",
+      "id": "Bus=0018 Vendor=06cb Product=cf1b Version=0100"
+    },
+    {
+      "name": "PNP0C50:00 06CB:CF1B Touchpad",
+      "id": "Bus=0018 Vendor=06cb Product=cf1b Version=0100"
+    },
+    {
+      "name": "HDA Intel PCH Headphone",
+      "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "HDA NVidia HDMI/DP,pcm=3",
+      "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
+    }
+  ]
+}

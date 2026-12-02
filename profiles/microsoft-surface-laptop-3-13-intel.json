@@ -1,0 +1,251 @@
+{
+  "title": "Microsoft Surface Laptop 3 (13.5-inch, Intel Ice Lake)",
+  "source": "DMI and lspci from linux-hardware.org probe hwid 1C7E565DCB2D (github.com/linuxhw/LsPCI and linuxhw/DMI, Manjaro 21.2, kernel 5.15.7). Power supplies, lid and input names filled by hand after linux-surface docs (keyboard and touchpad are HID devices behind the Surface Aggregator Module), not captured.",
+  "arch": "x86_64",
+  "dmi": {
+    "bios_date": "04/30/2021",
+    "bios_vendor": "Microsoft Corporation",
+    "bios_version": "9.106.140",
+    "board_name": "Surface Laptop 3",
+    "board_vendor": "Microsoft Corporation",
+    "board_version": "Not Specified",
+    "chassis_type": "9",
+    "chassis_vendor": "Microsoft Corporation",
+    "chassis_version": "Not Specified",
+    "product_family": "Surface",
+    "product_name": "Surface Laptop 3",
+    "product_sku": "Surface_Laptop_3_1867:1868",
+    "product_version": "124I:00036T:000M:0300000D:0B:07F:1C:05P:48S:01E:0Y:0K:0U:02",
+    "sys_vendor": "Microsoft Corporation"
+  },
+  "pci": [
+    {
+      "slot": "0000:00:00.0",
+      "vendor": "0x8086",
+      "device": "0x8a12",
+      "class": "0x060000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x03",
+      "lspci": "00:00.0 Host bridge [0600]: Intel Corporation Ice Lake-LP Processor Host Bridge/DRAM Registers [8086:8a12] (rev 03)"
+    },
+    {
+      "slot": "0000:00:02.0",
+      "vendor": "0x8086",
+      "device": "0x8a52",
+      "class": "0x030000",
+      "subsystem_vendor": "0x1414",
+      "subsystem_device": "0x0035",
+      "revision": "0x07",
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Iris Plus Graphics G7 [8086:8a52] (rev 07)"
+    },
+    {
+      "slot": "0000:00:04.0",
+      "vendor": "0x8086",
+      "device": "0x8a03",
+      "class": "0x118000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x03",
+      "lspci": "00:04.0 Signal processing controller [1180]: Intel Corporation Device [8086:8a03] (rev 03)"
+    },
+    {
+      "slot": "0000:00:0d.0",
+      "vendor": "0x8086",
+      "device": "0x8a13",
+      "class": "0x0c0330",
+      "revision": "0x03",
+      "lspci": "00:0d.0 USB controller [0c03]: Intel Corporation Ice Lake Thunderbolt 3 USB Controller [8086:8a13] (rev 03)"
+    },
+    {
+      "slot": "0000:00:14.0",
+      "vendor": "0x8086",
+      "device": "0x34ed",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x30",
+      "lspci": "00:14.0 USB controller [0c03]: Intel Corporation Ice Lake-LP USB 3.1 xHCI Host Controller [8086:34ed] (rev 30)"
+    },
+    {
+      "slot": "0000:00:14.2",
+      "vendor": "0x8086",
+      "device": "0x34ef",
+      "class": "0x050000",
+      "revision": "0x30",
+      "lspci": "00:14.2 RAM memory [0500]: Intel Corporation Ice Lake-LP DRAM Controller [8086:34ef] (rev 30)"
+    },
+    {
+      "slot": "0000:00:14.3",
+      "vendor": "0x8086",
+      "device": "0x34f0",
+      "class": "0x028000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0074",
+      "revision": "0x30",
+      "lspci": "00:14.3 Network controller [0280]: Intel Corporation Ice Lake-LP PCH CNVi WiFi [8086:34f0] (rev 30)"
+    },
+    {
+      "slot": "0000:00:15.0",
+      "vendor": "0x8086",
+      "device": "0x34e8",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x30",
+      "lspci": "00:15.0 Serial bus controller [0c80]: Intel Corporation Ice Lake-LP Serial IO I2C Controller #0 [8086:34e8] (rev 30)"
+    },
+    {
+      "slot": "0000:00:15.1",
+      "vendor": "0x8086",
+      "device": "0x34e9",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x30",
+      "lspci": "00:15.1 Serial bus controller [0c80]: Intel Corporation Ice Lake-LP Serial IO I2C Controller #1 [8086:34e9] (rev 30)"
+    },
+    {
+      "slot": "0000:00:16.0",
+      "vendor": "0x8086",
+      "device": "0x34e0",
+      "class": "0x078000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x30",
+      "lspci": "00:16.0 Communication controller [0780]: Intel Corporation Ice Lake-LP Management Engine [8086:34e0] (rev 30)"
+    },
+    {
+      "slot": "0000:00:16.4",
+      "vendor": "0x8086",
+      "device": "0x34e4",
+      "class": "0x078000",
+      "subsystem_vendor": "0x1414",
+      "subsystem_device": "0x0041",
+      "revision": "0x30",
+      "lspci": "00:16.4 Communication controller [0780]: Intel Corporation Device [8086:34e4] (rev 30)"
+    },
+    {
+      "slot": "0000:00:19.0",
+      "vendor": "0x8086",
+      "device": "0x34c5",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x30",
+      "lspci": "00:19.0 Serial bus controller [0c80]: Intel Corporation Ice Lake-LP Serial IO I2c Controller #4 [8086:34c5] (rev 30)"
+    },
+    {
+      "slot": "0000:00:1d.0",
+      "vendor": "0x8086",
+      "device": "0x34b0",
+      "class": "0x060400",
+      "revision": "0x30",
+      "lspci": "00:1d.0 PCI bridge [0604]: Intel Corporation Ice Lake-LP PCI Express Root Port #9 [8086:34b0] (rev 30)"
+    },
+    {
+      "slot": "0000:00:1e.0",
+      "vendor": "0x8086",
+      "device": "0x34a8",
+      "class": "0x078000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x30",
+      "lspci": "00:1e.0 Communication controller [0780]: Intel Corporation Ice Lake-LP Serial IO UART Controller #0 [8086:34a8] (rev 30)"
+    },
+    {
+      "slot": "0000:00:1f.0",
+      "vendor": "0x8086",
+      "device": "0x3482",
+      "class": "0x060100",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x30",
+      "lspci": "00:1f.0 ISA bridge [0601]: Intel Corporation Ice Lake-LP LPC Controller [8086:3482] (rev 30)"
+    },
+    {
+      "slot": "0000:00:1f.3",
+      "vendor": "0x8086",
+      "device": "0x34c8",
+      "class": "0x040380",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x30",
+      "lspci": "00:1f.3 Audio device [0403]: Intel Corporation Ice Lake-LP Smart Sound Technology Audio Controller [8086:34c8] (rev 30)"
+    },
+    {
+      "slot": "0000:00:1f.5",
+      "vendor": "0x8086",
+      "device": "0x34a4",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x30",
+      "lspci": "00:1f.5 Serial bus controller [0c80]: Intel Corporation Ice Lake-LP SPI Controller [8086:34a4] (rev 30)"
+    },
+    {
+      "slot": "0000:01:00.0",
+      "vendor": "0x1e0f",
+      "device": "0x0001",
+      "class": "0x010802",
+      "subsystem_vendor": "0x1e0f",
+      "subsystem_device": "0x0001",
+      "revision": "0x00",
+      "lspci": "01:00.0 Non-Volatile memory controller [0108]: KIOXIA Corporation Device [1e0f:0001]"
+    }
+  ],
+  "power_supply": {
+    "ADP1": {
+      "type": "Mains"
+    },
+    "BAT1": {
+      "type": "Battery",
+      "present": "1",
+      "manufacturer": "SMP",
+      "model_name": "M1087146",
+      "technology": "Li-ion",
+      "energy_full_design": "45800000"
+    }
+  },
+  "lid": [
+    "LID0"
+  ],
+  "input": [
+    {
+      "name": "Lid Switch",
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+    },
+    {
+      "name": "Power Button",
+      "id": "Bus=0019 Vendor=0000 Product=0001 Version=0000"
+    },
+    {
+      "name": "Sleep Button",
+      "id": "Bus=0019 Vendor=0000 Product=0003 Version=0000"
+    },
+    {
+      "name": "Video Bus",
+      "id": "Bus=0019 Vendor=0000 Product=0006 Version=0000"
+    },
+    {
+      "name": "Microsoft Surface 045E:09AE Keyboard",
+      "id": "Bus=0005 Vendor=045e Product=09ae Version=0001"
+    },
+    {
+      "name": "Microsoft Surface 045E:09AE Touchpad",
+      "id": "Bus=0005 Vendor=045e Product=09ae Version=0001"
+    },
+    {
+      "name": "Microsoft Surface 045E:09AE Consumer Control",
+      "id": "Bus=0005 Vendor=045e Product=09ae Version=0001"
+    },
+    {
+      "name": "Intel HID events",
+      "id": "Bus=0019 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "sof-hda-dsp Headphone",
+      "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
+    }
+  ]
+}

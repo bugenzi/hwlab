@@ -1,0 +1,20 @@
+{
+  "title": "Generic ARM laptop without a PCI bus",
+  "source": "modeled on omacom/omarchy#19603: lspci fails on machines with no PCI bus",
+  "arch": "aarch64",
+  "dmi": {
+    "sys_vendor": "Generic",
+    "product_name": "ARM Laptop (no PCI)",
+    "product_family": "ARM",
+    "bios_vendor": "U-Boot",
+    "bios_version": "2025.01",
+    "chassis_type": "10"
+  },
+  "pci": null,
+  "power_supply": {
+    "BAT0": {"type": "Battery", "technology": "Li-poly"},
+    "AC": {"type": "Mains"}
+  },
+  "lid": ["LID0"],
+  "input": [{"name": "Generic Keyboard"}, {"name": "Generic Touchpad"}]
+}

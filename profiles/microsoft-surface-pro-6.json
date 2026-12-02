@@ -1,0 +1,289 @@
+{
+  "title": "Microsoft Surface Pro 6 (Intel Kaby Lake R, Marvell Wi-Fi)",
+  "source": "DMI and lspci from linux-hardware.org probe hwid 289D8715C794 (github.com/linuxhw/LsPCI and linuxhw/DMI, OpenMandriva 4.3, kernel 5.16.7). Power supplies and input names filled by hand after linux-surface docs (USB Type Cover 045e:096f, IPTS touchscreen), not captured; no ACPI lid, as on a tablet.",
+  "arch": "x86_64",
+  "dmi": {
+    "bios_date": "05.07.2014",
+    "bios_vendor": "Microsoft Corporation",
+    "bios_version": "238.167.768",
+    "board_name": "Surface Pro 6",
+    "board_vendor": "Microsoft Corporation",
+    "board_version": "Not Specified",
+    "chassis_type": "9",
+    "chassis_vendor": "Microsoft Corporation",
+    "chassis_version": "Not Specified",
+    "product_family": "Surface",
+    "product_name": "Surface Pro 6",
+    "product_sku": "Surface_Pro_6_1796_Commercial",
+    "product_version": "124000000000000000000000D:0B:13F:5C:10P:38S:01E:0",
+    "sys_vendor": "Microsoft Corporation"
+  },
+  "pci": [
+    {
+      "slot": "0000:00:00.0",
+      "vendor": "0x8086",
+      "device": "0x5914",
+      "class": "0x060000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x2015",
+      "revision": "0x08",
+      "lspci": "00:00.0 Host bridge [0600]: Intel Corporation Xeon E3-1200 v6/7th Gen Core Processor Host Bridge/DRAM Registers [8086:5914] (rev 08)"
+    },
+    {
+      "slot": "0000:00:02.0",
+      "vendor": "0x8086",
+      "device": "0x5917",
+      "class": "0x030000",
+      "subsystem_vendor": "0x1414",
+      "subsystem_device": "0x0026",
+      "revision": "0x07",
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation UHD Graphics 620 [8086:5917] (rev 07)"
+    },
+    {
+      "slot": "0000:00:04.0",
+      "vendor": "0x8086",
+      "device": "0x1903",
+      "class": "0x118000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x2015",
+      "revision": "0x08",
+      "lspci": "00:04.0 Signal processing controller [1180]: Intel Corporation Xeon E3-1200 v5/E3-1500 v5/6th Gen Core Processor Thermal Subsystem [8086:1903] (rev 08)"
+    },
+    {
+      "slot": "0000:00:05.0",
+      "vendor": "0x8086",
+      "device": "0x1919",
+      "class": "0x048000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x2015",
+      "revision": "0x01",
+      "lspci": "00:05.0 Multimedia controller [0480]: Intel Corporation Xeon E3-1200 v5/E3-1500 v5/6th Gen Core Processor Imaging Unit [8086:1919] (rev 01)"
+    },
+    {
+      "slot": "0000:00:13.0",
+      "vendor": "0x8086",
+      "device": "0x9d35",
+      "class": "0x000000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:13.0 Non-VGA unclassified device [0000]: Intel Corporation Sunrise Point-LP Integrated Sensor Hub [8086:9d35] (rev 21)"
+    },
+    {
+      "slot": "0000:00:14.0",
+      "vendor": "0x8086",
+      "device": "0x9d2f",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:14.0 USB controller [0c03]: Intel Corporation Sunrise Point-LP USB 3.0 xHCI Controller [8086:9d2f] (rev 21)"
+    },
+    {
+      "slot": "0000:00:14.2",
+      "vendor": "0x8086",
+      "device": "0x9d31",
+      "class": "0x118000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:14.2 Signal processing controller [1180]: Intel Corporation Sunrise Point-LP Thermal subsystem [8086:9d31] (rev 21)"
+    },
+    {
+      "slot": "0000:00:14.3",
+      "vendor": "0x8086",
+      "device": "0x9d32",
+      "class": "0x048000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x01",
+      "lspci": "00:14.3 Multimedia controller [0480]: Intel Corporation CSI-2 Host Controller [8086:9d32] (rev 01)"
+    },
+    {
+      "slot": "0000:00:15.0",
+      "vendor": "0x8086",
+      "device": "0x9d60",
+      "class": "0x118000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:15.0 Signal processing controller [1180]: Intel Corporation Sunrise Point-LP Serial IO I2C Controller #0 [8086:9d60] (rev 21)"
+    },
+    {
+      "slot": "0000:00:15.1",
+      "vendor": "0x8086",
+      "device": "0x9d61",
+      "class": "0x118000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:15.1 Signal processing controller [1180]: Intel Corporation Sunrise Point-LP Serial IO I2C Controller #1 [8086:9d61] (rev 21)"
+    },
+    {
+      "slot": "0000:00:15.2",
+      "vendor": "0x8086",
+      "device": "0x9d62",
+      "class": "0x118000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:15.2 Signal processing controller [1180]: Intel Corporation Sunrise Point-LP Serial IO I2C Controller #2 [8086:9d62] (rev 21)"
+    },
+    {
+      "slot": "0000:00:15.3",
+      "vendor": "0x8086",
+      "device": "0x9d63",
+      "class": "0x118000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:15.3 Signal processing controller [1180]: Intel Corporation Sunrise Point-LP Serial IO I2C Controller #3 [8086:9d63] (rev 21)"
+    },
+    {
+      "slot": "0000:00:16.0",
+      "vendor": "0x8086",
+      "device": "0x9d3a",
+      "class": "0x078000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:16.0 Communication controller [0780]: Intel Corporation Sunrise Point-LP CSME HECI #1 [8086:9d3a] (rev 21)"
+    },
+    {
+      "slot": "0000:00:16.4",
+      "vendor": "0x8086",
+      "device": "0x9d3e",
+      "class": "0x078000",
+      "revision": "0x21",
+      "lspci": "00:16.4 Communication controller [0780]: Intel Corporation Device [8086:9d3e] (rev 21)"
+    },
+    {
+      "slot": "0000:00:1c.0",
+      "vendor": "0x8086",
+      "device": "0x9d13",
+      "class": "0x060400",
+      "revision": "0xf1",
+      "lspci": "00:1c.0 PCI bridge [0604]: Intel Corporation Sunrise Point-LP PCI Express Root Port #4 [8086:9d13] (rev f1)"
+    },
+    {
+      "slot": "0000:00:1d.0",
+      "vendor": "0x8086",
+      "device": "0x9d18",
+      "class": "0x060400",
+      "revision": "0xf1",
+      "lspci": "00:1d.0 PCI bridge [0604]: Intel Corporation Sunrise Point-LP PCI Express Root Port #9 [8086:9d18] (rev f1)"
+    },
+    {
+      "slot": "0000:00:1e.0",
+      "vendor": "0x8086",
+      "device": "0x9d27",
+      "class": "0x118000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:1e.0 Signal processing controller [1180]: Intel Corporation Sunrise Point-LP Serial IO UART Controller #0 [8086:9d27] (rev 21)"
+    },
+    {
+      "slot": "0000:00:1f.0",
+      "vendor": "0x8086",
+      "device": "0x9d4e",
+      "class": "0x060100",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:1f.0 ISA bridge [0601]: Intel Corporation Sunrise Point LPC Controller/eSPI Controller [8086:9d4e] (rev 21)"
+    },
+    {
+      "slot": "0000:00:1f.2",
+      "vendor": "0x8086",
+      "device": "0x9d21",
+      "class": "0x058000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:1f.2 Memory controller [0580]: Intel Corporation Sunrise Point-LP PMC [8086:9d21] (rev 21)"
+    },
+    {
+      "slot": "0000:00:1f.3",
+      "vendor": "0x8086",
+      "device": "0x9d71",
+      "class": "0x040380",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:1f.3 Audio device [0403]: Intel Corporation Sunrise Point-LP HD Audio [8086:9d71] (rev 21)"
+    },
+    {
+      "slot": "0000:01:00.0",
+      "vendor": "0x11ab",
+      "device": "0x2b38",
+      "class": "0x020000",
+      "subsystem_vendor": "0x0008",
+      "subsystem_device": "0x045e",
+      "revision": "0x00",
+      "lspci": "01:00.0 Ethernet controller [0200]: Marvell Technology Group Ltd. 88W8897 [AVASTAR] 802.11ac Wireless [11ab:2b38]"
+    },
+    {
+      "slot": "0000:02:00.0",
+      "vendor": "0x1c5c",
+      "device": "0x1327",
+      "class": "0x010802",
+      "subsystem_vendor": "0x1c5c",
+      "subsystem_device": "0x0000",
+      "revision": "0x00",
+      "lspci": "02:00.0 Non-Volatile memory controller [0108]: SK hynix BC501 NVMe Solid State Drive [1c5c:1327]"
+    }
+  ],
+  "power_supply": {
+    "ADP1": {
+      "type": "Mains"
+    },
+    "BAT1": {
+      "type": "Battery",
+      "present": "1",
+      "manufacturer": "LGC",
+      "model_name": "M1072218",
+      "technology": "Li-ion",
+      "energy_full_design": "45000000"
+    }
+  },
+  "lid": [],
+  "input": [
+    {
+      "name": "Power Button",
+      "id": "Bus=0019 Vendor=0000 Product=0001 Version=0000"
+    },
+    {
+      "name": "Video Bus",
+      "id": "Bus=0019 Vendor=0000 Product=0006 Version=0000"
+    },
+    {
+      "name": "Intel HID events",
+      "id": "Bus=0019 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "Intel HID 5 button array",
+      "id": "Bus=0019 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "Microsoft Surface Type Cover Keyboard",
+      "id": "Bus=0003 Vendor=045e Product=096f Version=0111"
+    },
+    {
+      "name": "Microsoft Surface Type Cover Touchpad",
+      "id": "Bus=0003 Vendor=045e Product=096f Version=0111"
+    },
+    {
+      "name": "Microsoft Surface Type Cover Consumer Control",
+      "id": "Bus=0003 Vendor=045e Product=096f Version=0111"
+    },
+    {
+      "name": "IPTS 1B96:006A Touchscreen",
+      "id": "Bus=0018 Vendor=1b96 Product=006a Version=0001"
+    },
+    {
+      "name": "HDA Intel PCH Headphone",
+      "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
+    }
+  ]
+}

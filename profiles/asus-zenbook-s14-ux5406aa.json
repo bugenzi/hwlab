@@ -1,0 +1,299 @@
+{
+  "title": "ASUS Zenbook S 14 (2026, UX5406AA, Panther Lake)",
+  "source": "DMI BIOS 'UX5406AA.300' (2025-12-18) and audio subsystem 1043:1464 from omacom/omarchy#5557; product/board strings follow the UX5406SA's linux-hardware.org probes ('ASUS Zenbook S 14 UX5406SA_UX5406SA', family 'ASUS Zenbook S 14'). PCI is filled in by hand from Panther Lake IDs: the GPU is assumed to be the Arc B390 (8086:b080, Core Ultra X7 358H) and Wi-Fi the BE211 CNVi (8086:e440); neither is confirmed for this model. Power supplies and input names filled in by hand.",
+  "arch": "x86_64",
+  "dmi": {
+    "bios_vendor": "American Megatrends International, LLC.",
+    "bios_version": "UX5406AA.300",
+    "bios_date": "12/18/2025",
+    "sys_vendor": "ASUSTeK COMPUTER INC.",
+    "product_name": "ASUS Zenbook S 14 UX5406AA_UX5406AA",
+    "product_family": "ASUS Zenbook S 14",
+    "product_version": "1.0",
+    "board_vendor": "ASUSTeK COMPUTER INC.",
+    "board_name": "UX5406AA",
+    "board_version": "1.0",
+    "chassis_vendor": "ASUSTeK COMPUTER INC.",
+    "chassis_type": "10",
+    "chassis_version": "1.0"
+  },
+  "pci": [
+    {
+      "slot": "0000:00:00.0",
+      "vendor": "0x8086",
+      "device": "0xb001",
+      "class": "0x060000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x04",
+      "lspci": "00:00.0 Host bridge [0600]: Intel Corporation Core Ultra Processors (Series 3) PTL-H12Xe [8086:b001] (rev 04)"
+    },
+    {
+      "slot": "0000:00:02.0",
+      "vendor": "0x8086",
+      "device": "0xb080",
+      "class": "0x030000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x04",
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Panther Lake [Arc B390] [8086:b080] (rev 04)"
+    },
+    {
+      "slot": "0000:00:04.0",
+      "vendor": "0x8086",
+      "device": "0xb01d",
+      "class": "0x118000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x04",
+      "lspci": "00:04.0 Signal processing controller [1180]: Intel Corporation Core Ultra Processors (Series 3) DTT [8086:b01d] (rev 04)"
+    },
+    {
+      "slot": "0000:00:05.0",
+      "vendor": "0x8086",
+      "device": "0xb05d",
+      "class": "0x048000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x04",
+      "lspci": "00:05.0 Multimedia controller [0480]: Intel Corporation Core Ultra Processors (Series 3) IPU [8086:b05d] (rev 04)"
+    },
+    {
+      "slot": "0000:00:07.0",
+      "vendor": "0x8086",
+      "device": "0xe44e",
+      "class": "0x060400",
+      "revision": "0x04",
+      "lspci": "00:07.0 PCI bridge [0604]: Intel Corporation Core Ultra Processors (Series 3) USB Type-C Subsystem PCIe Root Port #21 [8086:e44e] (rev 04)"
+    },
+    {
+      "slot": "0000:00:07.1",
+      "vendor": "0x8086",
+      "device": "0xe44f",
+      "class": "0x060400",
+      "revision": "0x04",
+      "lspci": "00:07.1 PCI bridge [0604]: Intel Corporation Core Ultra Processors (Series 3) USB Type-C Subsystem PCIe Root Port #22 [8086:e44f] (rev 04)"
+    },
+    {
+      "slot": "0000:00:0a.0",
+      "vendor": "0x8086",
+      "device": "0xb07d",
+      "class": "0x118000",
+      "revision": "0x04",
+      "lspci": "00:0a.0 Signal processing controller [1180]: Intel Corporation Core Ultra Processors (Series 3) Crashlog and Telemetry [8086:b07d] (rev 04)"
+    },
+    {
+      "slot": "0000:00:0b.0",
+      "vendor": "0x8086",
+      "device": "0xb03e",
+      "class": "0x120000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x04",
+      "lspci": "00:0b.0 Processing accelerators [1200]: Intel Corporation Core Ultra Processors (Series 3) NPU [8086:b03e] (rev 04)"
+    },
+    {
+      "slot": "0000:00:0d.0",
+      "vendor": "0x8086",
+      "device": "0xe431",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x04",
+      "lspci": "00:0d.0 USB controller [0c03]: Intel Corporation Core Ultra Processors (Series 3) Type-C Subsystem xHCI [8086:e431] (rev 04)"
+    },
+    {
+      "slot": "0000:00:0d.2",
+      "vendor": "0x8086",
+      "device": "0xe433",
+      "class": "0x0c0340",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x04",
+      "lspci": "00:0d.2 USB controller [0c03]: Intel Corporation Core Ultra Processors (Series 3) Thunderbolt DMA0 [8086:e433] (rev 04)"
+    },
+    {
+      "slot": "0000:00:14.0",
+      "vendor": "0x8086",
+      "device": "0xe47d",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x01",
+      "lspci": "00:14.0 USB controller [0c03]: Intel Corporation Core Ultra Processors (Series 3) Standalone xHCI Controller [8086:e47d] (rev 01)"
+    },
+    {
+      "slot": "0000:00:14.2",
+      "vendor": "0x8086",
+      "device": "0xe47f",
+      "class": "0x050000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x01",
+      "lspci": "00:14.2 RAM memory [0500]: Intel Corporation Core Ultra Processors (Series 3) Shared SRAM [8086:e47f] (rev 01)"
+    },
+    {
+      "slot": "0000:00:14.3",
+      "vendor": "0x8086",
+      "device": "0xe440",
+      "class": "0x028000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0114",
+      "revision": "0x01",
+      "lspci": "00:14.3 Network controller [0280]: Intel Corporation Core Ultra Processors (Series 3) CNVi Wi-Fi [8086:e440] (rev 01)"
+    },
+    {
+      "slot": "0000:00:14.7",
+      "vendor": "0x8086",
+      "device": "0xe476",
+      "class": "0x0d1100",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x01",
+      "lspci": "00:14.7 Bluetooth [0d11]: Intel Corporation Core Ultra Processors (Series 3) CNVi Bluetooth [8086:e476] (rev 01)"
+    },
+    {
+      "slot": "0000:00:15.0",
+      "vendor": "0x8086",
+      "device": "0xe478",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x01",
+      "lspci": "00:15.0 Serial bus controller [0c80]: Intel Corporation Core Ultra Processors (Series 3) I2C #0 [8086:e478] (rev 01)"
+    },
+    {
+      "slot": "0000:00:15.1",
+      "vendor": "0x8086",
+      "device": "0xe479",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x01",
+      "lspci": "00:15.1 Serial bus controller [0c80]: Intel Corporation Core Ultra Processors (Series 3) I2C #1 [8086:e479] (rev 01)"
+    },
+    {
+      "slot": "0000:00:16.0",
+      "vendor": "0x8086",
+      "device": "0xe470",
+      "class": "0x078000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x01",
+      "lspci": "00:16.0 Communication controller [0780]: Intel Corporation Core Ultra Processors (Series 3) CSME HECI #1 (CSE) [8086:e470] (rev 01)"
+    },
+    {
+      "slot": "0000:00:1c.0",
+      "vendor": "0x8086",
+      "device": "0xe43c",
+      "class": "0x060400",
+      "revision": "0x01",
+      "lspci": "00:1c.0 PCI bridge [0604]: Intel Corporation Core Ultra Processors (Series 3) PCIe Root Port #5 [8086:e43c] (rev 01)"
+    },
+    {
+      "slot": "0000:00:1f.0",
+      "vendor": "0x8086",
+      "device": "0xe402",
+      "class": "0x060100",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x01",
+      "lspci": "00:1f.0 ISA bridge [0601]: Intel Corporation Core Ultra Processors (Series 3) eSPI [8086:e402] (rev 01)"
+    },
+    {
+      "slot": "0000:00:1f.3",
+      "vendor": "0x8086",
+      "device": "0xe428",
+      "class": "0x040380",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x01",
+      "lspci": "00:1f.3 Audio device [0403]: Intel Corporation Core Ultra Processors (Series 3) HD Audio [8086:e428] (rev 01)"
+    },
+    {
+      "slot": "0000:00:1f.4",
+      "vendor": "0x8086",
+      "device": "0xe422",
+      "class": "0x0c0500",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x01",
+      "lspci": "00:1f.4 SMBus [0c05]: Intel Corporation Core Ultra Processors (Series 3) SMBus [8086:e422] (rev 01)"
+    },
+    {
+      "slot": "0000:00:1f.5",
+      "vendor": "0x8086",
+      "device": "0xe423",
+      "class": "0x0c8000",
+      "subsystem_vendor": "0x1043",
+      "subsystem_device": "0x1464",
+      "revision": "0x01",
+      "lspci": "00:1f.5 Serial bus controller [0c80]: Intel Corporation Core Ultra Processors (Series 3) SPI (flash) Controller [8086:e423] (rev 01)"
+    },
+    {
+      "slot": "0000:01:00.0",
+      "vendor": "0x15b7",
+      "device": "0x5030",
+      "class": "0x010802",
+      "subsystem_vendor": "0x15b7",
+      "subsystem_device": "0x5030",
+      "revision": "0x00",
+      "lspci": "01:00.0 Non-Volatile memory controller [0108]: Sandisk Corp WD Black SN850X NVMe SSD [15b7:5030]"
+    }
+  ],
+  "power_supply": {
+    "ADP1": {
+      "type": "Mains"
+    },
+    "BAT0": {
+      "type": "Battery",
+      "present": "1",
+      "scope": "System",
+      "technology": "Li-poly",
+      "manufacturer": "ASUSTeK",
+      "model_name": "UX540651",
+      "energy_full_design": "77000000"
+    }
+  },
+  "lid": [
+    "LID"
+  ],
+  "input": [
+    {
+      "name": "Lid Switch",
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+    },
+    {
+      "name": "Power Button",
+      "id": "Bus=0019 Vendor=0000 Product=0001 Version=0000"
+    },
+    {
+      "name": "Video Bus",
+      "id": "Bus=0019 Vendor=0000 Product=0006 Version=0000"
+    },
+    {
+      "name": "Asus WMI hotkeys",
+      "id": "Bus=0019 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "Intel HID events",
+      "id": "Bus=0019 Vendor=0000 Product=0000 Version=0000"
+    },
+    {
+      "name": "AT Translated Set 2 keyboard",
+      "id": "Bus=0011 Vendor=0001 Product=0001 Version=ab83"
+    },
+    {
+      "name": "ASUF1416:00 2808:0108 Mouse",
+      "id": "Bus=0018 Vendor=2808 Product=0108 Version=0100"
+    },
+    {
+      "name": "ASUF1416:00 2808:0108 Touchpad",
+      "id": "Bus=0018 Vendor=2808 Product=0108 Version=0100"
+    },
+    {
+      "name": "sof-soundwire Headphone",
+      "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
+    }
+  ]
+}

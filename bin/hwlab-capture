@@ -1,0 +1,94 @@
+#!/bin/bash
+
+# hwlab:summary=Record this machine as a profile, without serial numbers
+
+set -euo pipefail
+source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../lib/hwlab.sh"
+
+force=0 name=""
+while (( $# )); do
+  case $1 in
+    --force) force=1 ;;
+    *) name=$1 ;;
+  esac
+  shift
+done
+[[ -n $name ]] || hwlab_die "usage: hwlab capture <name> [--force]"
+out=$HWLAB_PROFILES/$name.json
+if [[ -e $out ]] && (( ! force )); then
+  hwlab_die "$out exists; pass --force to replace it"
+fi
+
+# Reads the named attributes of a sysfs directory as a JSON object.
+attributes() {
+  local dir=$1 key
+  shift
+  for key in "$@"; do
+    [[ -r $dir/$key ]] && printf '%s\t%s\n' "$key" "$(<"$dir/$key")" 2>/dev/null || true
+  done | jq -Rn '[inputs | split("\t") | {(.[0]): .[1]}] | add // {}'
+}
+
+dmi_keys=()
+for path in /sys/class/dmi/id/*; do
+  key=${path##*/}
+  [[ -f $path && $key != "uevent" && $key != "modalias" && " ${HWLAB_PRIVATE_DMI[*]} " != *" $key "* ]] && dmi_keys+=("$key")
+done
+dmi=$(attributes /sys/class/dmi/id "${dmi_keys[@]}")
+
+lspci=$(lspci -nn 2>/dev/null || true)
+pci=$(
+  for dev in /sys/bus/pci/devices/*; do
+    [[ -e $dev ]] || continue
+    slot=${dev##*/}
+    attributes "$dev" vendor device class subsystem_vendor subsystem_device revision |
+      jq --arg slot "$slot" --arg lspci "$(grep "^${slot#0000:} " <<<"$lspci" || true)" \
+        '{slot: $slot} + . + (if $lspci != "" then {lspci: $lspci} else {} end)'
+  done | jq -s '.'
+)
+
+power_supply=$(
+  for supply in /sys/class/power_supply/*; do
+    [[ -e $supply ]] || continue
+    attributes "$supply" type present online manufacturer model_name technology energy_full_design scope |
+      jq --arg name "${supply##*/}" '{($name): .}'
+  done | jq -s 'add // {}'
+)
+
+# Desktops and VMs have no lid.
+lid='[]'
+if [[ -d /proc/acpi/button/lid ]]; then
+  lid=$(find /proc/acpi/button/lid -mindepth 1 -maxdepth 1 -printf '%f\n' | jq -Rn '[inputs]')
+fi
+
+input=$(awk -F'Name=' '
+  /^I:/ { id = substr($0, 4) }
+  /^N:/ { gsub(/"/, "", $2); printf "%s\t%s\n", $2, id }
+' /proc/bus/input/devices | jq -Rn '[inputs | split("\t") | {name: .[0], id: .[1]}]')
+
+device_tree=null
+if [[ -r /sys/firmware/devicetree/base/compatible ]]; then
+  device_tree=$(jq -n \
+    --arg compatible "$(tr '\0' '\n' </sys/firmware/devicetree/base/compatible)" \
+    --arg model "$(tr -d '\0' </sys/firmware/devicetree/base/model 2>/dev/null)" \
+    '{compatible: ($compatible | split("\n") | map(select(. != ""))), model: $model}')
+fi
+
+# soc0/serial_number names one chip, so it's left out.
+soc0=$(attributes /sys/devices/soc0 family machine soc_id revision vendor foundry_id)
+
+mkdir -p "$HWLAB_PROFILES"
+jq -n \
+  --arg source "captured with hwlab capture on $(date +%F)" \
+  --arg arch "$(uname -m)" \
+  --argjson dmi "$dmi" --argjson pci "$pci" --argjson power_supply "$power_supply" \
+  --argjson lid "$lid" --argjson input "$input" --argjson device_tree "$device_tree" --argjson soc0 "$soc0" '
+  {
+    title: ([$dmi.sys_vendor, ($dmi.product_version // $dmi.product_name)] | map(select(.)) | join(" ")),
+    source: $source, arch: $arch, dmi: $dmi, pci: $pci,
+    power_supply: $power_supply, lid: $lid, input: $input
+  }
+  + (if $device_tree then {device_tree: $device_tree} else {} end)
+  + (if $soc0 != {} then {soc0: $soc0} else {} end)' >"$out"
+
+echo "Captured $(hwlab_title "$out") to $out, without serial numbers, UUIDs, asset tags or firmware versions."
+echo "Its input devices and power supplies include anything plugged in; remove accessories that aren't part of the laptop."

@@ -1,0 +1,50 @@
+{
+  "title": "Microsoft Surface Pro 11th Edition LCD (Snapdragon X Plus X1P-64-100)",
+  "source": "DMI from ubuntu/stubble hwids/txt/x1p64100-microsoft-denali.txt (no BIOS fields there); device tree from torvalds/linux arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali.dts; soc_id 615 as Omarchy's install/hardware/microsoft/surface-pro-11.sh reads it (upstream socinfo has no name for it, so no machine). A tablet: no lid, no gpio-keys lid switch. PCI lists only the WCN7850 Wi-Fi card (slot assumed). No serials.",
+  "arch": "aarch64",
+  "dmi": {
+    "sys_vendor": "Microsoft Corporation",
+    "product_name": "Microsoft Surface Pro, 11th Edition",
+    "product_family": "Surface",
+    "product_sku": "Surface_Pro_11th_Edition_2076",
+    "board_vendor": "Microsoft Corporation",
+    "board_name": "Microsoft Surface Pro, 11th Edition",
+    "chassis_type": "9"
+  },
+  "device_tree": {
+    "compatible": [
+      "microsoft,denali-lcd",
+      "microsoft,denali",
+      "qcom,x1p64100",
+      "qcom,x1e80100"
+    ],
+    "model": "Microsoft Surface Pro 11th Edition (LCD)"
+  },
+  "soc0": {
+    "family": "Snapdragon",
+    "soc_id": "615"
+  },
+  "pci": [
+    {
+      "slot": "0004:01:00.0",
+      "vendor": "0x17cb",
+      "device": "0x1107",
+      "class": "0x028000",
+      "lspci": "0004:01:00.0 Network controller [0280]: Qualcomm Technologies, Inc WCN785x Wi-Fi 7(802.11be) 320MHz 2x2 [FastConnect 7800] [17cb:1107] (rev 01)"
+    }
+  ],
+  "power_supply": {
+    "qcom-battmgr-bat": {
+      "type": "Battery",
+      "technology": "Li-ion"
+    },
+    "qcom-battmgr-ac": {
+      "type": "Mains"
+    },
+    "qcom-battmgr-usb": {
+      "type": "USB"
+    }
+  },
+  "lid": [],
+  "input": []
+}

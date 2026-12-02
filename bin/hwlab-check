@@ -1,0 +1,57 @@
+#!/bin/bash
+
+# hwlab:summary=Dry-run Omarchy's hardware setup on every laptop, failing if any fails
+
+set -euo pipefail
+source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../lib/hwlab.sh"
+
+usage() {
+  cat <<USAGE
+Usage: hwlab check [--omarchy DIR] [--json] [--jobs N] [profile...]
+
+Runs apply-hardware on the named laptops, or on all of them, side by side.
+Prints one line per laptop, or with --json an array of apply-hardware's results.
+Exits 1 when any laptop's setup fails.
+USAGE
+}
+
+omarchy=/usr/share/omarchy json=0 jobs=$(nproc) profiles=()
+while (( $# )); do
+  case $1 in
+    --omarchy) omarchy=$2; shift ;;
+    --json) json=1 ;;
+    --jobs) jobs=$2; shift ;;
+    -h | --help) usage; exit 0 ;;
+    *) profiles+=("$(basename "$(hwlab_profile "$1")" .json)") ;;
+  esac
+  shift
+done
+omarchy=$(hwlab_omarchy "$omarchy")
+if (( ! ${#profiles[@]} )); then
+  mapfile -t profiles < <(basename -a -s .json "$HWLAB_PROFILES"/*.json)
+fi
+
+results=$(mktemp -d)
+trap 'rm -rf "$results"' EXIT
+
+printf '%s\n' "${profiles[@]}" |
+  xargs -P "$jobs" -I{} sh -c '"$1" "$2" --omarchy "$3" --json >"$4/$2.json" 2>"$4/$2.err" || true' \
+    _ "$HWLAB_ROOT/bin/hwlab-apply-hardware" {} "$omarchy" "$results"
+
+# A laptop whose run ended before it could report counts as failed, with its error.
+for profile in "${profiles[@]}"; do
+  if ! jq -e '.exit' "$results/$profile.json" >/dev/null 2>&1; then
+    jq -n --arg profile "$profile" --rawfile error "$results/$profile.err" \
+      '{profile: $profile, exit: -1, error: ($error | rtrimstr("\n"))}' >"$results/$profile.json"
+  fi
+done
+
+all=$(jq -s 'sort_by(.profile)' "$results"/*.json)
+
+if (( json )); then
+  echo "$all"
+else
+  jq -r '.[] | if .exit == 0 then "ok    \(.profile)" else "FAIL  \(.profile) (\(.error // "exit \(.exit)\(if .failed_step then ", at \(.failed_step)" else "" end)"))" end' <<<"$all"
+fi
+
+jq -e 'all(.exit == 0)' <<<"$all" >/dev/null

@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# hwlab:summary=List the laptop profiles
+
+set -euo pipefail
+source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../lib/hwlab.sh"
+
+{
+  printf 'PROFILE\tLAPTOP\tARCH\tPCI\tBATTERY\n'
+  for profile in "$HWLAB_PROFILES"/*.json; do
+    printf '%s\t%s\t' "$(basename "$profile" .json)" "$(hwlab_title "$profile")"
+    jq -r '[
+      .arch // "?",
+      (.pci | if length > 0 then length else "none" end),
+      ([.power_supply[]? | select(.type == "Battery")] | if length > 0 then "yes" else "no" end)
+    ] | @tsv' "$profile"
+  done
+} | column -t -s $'\t'

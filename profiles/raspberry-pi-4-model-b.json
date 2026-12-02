@@ -1,0 +1,39 @@
+{
+  "title": "Raspberry Pi 4 Model B",
+  "source": "device tree from torvalds/linux arch/arm/boot/dts/broadcom/bcm2711-rpi-4-b.dts; DMI as the Raspberry Pi UEFI firmware fills it (tianocore/edk2-platforms Platform/RaspberryPi/Drivers/PlatformSmbiosDxe; chassis 35 = embedded PC; BIOS strings vary by build, so left out); PCI: the BCM2711 PCIe bridge and the VL805 USB 3 controller behind it. No battery, no lid. No serials.",
+  "arch": "aarch64",
+  "dmi": {
+    "sys_vendor": "Raspberry Pi Foundation",
+    "product_name": "Raspberry Pi 4 Model B",
+    "product_family": "Raspberry Pi",
+    "board_vendor": "Raspberry Pi Foundation",
+    "board_name": "Raspberry Pi 4 Model B",
+    "chassis_type": "35"
+  },
+  "device_tree": {
+    "compatible": [
+      "raspberrypi,4-model-b",
+      "brcm,bcm2711"
+    ],
+    "model": "Raspberry Pi 4 Model B"
+  },
+  "pci": [
+    {
+      "slot": "0000:00:00.0",
+      "vendor": "0x14e4",
+      "device": "0x2711",
+      "class": "0x060400",
+      "lspci": "00:00.0 PCI bridge [0604]: Broadcom Inc. and subsidiaries BCM2711 PCIe Bridge [14e4:2711] (rev 20)"
+    },
+    {
+      "slot": "0000:01:00.0",
+      "vendor": "0x1106",
+      "device": "0x3483",
+      "class": "0x0c0330",
+      "lspci": "01:00.0 USB controller [0c03]: VIA Technologies, Inc. VL805/806 xHCI USB 3.0 Controller [1106:3483] (rev 01)"
+    }
+  ],
+  "power_supply": {},
+  "lid": [],
+  "input": []
+}

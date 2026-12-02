@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# Stands in for a command that would change the machine: records the call and
+# answers as a fresh install would (nothing installed, no service running).
+# @STAGE@ is filled in per run, since root-side callers clear the environment.
+
+name=${0##*/}
+printf '%s\t%s\n' "$name" "$*" >>"@STAGE@/calls.log"
+
+case $name in
+  sudo)
+    while [[ ${1:-} == -* ]]; do
+      shift
+    done
+    if (( $# )); then
+      exec "$@"
+    fi
+    ;;
+  pacman | yay | paru)
+    [[ ${1:-} == -Q* || ${1:-} == -T* ]] && exit 1
+    ;;
+  systemctl)
+    [[ ${1:-} == is-active || ${1:-} == is-enabled || ${1:-} == is-failed ]] && exit 1
+    ;;
+  omarchy-pkg-present)
+    exit 1
+    ;;
+esac
+
+exit 0

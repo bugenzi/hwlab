@@ -1,0 +1,44 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # Daily, so a change in Omarchy that breaks a laptop shows up without a push here.
+    - cron: "0 6 * * *"
+
+# Pull requests from forks run here too, so the token only reads.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      # Ubuntu's AppArmor blocks unprivileged user namespaces, which the sandbox is made of.
+      - name: Allow unprivileged user namespaces
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Test hwlab
+        run: test/all
+
+      - uses: actions/checkout@v5
+        with:
+          repository: omacom/omarchy
+          ref: quattro
+          path: omarchy
+
+      - name: Dry-run Omarchy's hardware setup on every laptop
+        run: |
+          status=0
+          bin/hwlab check --omarchy omarchy --json >results.json || status=$?
+          jq -r '.[] | if .exit == 0 then "ok    \(.profile)" else "FAIL  \(.profile) (\(.error // .failed_step // "exit \(.exit)"))" end' results.json
+          exit $status
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: hwlab-results
+          path: results.json

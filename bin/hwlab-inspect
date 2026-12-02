@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# hwlab:summary=Show what a profile describes
+
+set -euo pipefail
+source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../lib/hwlab.sh"
+
+(( $# == 1 )) || hwlab_die "usage: hwlab inspect <profile>"
+profile=$(hwlab_profile "$1")
+
+echo "$(basename "$profile" .json): $(hwlab_title "$profile")"
+jq -r '
+  (if .source then "  source: \(.source)" else empty end),
+  "  arch: \(.arch // "?")",
+  (.dmi // {} | to_entries[]
+    | select(.key | IN("sys_vendor", "product_name", "product_version", "product_family", "board_name", "bios_vendor", "bios_version", "bios_date"))
+    | "  \(.key): \(.value)"),
+  (if (.pci | length) > 0 then "  pci: \(.pci | length) devices" else "  pci: no PCI bus" end),
+  (.pci // [] | .[] | "    \(.lspci // "\(.slot) \(.vendor):\(.device)")"),
+  (.power_supply // {} | to_entries[] | "  power: \(.key) (\(.value.type // "?"))"),
+  "  lid: \(if (.lid | length) > 0 then "yes" else "no" end)",
+  (.input // [] | .[] | "  input: \(.name)"),
+  (.device_tree // empty | "  device tree: \(.model // "")\n    compatible: \(.compatible | join(", "))"),
+  (.soc0 // {} | to_entries[] | "  soc0 \(.key): \(.value)")
+' "$profile"

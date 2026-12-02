@@ -1,0 +1,329 @@
+{
+  "title": "Apple MacBookPro14,1 (13-inch, 2017, two Thunderbolt 3 ports)",
+  "source": "DMI and lspci from linux-hardware.org probe hwid 00023B1DF4D6 (github.com/linuxhw/LsPCI and linuxhw/DMI, Fedora 39, kernel 6.7.7 t2). Power supplies, lid and input names filled by hand (applespi names its devices 'Apple SPI Keyboard'/'Apple SPI Touchpad'), not captured.",
+  "arch": "x86_64",
+  "dmi": {
+    "bios_date": "10/30/2019",
+    "bios_release": "0.1",
+    "bios_vendor": "Apple Inc.",
+    "bios_version": "203.0.0.0.0",
+    "board_name": "Mac-B4831CEBD52A0C4C",
+    "board_vendor": "Apple Inc.",
+    "board_version": "MacBookPro14,1",
+    "chassis_type": "9",
+    "chassis_vendor": "Apple Inc.",
+    "chassis_version": "Mac-B4831CEBD52A0C4C",
+    "product_family": "MacBook Pro",
+    "product_name": "MacBookPro14,1",
+    "product_version": "1.0",
+    "sys_vendor": "Apple Inc."
+  },
+  "pci": [
+    {
+      "slot": "0000:00:00.0",
+      "vendor": "0x8086",
+      "device": "0x5904",
+      "class": "0x060000",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x0174",
+      "revision": "0x03",
+      "lspci": "00:00.0 Host bridge [0600]: Intel Corporation Xeon E3-1200 v6/7th Gen Core Processor Host Bridge/DRAM Registers [8086:5904] (rev 03)"
+    },
+    {
+      "slot": "0000:00:02.0",
+      "vendor": "0x8086",
+      "device": "0x5926",
+      "class": "0x030000",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x0174",
+      "revision": "0x06",
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Iris Plus Graphics 640 [8086:5926] (rev 06)"
+    },
+    {
+      "slot": "0000:00:14.0",
+      "vendor": "0x8086",
+      "device": "0x9d2f",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:14.0 USB controller [0c03]: Intel Corporation Sunrise Point-LP USB 3.0 xHCI Controller [8086:9d2f] (rev 21)"
+    },
+    {
+      "slot": "0000:00:15.0",
+      "vendor": "0x8086",
+      "device": "0x9d60",
+      "class": "0x118000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:15.0 Signal processing controller [1180]: Intel Corporation Sunrise Point-LP Serial IO I2C Controller #0 [8086:9d60] (rev 21)"
+    },
+    {
+      "slot": "0000:00:15.2",
+      "vendor": "0x8086",
+      "device": "0x9d62",
+      "class": "0x118000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:15.2 Signal processing controller [1180]: Intel Corporation Sunrise Point-LP Serial IO I2C Controller #2 [8086:9d62] (rev 21)"
+    },
+    {
+      "slot": "0000:00:16.0",
+      "vendor": "0x8086",
+      "device": "0x9d3a",
+      "class": "0x078000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:16.0 Communication controller [0780]: Intel Corporation Sunrise Point-LP CSME HECI #1 [8086:9d3a] (rev 21)"
+    },
+    {
+      "slot": "0000:00:1c.0",
+      "vendor": "0x8086",
+      "device": "0x9d10",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0xf1",
+      "lspci": "00:1c.0 PCI bridge [0604]: Intel Corporation Sunrise Point-LP PCI Express Root Port #1 [8086:9d10] (rev f1)"
+    },
+    {
+      "slot": "0000:00:1c.4",
+      "vendor": "0x8086",
+      "device": "0x9d14",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0xf1",
+      "lspci": "00:1c.4 PCI bridge [0604]: Intel Corporation Sunrise Point-LP PCI Express Root Port #5 [8086:9d14] (rev f1)"
+    },
+    {
+      "slot": "0000:00:1d.0",
+      "vendor": "0x8086",
+      "device": "0x9d18",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0xf1",
+      "lspci": "00:1d.0 PCI bridge [0604]: Intel Corporation Sunrise Point-LP PCI Express Root Port #9 [8086:9d18] (rev f1)"
+    },
+    {
+      "slot": "0000:00:1d.1",
+      "vendor": "0x8086",
+      "device": "0x9d19",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0xf1",
+      "lspci": "00:1d.1 PCI bridge [0604]: Intel Corporation Sunrise Point-LP PCI Express Root Port #10 [8086:9d19] (rev f1)"
+    },
+    {
+      "slot": "0000:00:1e.0",
+      "vendor": "0x8086",
+      "device": "0x9d27",
+      "class": "0x118000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:1e.0 Signal processing controller [1180]: Intel Corporation Sunrise Point-LP Serial IO UART Controller #0 [8086:9d27] (rev 21)"
+    },
+    {
+      "slot": "0000:00:1e.3",
+      "vendor": "0x8086",
+      "device": "0x9d2a",
+      "class": "0x118000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:1e.3 Signal processing controller [1180]: Intel Corporation Sunrise Point-LP Serial IO SPI Controller #1 [8086:9d2a] (rev 21)"
+    },
+    {
+      "slot": "0000:00:1f.0",
+      "vendor": "0x8086",
+      "device": "0x9d4e",
+      "class": "0x060100",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:1f.0 ISA bridge [0601]: Intel Corporation Sunrise Point LPC/eSPI Controller [8086:9d4e] (rev 21)"
+    },
+    {
+      "slot": "0000:00:1f.2",
+      "vendor": "0x8086",
+      "device": "0x9d21",
+      "class": "0x058000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:1f.2 Memory controller [0580]: Intel Corporation Sunrise Point-LP PMC [8086:9d21] (rev 21)"
+    },
+    {
+      "slot": "0000:00:1f.3",
+      "vendor": "0x8086",
+      "device": "0x9d71",
+      "class": "0x040300",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:1f.3 Audio device [0403]: Intel Corporation Sunrise Point-LP HD Audio [8086:9d71] (rev 21)"
+    },
+    {
+      "slot": "0000:00:1f.4",
+      "vendor": "0x8086",
+      "device": "0x9d23",
+      "class": "0x0c0500",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x7270",
+      "revision": "0x21",
+      "lspci": "00:1f.4 SMBus [0c05]: Intel Corporation Sunrise Point-LP SMBus [8086:9d23] (rev 21)"
+    },
+    {
+      "slot": "0000:01:00.0",
+      "vendor": "0x106b",
+      "device": "0x2003",
+      "class": "0x018002",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x2003",
+      "revision": "0x12",
+      "lspci": "01:00.0 Mass storage controller [0180]: Apple Inc. S3X NVMe Controller [106b:2003] (rev 12)"
+    },
+    {
+      "slot": "0000:02:00.0",
+      "vendor": "0x14e4",
+      "device": "0x43a3",
+      "class": "0x028000",
+      "subsystem_vendor": "0x106b",
+      "subsystem_device": "0x0170",
+      "revision": "0x05",
+      "lspci": "02:00.0 Network controller [0280]: Broadcom Inc. and subsidiaries BCM4350 802.11ac Wireless Network Adapter [14e4:43a3] (rev 05)"
+    },
+    {
+      "slot": "0000:03:00.0",
+      "vendor": "0x14e4",
+      "device": "0x1570",
+      "class": "0x048000",
+      "subsystem_vendor": "0x14e4",
+      "subsystem_device": "0x1570",
+      "revision": "0x00",
+      "lspci": "03:00.0 Multimedia controller [0480]: Broadcom Inc. and subsidiaries 720p FaceTime HD Camera [14e4:1570]"
+    },
+    {
+      "slot": "0000:04:00.0",
+      "vendor": "0x8086",
+      "device": "0x1578",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x02",
+      "lspci": "04:00.0 PCI bridge [0604]: Intel Corporation DSL6540 Thunderbolt 3 Bridge [Alpine Ridge 4C 2015] [8086:1578] (rev 02)"
+    },
+    {
+      "slot": "0000:05:00.0",
+      "vendor": "0x8086",
+      "device": "0x15d3",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x02",
+      "lspci": "05:00.0 PCI bridge [0604]: Intel Corporation JHL6540 Thunderbolt 3 Bridge (C step) [Alpine Ridge 4C 2016] [8086:15d3] (rev 02)"
+    },
+    {
+      "slot": "0000:05:01.0",
+      "vendor": "0x8086",
+      "device": "0x15d3",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x02",
+      "lspci": "05:01.0 PCI bridge [0604]: Intel Corporation JHL6540 Thunderbolt 3 Bridge (C step) [Alpine Ridge 4C 2016] [8086:15d3] (rev 02)"
+    },
+    {
+      "slot": "0000:05:02.0",
+      "vendor": "0x8086",
+      "device": "0x15d3",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x02",
+      "lspci": "05:02.0 PCI bridge [0604]: Intel Corporation JHL6540 Thunderbolt 3 Bridge (C step) [Alpine Ridge 4C 2016] [8086:15d3] (rev 02)"
+    },
+    {
+      "slot": "0000:05:04.0",
+      "vendor": "0x8086",
+      "device": "0x15d3",
+      "class": "0x060400",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x02",
+      "lspci": "05:04.0 PCI bridge [0604]: Intel Corporation JHL6540 Thunderbolt 3 Bridge (C step) [Alpine Ridge 4C 2016] [8086:15d3] (rev 02)"
+    },
+    {
+      "slot": "0000:06:00.0",
+      "vendor": "0x8086",
+      "device": "0x15d2",
+      "class": "0x088000",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x02",
+      "lspci": "06:00.0 System peripheral [0880]: Intel Corporation JHL6540 Thunderbolt 3 NHI (C step) [Alpine Ridge 4C 2016] [8086:15d2] (rev 02)"
+    },
+    {
+      "slot": "0000:07:00.0",
+      "vendor": "0x8086",
+      "device": "0x15d4",
+      "class": "0x0c0330",
+      "subsystem_vendor": "0x8086",
+      "subsystem_device": "0x0000",
+      "revision": "0x02",
+      "lspci": "07:00.0 USB controller [0c03]: Intel Corporation JHL6540 Thunderbolt 3 USB Controller (C step) [Alpine Ridge 4C 2016] [8086:15d4] (rev 02)"
+    }
+  ],
+  "power_supply": {
+    "ADP1": {
+      "type": "Mains"
+    },
+    "BAT0": {
+      "type": "Battery",
+      "present": "1",
+      "manufacturer": "SMP",
+      "model_name": "bq20z451",
+      "technology": "Li-ion",
+      "energy_full_design": "54500000"
+    }
+  },
+  "lid": [
+    "LID0"
+  ],
+  "input": [
+    {
+      "name": "Lid Switch",
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+    },
+    {
+      "name": "Power Button",
+      "id": "Bus=0019 Vendor=0000 Product=0001 Version=0000"
+    },
+    {
+      "name": "Sleep Button",
+      "id": "Bus=0019 Vendor=0000 Product=0003 Version=0000"
+    },
+    {
+      "name": "Video Bus",
+      "id": "Bus=0019 Vendor=0000 Product=0006 Version=0000"
+    },
+    {
+      "name": "Apple SPI Keyboard",
+      "id": "Bus=001c Vendor=05ac Product=0276 Version=0001"
+    },
+    {
+      "name": "Apple SPI Touchpad",
+      "id": "Bus=001c Vendor=05ac Product=0276 Version=0001"
+    },
+    {
+      "name": "HDA Intel PCH Headphone",
+      "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
+    }
+  ]
+}
