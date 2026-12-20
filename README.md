@@ -181,6 +181,7 @@ hwlab emulates a laptop's identity, not its behavior. It shows what Omarchy woul
 - Drivers, firmware, sleep and audio: `/sys/power`, `/proc/asound`, `/sys/devices/system/cpu`, and every device under `/sys/devices` that isn't a platform device or `soc0`.
 - Binaries. Only `uname` reports the profile's architecture: ARM-only tools such as `qcom-firmware-extract` aren't here, and there's no `/boot/dtbs`.
 - `/sys/firmware/efi`, so every laptop boots with UEFI if this machine does.
+- `/etc`, which setup reads from a copy of this machine's. One exception: the time zone, which sets the Wi-Fi country, is UTC on every run, so no country is set. `HWLAB_TIMEZONE=Europe/Berlin hwlab ...` runs in another.
 - `/proc/device-tree`, which procfs won't take. Omarchy falls back to `/sys/firmware/devicetree/base`, which hwlab provides; this machine's own device tree never shows.
 
 `/usr` and `/var/lib` are read-only apart from the copies above, so a step that writes there fails in hwlab even though it would work on the laptop.

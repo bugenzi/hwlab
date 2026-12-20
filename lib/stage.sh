@@ -188,6 +188,10 @@ hwlab_stage_create() {
     mkdir -p "$HWLAB_STAGE/rw${path%/*}"
     cp -a --reflink=auto "$path" "$HWLAB_STAGE/rw$path" 2>/dev/null || true
   done
+  # Setup sets the Wi-Fi country from the time zone, which is this machine's, not the
+  # laptop's. UTC, which names no country, unless HWLAB_TIMEZONE names one.
+  [[ -e /usr/share/zoneinfo/$HWLAB_TIMEZONE ]] || hwlab_die "HWLAB_TIMEZONE: no time zone '$HWLAB_TIMEZONE'"
+  ln -sfn "/usr/share/zoneinfo/$HWLAB_TIMEZONE" "$HWLAB_STAGE/rw/etc/localtime"
   hwlab_snapshot >"$HWLAB_STAGE/before"
 }
 

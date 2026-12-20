@@ -42,3 +42,10 @@ output=$("$HWLAB" run fake -- true 2>&1) || status=$?
 (( status == 1 )) && [[ $output == *"doesn't replace /etc/fake"* ]] ||
   fail "a profile can't write a file outside what the sandbox replaces" "$output"
 pass "a profile can't write a file outside what the sandbox replaces"
+
+# The Wi-Fi country follows the time zone, which would otherwise be this machine's.
+fake_laptop
+output=$("$HWLAB" run fake -- readlink /etc/localtime 2>&1; HWLAB_TIMEZONE=Europe/Berlin "$HWLAB" run fake -- readlink /etc/localtime 2>&1)
+[[ $output == "/usr/share/zoneinfo/UTC"$'\n'"/usr/share/zoneinfo/Europe/Berlin" ]] ||
+  fail "every run is in UTC unless HWLAB_TIMEZONE names a time zone" "$output"
+pass "every run is in UTC unless HWLAB_TIMEZONE names a time zone"

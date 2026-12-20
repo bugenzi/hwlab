@@ -3,6 +3,7 @@
 HWLAB_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 HWLAB_PROFILES=${HWLAB_PROFILES:-$HWLAB_ROOT/profiles}
 HWLAB_RUNS=${XDG_CACHE_HOME:-$HOME/.cache}/hwlab/runs
+HWLAB_TIMEZONE=${HWLAB_TIMEZONE:-UTC}
 
 # Commands that change the machine. Inside the sandbox they're recorded instead.
 HWLAB_RECORDED=(
