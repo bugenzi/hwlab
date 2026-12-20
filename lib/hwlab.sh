@@ -16,7 +16,10 @@ HWLAB_RECORDED=(
 )
 
 # Directories setup writes to. Each run gets a throwaway copy, and its changes are reported.
-HWLAB_WRITABLE=(/etc /usr/lib/systemd/system-sleep)
+HWLAB_WRITABLE=(/etc /usr/lib/systemd/system-sleep /var/lib/omarchy)
+# Of those, the ones a fresh install hasn't written yet, so each run's starts empty.
+# This machine's /var/lib/omarchy holds its own provisioning state.
+HWLAB_FRESH=(/var/lib/omarchy)
 
 # What the sandbox shows of the machine, each replaced by the profile's: what a profile
 # leaves out reads as absent, never as the machine running hwlab.

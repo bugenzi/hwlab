@@ -99,6 +99,7 @@ diffs=$(jq -n --slurpfile before "$work/before.json" --slurpfile after "$work/af
       }
     | .regressed = (.before.exit == 0 and .after.exit != 0)
     | .fixed = (.before.exit != 0 and .after.exit == 0)
+    | .failing = (.before.exit != 0 and .after.exit != 0)
     | .differs = (.before != .after or .calls_added != [] or .calls_removed != []
         or .files_added != [] or .files_removed != [] or .files_changed != [])]')
 
@@ -117,6 +118,11 @@ else
 
   echo "Comparing $base_name"
   echo "     with $omarchy"
+
+  # Setup stops at a failing step, so on these laptops the steps after it go unseen.
+  jq -r 'map(select(.failing)) | select(length > 0)
+    | "", "Failing before and after the change (\(length)), so the steps after the failure aren'"'"'t compared:",
+      (.[] | "  \(.profile)  " + (.after | if .error then .error elif .failed_step then "at \(.failed_step)" else "exit \(.exit)" end))' <<<"$diffs"
   # Laptops a change treats alike, such as every Snapdragon one, show their difference once.
   groups=$(jq '[map(select(.differs)) | group_by(del(.profile, .title))[]
     | {laptops: map("\(.profile)  \(.title)"), profile: .[0].profile, diff: (.[0] | del(.profile, .title))}]
@@ -157,7 +163,8 @@ else
   jq -r '
     "\(map(select(.differs)) | length) of \(length) laptops differ"
     + ([(map(select(.regressed)) | length | select(. > 0) | "\(.) regressed"),
-        (map(select(.fixed)) | length | select(. > 0) | "\(.) fixed")] | if . == [] then "" else ", " + join(", ") end)
+        (map(select(.fixed)) | length | select(. > 0) | "\(.) fixed"),
+        (map(select(.failing)) | length | select(. > 0) | "\(.) failing before and after")] | if . == [] then "" else ", " + join(", ") end)
     + "."' <<<"$diffs"
 fi
 

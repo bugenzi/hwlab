@@ -56,7 +56,7 @@ would change:
 
 A profile describes a laptop the way software sees it: its DMI strings, CPU, memory, PCI, ACPI, I2C, USB and platform devices, power supplies, lid, input devices, display, loaded modules and, on ARM, its device tree. hwlab runs Omarchy in a sandbox where `/sys`, `/proc` and `uname -m` report that laptop, and nothing of the machine running hwlab: what a profile leaves out reads as absent. So a laptop's result is the same on every machine that runs it.
 
-Nothing inside reaches the real system. `/etc` and `/usr/lib/systemd/system-sleep` are throwaway copies, `/var/log` starts empty, and commands that change the machine (`pacman`, `systemctl`, `modprobe`, `mkinitcpio`, `omarchy-pkg-add`, the boot loader tools) are recorded instead of run. It needs no root: the sandbox is an unprivileged user and mount namespace. A laptop takes about two seconds.
+Nothing inside reaches the real system. `/etc` and `/usr/lib/systemd/system-sleep` are throwaway copies, `/var/log` and `/var/lib/omarchy` start empty, as on a fresh install, and commands that change the machine (`pacman`, `systemctl`, `modprobe`, `mkinitcpio`, `omarchy-pkg-add`, the boot loader tools) are recorded instead of run. It needs no root: the sandbox is an unprivileged user and mount namespace. A laptop takes about two seconds.
 
 ## Install
 
@@ -87,7 +87,7 @@ hwlab run arm --report -- some-script       # what a script would run and change
 hwlab capture my-laptop                     # this machine as a profile
 ```
 
-`diff` takes the tree before the change as a git ref of the checkout, or a directory, and the checkout as it is now, uncommitted changes included, as the tree after. For each laptop whose result differs it shows the commands added and removed, each after the step that runs it, the files written or no longer written, and a diff of each file's contents. It exits 1 when a laptop whose setup passed before fails after, and 0 otherwise. Both trees run on the same machine, so whatever hwlab doesn't emulate is the same on both sides and doesn't show up as a difference.
+`diff` takes the tree before the change as a git ref of the checkout, or a directory, and the checkout as it is now, uncommitted changes included, as the tree after. For each laptop whose result differs it shows the commands added and removed, each after the step that runs it, the files written or no longer written, and a diff of each file's contents. It exits 1 when a laptop whose setup passed before fails after, and 0 otherwise. A laptop that fails both before and after is listed first: its steps after the failure ran on neither side, so the diff says nothing about them. Both trees run on the same machine, so whatever hwlab doesn't emulate is the same on both sides and doesn't show up as a difference.
 
 Reports leave out calls that only ask about the machine (`systemctl is-active`, `pacman -Q`, `omarchy-pkg-present`); `--json` keeps them, marked `"query": true`.
 
@@ -184,7 +184,7 @@ hwlab emulates a laptop's identity, not its behavior. It shows what Omarchy woul
 - `/etc`, which setup reads from a copy of this machine's. One exception: the time zone, which sets the Wi-Fi country, is UTC on every run, so no country is set. `HWLAB_TIMEZONE=Europe/Berlin hwlab ...` runs in another.
 - `/proc/device-tree`, which procfs won't take. Omarchy falls back to `/sys/firmware/devicetree/base`, which hwlab provides; this machine's own device tree never shows.
 
-`/usr` and `/var/lib` are read-only apart from the copies above, so a step that writes there fails in hwlab even though it would work on the laptop.
+`/usr` and `/var/lib` are read-only apart from the directories above, so a step that writes there fails in hwlab even though it would work on the laptop.
 
 ## Tests
 

@@ -61,3 +61,13 @@ output=$(cd "$TEST_TMP/after" && "$HWLAB" diff HEAD fake --json 2>"$TEST_TMP/dif
 [[ $(jq -c '.laptops[0].files_changed[0] | [.before.content, .after.content]' <<<"$output") == '["options fake mode=2\n","options fake mode=3\n"]' ]] ||
   fail "diff against a git ref compares the checkout you're in with that commit" "$output"
 pass "diff against a git ref compares the checkout you're in with that commit"
+
+# A laptop that fails before and after shows no difference, but nothing past its failure was compared.
+fake_omarchy "$TEST_TMP/broken-before" "fake-driver" "mode=1" 1
+fake_omarchy "$TEST_TMP/broken-after" "fake-driver" "mode=1" 1
+status=0
+"$HWLAB" diff "$TEST_TMP/broken-before" --omarchy "$TEST_TMP/broken-after" >"$TEST_TMP/diff.log" 2>&1 || status=$?
+output=$(<"$TEST_TMP/diff.log")
+(( status == 0 )) && [[ $output == *"Failing before and after the change (1), so the steps after the failure aren't compared:"$'\n'"  broken  at fake.sh"* && $output == *"0 of 2 laptops differ, 1 failing before and after."* ]] ||
+  fail "diff names the laptops that fail before and after, whose later steps it can't compare" "$output"
+pass "diff names the laptops that fail before and after, whose later steps it can't compare"

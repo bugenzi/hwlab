@@ -49,3 +49,9 @@ output=$("$HWLAB" run fake -- readlink /etc/localtime 2>&1; HWLAB_TIMEZONE=Europ
 [[ $output == "/usr/share/zoneinfo/UTC"$'\n'"/usr/share/zoneinfo/Europe/Berlin" ]] ||
   fail "every run is in UTC unless HWLAB_TIMEZONE names a time zone" "$output"
 pass "every run is in UTC unless HWLAB_TIMEZONE names a time zone"
+
+# Omarchy records provisioning state there; a fresh install has none, whatever this machine has.
+output=$("$HWLAB" run fake --report -- bash -c 'ls -A /var/lib/omarchy; mkdir -p /var/lib/omarchy/provisioning && echo input >/var/lib/omarchy/provisioning/groups' 2>&1)
+[[ $output == $'\n'"== FakeCorp Fake Laptop 9000"*"written  /var/lib/omarchy/provisioning/groups"* ]] ||
+  fail "/var/lib/omarchy starts empty, and setup's writes there are reported" "$output"
+pass "/var/lib/omarchy starts empty, and setup's writes there are reported"

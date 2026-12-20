@@ -34,10 +34,10 @@ graft() {
   mount --rbind "$new" "$real"
 }
 
-# Lays the profile's version of a path over the machine's. A machine without the path
-# at all (a VM has no ACPI buttons) gets it grafted onto its nearest existing directory.
+# Lays a stage's version of a path over the machine's. A machine without the path at
+# all (a VM has no ACPI buttons) gets it grafted onto its nearest existing directory.
 overlay() {
-  local path=$1 fake=$stage/fake/root$1 base new
+  local fake=$1 path=$2 base new
   if [[ -e $path ]]; then
     mount --bind "$fake" "$path"
     return
@@ -65,13 +65,13 @@ graft /sys/devices "$stage/fake/graft/sys/devices"
 [[ -f $stage/uname ]] && mount --bind "$stage/uname" /usr/bin/uname
 
 for path in "${HWLAB_FAKED[@]}"; do
-  overlay "$path"
+  overlay "$stage/fake/root$path" "$path"
 done
 
 # Host root isn't mapped into the namespace, so its files stay read-only here:
 # setup writes to throwaway copies instead.
 for path in "${HWLAB_WRITABLE[@]}"; do
-  [[ -d $stage/rw$path ]] && mount --bind "$stage/rw$path" "$path"
+  [[ -d $stage/rw$path ]] && overlay "$stage/rw$path" "$path"
 done
 mount --bind "$stage/varlog" /var/log
 # Runtime state such as lock files (omarchy-apply-wifi-country locks /run/omarchy-timezone.lock)

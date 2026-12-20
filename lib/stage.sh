@@ -186,7 +186,11 @@ hwlab_stage_create() {
   # Reflinks make these copies nearly free on btrfs. Files only root can read are left out.
   for path in "${HWLAB_WRITABLE[@]}"; do
     mkdir -p "$HWLAB_STAGE/rw${path%/*}"
-    cp -a --reflink=auto "$path" "$HWLAB_STAGE/rw$path" 2>/dev/null || true
+    if [[ -e $path && " ${HWLAB_FRESH[*]} " != *" $path "* ]]; then
+      cp -a --reflink=auto "$path" "$HWLAB_STAGE/rw$path" 2>/dev/null || true
+    else
+      mkdir "$HWLAB_STAGE/rw$path"
+    fi
   done
   # Setup sets the Wi-Fi country from the time zone, which is this machine's, not the
   # laptop's. UTC, which names no country, unless HWLAB_TIMEZONE names one.
