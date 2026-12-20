@@ -87,7 +87,10 @@ hwlab_stage_hardware() {
     | "\($dev)\thid\t\($dev | sub(":.*"; ""))", "\($dev)\tstatus\t15"' "$profile" |
     hwlab_write_tree "$root/sys/bus/acpi/devices"
 
-  jq -r '.i2c // [] | .[] | "\(.)\tname\t\(sub("^i2c-"; ""))"' "$profile" | hwlab_write_tree "$root/sys/bus/i2c/devices"
+  # i2c-hid names a device's inputs "<I2C client> <VID>:<PID>", so a profile that lists
+  # no I2C devices has the ones its input names show.
+  jq -r '.i2c // [.input[]?.name | capture("^(?<client>[A-Z0-9_]+:[0-9]{2}) [0-9A-F]{4}:[0-9A-F]{4}") | "i2c-" + .client] | unique[]
+    | "\(.)\tname\t\(sub("^i2c-"; ""))"' "$profile" | hwlab_write_tree "$root/sys/bus/i2c/devices"
 
   jq -r '.usb // [] | to_entries[] | "1-\(.key + 1)" as $dev | .value | to_entries[] | "\($dev)\t\(.key)\t\(.value)"' \
     "$profile" | hwlab_write_tree "$root/sys/bus/usb/devices"

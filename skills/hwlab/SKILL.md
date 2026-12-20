@@ -7,7 +7,7 @@ description: Check how Omarchy's hardware setup behaves on laptops you don't hav
 
 hwlab runs Omarchy's hardware setup as if on another laptop, in an unprivileged sandbox, and reports what it would install, enable and write. Nothing reaches the real machine, so run it freely; it takes about two seconds per laptop.
 
-It fakes the laptop's identity (DMI, PCI devices, power supplies, lid, input devices, device tree, `uname -m`), not its behavior. Loaded modules, `/proc/cpuinfo`, `/proc/meminfo`, ACPI and I2C devices are still this machine's. A step that reads those isn't testable here: say so rather than trust its result.
+It fakes the laptop's identity (DMI, CPU, memory, PCI, ACPI, I2C, USB and platform devices, power supplies, lid, input devices, display, loaded modules, device tree, `uname -m`), not its behavior, and shows nothing of the machine running it, so results are the same on every machine. Sleep, audio, firmware and `/sys/devices/system/cpu` are still this machine's: a step that reads those isn't testable here, so say so rather than trust its result.
 
 ## Commands
 
@@ -18,6 +18,7 @@ hwlab diff <base-ref> --json                          # what the change does on 
 hwlab diff <base-ref> --json <profile>...             # just these laptops
 hwlab apply-hardware <profile> --json                 # everything setup does on one laptop
 hwlab check --json                                    # every laptop; exits 1 if any setup fails
+hwlab coverage                                        # which laptops each step acts on; steps none exercises
 hwlab ls                                              # the laptops
 hwlab inspect <profile>                               # what a laptop has: DMI, PCI, device tree
 hwlab run <profile> --report -- <command>             # any command, as on that laptop
@@ -45,7 +46,8 @@ hwlab run <profile> --report -- <command>             # any command, as on that 
 
 1. Run `hwlab diff <base> --json` in the checkout, where `<base>` is the commit the change builds on (usually `quattro`; `HEAD` for uncommitted changes only). It exits 1 when any laptop regressed.
 2. A change is right when the laptops it targets gain exactly the intended calls and file contents, and no other laptop `differs`. A laptop that `regressed` is a bug; run `hwlab apply-hardware <profile>` to see its install log.
-3. When the laptop in question has no profile, find one close to it with `hwlab ls` and `hwlab inspect`, or say that none fits. Don't conclude it works on a laptop hwlab can't represent.
+3. A step the change touches that acts on no laptop isn't tested by the diff. `hwlab coverage` lists those; say so, or add a profile for hardware it targets.
+4. When the laptop in question has no profile, find one close to it with `hwlab ls` and `hwlab inspect`, or say that none fits. Don't conclude it works on a laptop hwlab can't represent.
 
 ## Reproducing a reported issue
 

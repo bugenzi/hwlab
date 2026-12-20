@@ -55,3 +55,9 @@ output=$("$HWLAB" run fake --report -- bash -c 'ls -A /var/lib/omarchy; mkdir -p
 [[ $output == $'\n'"== FakeCorp Fake Laptop 9000"*"written  /var/lib/omarchy/provisioning/groups"* ]] ||
   fail "/var/lib/omarchy starts empty, and setup's writes there are reported" "$output"
 pass "/var/lib/omarchy starts empty, and setup's writes there are reported"
+
+fake_laptop '{input: [{name: "VEN_06CB:00 06CB:D0B9 Touchpad"}, {name: "Lid Switch"}]}'
+output=$("$HWLAB" run fake -- ls /sys/bus/i2c/devices 2>&1)
+[[ $output == "i2c-VEN_06CB:00" ]] ||
+  fail "a profile without I2C devices has those its i2c-hid input names show" "$output"
+pass "a profile without I2C devices has those its i2c-hid input names show"

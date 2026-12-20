@@ -79,6 +79,7 @@ hwlab diff quattro razer z13                # just these laptops
 
 hwlab apply-hardware z13                    # everything the setup does on one laptop
 hwlab check                                 # every laptop's setup passes; exits 1 if any fails
+hwlab coverage                              # which laptops each step acts on, and which steps none does
 
 hwlab ls                                    # the laptops
 hwlab inspect slim-7x                       # one laptop; any unique part of its name works
@@ -88,6 +89,8 @@ hwlab capture my-laptop                     # this machine as a profile
 ```
 
 `diff` takes the tree before the change as a git ref of the checkout, or a directory, and the checkout as it is now, uncommitted changes included, as the tree after. For each laptop whose result differs it shows the commands added and removed, each after the step that runs it, the files written or no longer written, and a diff of each file's contents. It exits 1 when a laptop whose setup passed before fails after, and 0 otherwise. A laptop that fails both before and after is listed first: its steps after the failure ran on neither side, so the diff says nothing about them. Both trees run on the same machine, so whatever hwlab doesn't emulate is the same on both sides and doesn't show up as a difference.
+
+`coverage` runs every laptop and lists each step under `install/hardware` with the laptops it acts on. The steps that act on no laptop are the hardware hwlab can't yet say anything about, or a profile it gets wrong: a profile for a laptop with that hardware would cover it.
 
 Reports leave out calls that only ask about the machine (`systemctl is-active`, `pacman -Q`, `omarchy-pkg-present`); `--json` keeps them, marked `"query": true`.
 
@@ -153,7 +156,7 @@ Each laptop is `profiles/<name>.json`, in the shape `hwlab capture` writes. Its 
 | `memory_kib` | `MemTotal` in `/proc/meminfo`, and `free` | `low-memory.sh` |
 | `pci` | `/sys/bus/pci/devices` and `lspci`; `null` for no PCI bus. Every key but `slot` and `lspci` is a sysfs attribute | `omarchy-hw-pci`, `nvidia.sh` |
 | `acpi` | `/sys/bus/acpi/devices/<HID>:<n>` | `nvidia.sh` (`NVDA0820`), `intel/ipu7-camera.sh` |
-| `i2c`, `usb` | `/sys/bus/i2c/devices`, `/sys/bus/usb/devices` | the Dell haptic touchpad, fingerprint readers |
+| `i2c`, `usb` | `/sys/bus/i2c/devices`, `/sys/bus/usb/devices`. Without `i2c`, the I2C devices i2c-hid input names show (`VEN_06CB:00 06CB:D0B9 Touchpad` is `i2c-VEN_06CB:00`) | the Dell haptic touchpad, fingerprint readers |
 | `platform` | `/sys/devices/platform`, `/sys/bus/platform/devices` | |
 | `power_supply`, `lid` | `/sys/class/power_supply`, `/proc/acpi/button/lid` | `omarchy-battery-present`, `omarchy-hw-laptop` |
 | `input` | `/proc/bus/input/devices` and `/sys/class/input`; `sw` is a device's switch capabilities, `"1"` for a lid switch | `fix-synaptic-touchpad.sh`, `omarchy-hw-laptop` |
