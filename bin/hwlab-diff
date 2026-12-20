@@ -1,0 +1,162 @@
+#!/bin/bash
+
+# hwlab:summary=Show what a change to Omarchy does on every laptop, failing if any regresses
+
+set -euo pipefail
+source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../lib/hwlab.sh"
+
+usage() {
+  cat <<USAGE
+Usage: hwlab diff <base> [--omarchy DIR] [--json] [--jobs N] [profile...]
+
+Runs the hardware setup of two Omarchy trees on every laptop, or the named ones,
+and shows each laptop whose result differs: the commands it would run, the files
+it would write and what's in them, and whether it fails.
+
+<base> is the tree before the change: a git ref of the Omarchy checkout, or a
+directory. The tree after is the checkout as it is now, uncommitted changes
+included. The checkout is the one you're in, or --omarchy DIR.
+
+  hwlab diff quattro                   your branch against quattro
+  hwlab diff HEAD                      your uncommitted changes
+  hwlab diff /usr/share/omarchy        the checkout against the installed Omarchy
+
+Exits 1 when a laptop whose setup passed on <base> fails after the change.
+USAGE
+}
+
+omarchy="" json=0 jobs=$(nproc) base="" profiles=()
+while (( $# )); do
+  case $1 in
+    --omarchy) omarchy=${2:-}; [[ -n $omarchy ]] || hwlab_die "--omarchy needs an Omarchy tree"; shift ;;
+    --json) json=1 ;;
+    --jobs) jobs=$2; shift ;;
+    -h | --help) usage; exit 0 ;;
+    *)
+      if [[ -z $base ]]; then
+        base=$1
+      else
+        profiles+=("$1")
+      fi
+      ;;
+  esac
+  shift
+done
+if [[ -z $base ]]; then
+  usage >&2
+  exit 1
+fi
+omarchy=$(hwlab_omarchy "${omarchy:-$(hwlab_default_omarchy)}")
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+# A ref names a commit of the checkout, or of the repo you're in when the tree isn't one.
+repo=$omarchy
+git -C "$repo" rev-parse --git-dir >/dev/null 2>&1 || repo=$PWD
+
+if [[ -d $base ]]; then
+  base_tree=$(hwlab_omarchy "$base")
+  base_name=$base_tree
+elif git -C "$repo" rev-parse --verify --quiet "$base^{commit}" >/dev/null 2>&1; then
+  # An export of the ref rather than a worktree, so the checkout's git state is left alone.
+  base_tree=$work/base
+  mkdir "$base_tree"
+  git -C "$repo" archive "$base" | tar -x -C "$base_tree"
+  base_name="$base ($(git -C "$repo" rev-parse --short "$base^{commit}"))"
+  [[ -x $base_tree/bin/omarchy-hw-match ]] || hwlab_die "$base isn't an Omarchy tree (no bin/omarchy-hw-match)"
+else
+  hwlab_die "'$base' is neither a directory nor a git ref in $repo"
+fi
+
+# Both sides at once. Each fails when a laptop does, which is what this compares, not an error.
+check() {
+  "$HWLAB_ROOT/bin/hwlab-check" --omarchy "$1" --json --jobs "$jobs" "${profiles[@]}" >"$2" 2>"$2.err" || true
+  jq -e 'type == "array"' "$2" >/dev/null 2>&1 || hwlab_die "running $1 failed: $(<"$2.err")"
+}
+check "$base_tree" "$work/before.json" &
+before_pid=$!
+check "$omarchy" "$work/after.json"
+wait "$before_pid"
+
+# The base tree sits at a different path, which results already name $OMARCHY_PATH.
+diffs=$(jq -n --slurpfile before "$work/before.json" --slurpfile after "$work/after.json" '
+  def calls: [.calls[]? | select(.query | not) | {line: "\(.command) \(.args)", step}];
+  def files: [.changes[]? | select(.path != "/var/log/omarchy-install.log")] | map({key: .path, value: .}) | from_entries;
+  ($before[0] | map({key: .profile, value: .}) | from_entries) as $b
+  | [$after[0][] | . as $a | ($b[.profile] // {exit: null, calls: [], changes: []}) as $o
+    | ($o | calls) as $oc | ($a | calls) as $ac
+    | ($o | files) as $of | ($a | files) as $af
+    | {
+        profile, title: (.title // .profile),
+        before: {exit: $o.exit, failed_step: $o.failed_step, error: $o.error},
+        after: {exit: $a.exit, failed_step: $a.failed_step, error: $a.error},
+        calls_added: ($ac - $oc), calls_removed: ($oc - $ac),
+        files_added: [$af | keys[] | select($of[.] == null) | $af[.]],
+        files_removed: [$of | keys[] | select($af[.] == null) | $of[.]],
+        files_changed: [$af | keys[] | select($of[.] != null and $of[.] != $af[.])
+          | {path: ., before: $of[.], after: $af[.]}]
+      }
+    | .regressed = (.before.exit == 0 and .after.exit != 0)
+    | .fixed = (.before.exit != 0 and .after.exit == 0)
+    | .differs = (.before != .after or .calls_added != [] or .calls_removed != []
+        or .files_added != [] or .files_removed != [] or .files_changed != [])]')
+
+if (( json )); then
+  jq --arg base "$base_name" '{base: $base, laptops: .}' <<<"$diffs"
+else
+  outcome() {
+    jq -r '"exit \(.exit)" + (if .error then " (\(.error))" elif .failed_step then " at \(.failed_step)" else "" end)'
+  }
+  # Unified diff of a changed file's contents, without its header lines.
+  content_diff() {
+    jq -j '.before.content' <<<"$1" >"$work/content.before"
+    jq -j '.after.content' <<<"$1" >"$work/content.after"
+    diff -u "$work/content.before" "$work/content.after" | tail -n +3 | sed 's/^/      /' || true
+  }
+
+  echo "Comparing $base_name"
+  echo "     with $omarchy"
+  # Laptops a change treats alike, such as every Snapdragon one, show their difference once.
+  groups=$(jq '[map(select(.differs)) | group_by(del(.profile, .title))[]
+    | {laptops: map("\(.profile)  \(.title)"), profile: .[0].profile, diff: (.[0] | del(.profile, .title))}]
+    | sort_by((.diff.regressed | not), .laptops[0])' <<<"$diffs")
+  count=$(jq 'length' <<<"$groups")
+  for (( i = 0; i < count; i++ )); do
+    group=$(jq ".[$i]" <<<"$groups")
+    laptop=$(jq '.diff' <<<"$group")
+
+    echo
+    jq -r '.laptops[] | "== \(.)"' <<<"$group"
+    jq -r 'if .regressed then "  REGRESSED" elif .fixed then "  FIXED" else empty end' <<<"$laptop"
+    if jq -e '.regressed' <<<"$laptop" >/dev/null; then
+      echo "  its install log: hwlab apply-hardware $(jq -r '.profile' <<<"$group") --omarchy $omarchy"
+    fi
+    if jq -e '.before != .after' <<<"$laptop" >/dev/null; then
+      echo "  $(jq '.before' <<<"$laptop" | outcome) -> $(jq '.after' <<<"$laptop" | outcome)"
+    fi
+    jq -r '
+      ([.calls_removed[], .calls_added[]] | map(.step // "" | length) | max // 0) as $w
+      | def row($mark): "  \($mark) " + (if $w > 0 then .step // "" | . + " " * ($w - length) + "  " else "" end) + .line;
+      (.calls_removed[] | row("-")), (.calls_added[] | row("+")),
+      (.files_removed[] | "  - \(.kind)  \(.path)"),
+      (.files_added[] | "  + \(.kind)  \(.path)", (.content // empty | split("\n")[] | select(. != "") | "      \(.)"))' <<<"$laptop"
+    changed=$(jq '.files_changed | length' <<<"$laptop")
+    for (( f = 0; f < changed; f++ )); do
+      file=$(jq ".files_changed[$f]" <<<"$laptop")
+      echo "  ~ $(jq -r '.after.kind + "  " + .path' <<<"$file")"
+      if jq -e '.before.content and .after.content' <<<"$file" >/dev/null; then
+        content_diff "$file"
+      fi
+    done
+  done
+
+  echo
+  jq -r '
+    "\(map(select(.differs)) | length) of \(length) laptops differ"
+    + ([(map(select(.regressed)) | length | select(. > 0) | "\(.) regressed"),
+        (map(select(.fixed)) | length | select(. > 0) | "\(.) fixed")] | if . == [] then "" else ", " + join(", ") end)
+    + "."' <<<"$diffs"
+fi
+
+jq -e 'any(.regressed) | not' <<<"$diffs" >/dev/null
