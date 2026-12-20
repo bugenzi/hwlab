@@ -165,7 +165,7 @@ hwlab_stage_begin() {
 }
 
 hwlab_stage_create() {
-  local profile=$1 root graft host arch path name
+  local profile=$1 root graft host arch path name shared entries
   HWLAB_STAGE=$(mktemp -d "$HWLAB_RUNS/$(basename "$profile" .json).XXXXXX")
   root=$HWLAB_STAGE/fake/root
   graft=$HWLAB_STAGE/fake/graft
@@ -202,7 +202,15 @@ hwlab_stage_create() {
   for path in "${HWLAB_WRITABLE[@]}"; do
     mkdir -p "$HWLAB_STAGE/rw${path%/*}"
     if [[ -e $path && " ${HWLAB_FRESH[*]} " != *" $path "* ]]; then
-      cp -a --reflink=auto "$path" "$HWLAB_STAGE/rw$path" 2>/dev/null || true
+      mkdir "$HWLAB_STAGE/rw$path"
+      chmod --reference="$path" "$HWLAB_STAGE/rw$path"
+      mapfile -t entries < <(find "$path" -mindepth 1 -maxdepth 1 2>/dev/null |
+        grep -vxF -f <(printf '%s\n' "${HWLAB_SHARED[@]}") || true)
+      (( ${#entries[@]} )) && cp -a --reflink=auto "${entries[@]}" "$HWLAB_STAGE/rw$path/" 2>/dev/null || true
+      # Where the sandbox puts this machine's shared directories.
+      for shared in "${HWLAB_SHARED[@]}"; do
+        [[ $shared == "$path"/* && -d $shared ]] && mkdir -p "$HWLAB_STAGE/rw$shared"
+      done
     else
       mkdir "$HWLAB_STAGE/rw$path"
     fi

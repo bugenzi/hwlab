@@ -48,3 +48,12 @@ pass "a report leaves out calls that only ask, and names this machine's user and
 # Last, after every run above.
 [[ -z $(ls -A "${XDG_CACHE_HOME:-$HOME/.cache}/hwlab/runs") ]] || fail "runs leave no files behind"
 pass "runs leave no files behind"
+
+# /etc/skel is most of /etc's files, and setup only reads it, so runs share this machine's.
+if [[ -d /etc/skel ]]; then
+  fake_laptop
+  output=$("$HWLAB" run fake -- bash -c 'ls -A /etc/skel; touch /etc/skel/.hwlab 2>/dev/null && echo writable; true' 2>&1)
+  [[ $output == "$(ls -A /etc/skel)" ]] ||
+    fail "runs read this machine's /etc/skel, which they can't change" "$output"
+  pass "runs read this machine's /etc/skel, which they can't change"
+fi

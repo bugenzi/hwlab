@@ -70,8 +70,21 @@ done
 
 # Host root isn't mapped into the namespace, so its files stay read-only here:
 # setup writes to throwaway copies instead.
+# A shared directory is held aside before the copy covers it, then put back read-only.
+for path in "${HWLAB_SHARED[@]}"; do
+  if [[ -d $path && -d $stage/rw$path ]]; then
+    mkdir -p "$stage/shared$path"
+    mount --bind "$path" "$stage/shared$path"
+  fi
+done
 for path in "${HWLAB_WRITABLE[@]}"; do
   [[ -d $stage/rw$path ]] && overlay "$stage/rw$path" "$path"
+done
+for path in "${HWLAB_SHARED[@]}"; do
+  if [[ -d $stage/shared$path ]]; then
+    mount --bind "$stage/shared$path" "$path"
+    mount -o remount,bind,ro "$path" 2>/dev/null || true
+  fi
 done
 mount --bind "$stage/varlog" /var/log
 # Runtime state such as lock files (omarchy-apply-wifi-country locks /run/omarchy-timezone.lock)

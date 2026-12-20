@@ -20,6 +20,10 @@ HWLAB_WRITABLE=(/etc /usr/lib/systemd/system-sleep /var/lib/omarchy)
 # Of those, the ones a fresh install hasn't written yet, so each run's starts empty.
 # This machine's /var/lib/omarchy holds its own provisioning state.
 HWLAB_FRESH=(/var/lib/omarchy)
+# Of those, the parts setup only reads, which runs see as this machine's, read-only, rather
+# than copy. /etc/skel is most of /etc's files, and copying it for every laptop at once
+# held a whole check up on the filesystem's locks.
+HWLAB_SHARED=(/etc/skel)
 
 # What the sandbox shows of the machine, each replaced by the profile's: what a profile
 # leaves out reads as absent, never as the machine running hwlab.

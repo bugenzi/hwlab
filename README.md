@@ -29,7 +29,7 @@ Comparing quattro (9623d416d)
 3 of 25 laptops differ, 1 regressed.
 ```
 
-Each command and file is shown after the step that runs or writes it. Laptops a change leaves alone aren't shown, and laptops it treats alike are shown once. After the laptops, diff lists each file the change touches that hardware setup runs, with the laptops it acts on. A step that acts on none, such as one for an MSI laptop when there's no MSI profile, differs on none, and diff says the change isn't tested rather than letting "0 differ" pass for safe. Here the MacBook's setup now stops early, so the thermald it would have enabled at the end goes too. All 25 laptops, before and after, take about a minute. Or see everything Omarchy sets up on one laptop:
+Each command and file is shown after the step that runs or writes it. Laptops a change leaves alone aren't shown, and laptops it treats alike are shown once. Here the MacBook's setup now stops early, so the thermald it would have enabled at the end goes too. After the laptops, diff lists each file the change touches that hardware setup runs, with the laptops it acts on. A step that acts on none, such as one for an MSI laptop when there's no MSI profile, differs on none, and diff says the change isn't tested rather than letting "0 differ" pass for safe. All 25 laptops, before and after, take about half a minute on 8 cores. Or see everything Omarchy sets up on one laptop:
 
 ```
 $ hwlab apply-hardware razer
@@ -208,7 +208,7 @@ hwlab emulates a laptop's identity, not its behavior. It shows what Omarchy woul
 - `/etc`, which setup reads from a copy of this machine's. One exception: the time zone, which sets the Wi-Fi country, is UTC on every run, so no country is set. `HWLAB_TIMEZONE=Europe/Berlin hwlab ...` runs in another.
 - `/proc/device-tree`, which procfs won't take. Omarchy falls back to `/sys/firmware/devicetree/base`, which hwlab provides; this machine's own device tree never shows.
 
-`/usr` and `/var/lib` are read-only apart from the directories above, so a step that writes there fails in hwlab even though it would work on the laptop.
+`/usr` and `/var/lib` are read-only apart from the directories above, and so is `/etc/skel`, which runs share rather than copy. A step that writes there fails in hwlab even though it would work on the laptop.
 
 ## Tests
 
