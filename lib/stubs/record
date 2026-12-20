@@ -5,7 +5,25 @@
 # @STAGE@ is filled in per run, since root-side callers clear the environment.
 
 name=${0##*/}
-printf '%s\t%s\n' "$name" "$*" >>"@STAGE@/calls.log"
+
+# The setup step making the call. Omarchy runs each step as `bash -c 'source <step>'`,
+# so it's the nearest ancestor with an install script among its arguments.
+step="" pid=$PPID
+while [[ -z $step ]] && (( pid > 1 )) && [[ -r /proc/$pid/cmdline ]]; do
+  mapfile -d '' -t argv </proc/"$pid"/cmdline
+  for arg in "${argv[@]}"; do
+    if [[ $arg == */install/*.sh ]]; then
+      step=${arg##*/install/}
+      step=${step#hardware/}
+    fi
+  done
+  # The parent's PID follows the command name, which may hold spaces, in parentheses.
+  stat=$(</proc/"$pid"/stat) || break
+  stat=${stat##*) }
+  read -r _ pid _ <<<"$stat"
+done
+
+printf '%s\t%s\t%s\n' "$name" "$*" "$step" >>"@STAGE@/calls.log"
 
 case $name in
   sudo)

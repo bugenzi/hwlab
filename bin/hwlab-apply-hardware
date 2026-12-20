@@ -10,16 +10,17 @@ usage() {
   cat <<USAGE
 Usage: hwlab apply-hardware <profile> [--omarchy DIR] [--json] [--keep]
 
-Runs omarchy-apply-hardware from the Omarchy tree (/usr/share/omarchy by default)
-as if on the laptop, then lists the setup steps that ran and what they would have
-installed, enabled and written. --json prints that as one JSON object.
+Runs omarchy-apply-hardware from the Omarchy tree as if on the laptop, then lists
+what it would have installed, enabled and written, each after the step that did it.
+--json prints that as one JSON object. The tree is the Omarchy checkout you're in,
+else the installed /usr/share/omarchy.
 USAGE
 }
 
-omarchy=/usr/share/omarchy keep=0 json=0 profile=""
+omarchy="" keep=0 json=0 profile=""
 while (( $# )); do
   case $1 in
-    --omarchy) omarchy=$2; shift ;;
+    --omarchy) omarchy=${2:-}; [[ -n $omarchy ]] || hwlab_die "--omarchy needs an Omarchy tree"; shift ;;
     --keep) keep=1 ;;
     --json) json=1 ;;
     -h | --help) usage; exit 0 ;;
@@ -32,7 +33,7 @@ if [[ -z $profile ]]; then
   exit 1
 fi
 profile=$(hwlab_profile "$profile")
-omarchy=$(hwlab_omarchy "$omarchy")
+omarchy=$(hwlab_omarchy "${omarchy:-$(hwlab_default_omarchy)}")
 
 hwlab_stage_begin "$profile" "$keep"
 
@@ -44,16 +45,16 @@ result=$(hwlab_result "$profile" "$status" "$omarchy")
 if (( json )); then
   echo "$result"
 else
-  echo "steps run:"
-  jq -r '.steps[] | "  \(.)"' <<<"$result"
-  echo
-  echo "end of the install log:"
-  if [[ -f $HWLAB_STAGE/varlog/omarchy-install.log ]]; then
-    tail -n 4 "$HWLAB_STAGE/varlog/omarchy-install.log" | sed 's/^/  /'
-  else
-    # Setup ended before it logged anything; its own output says why.
-    tail -n 4 "$HWLAB_STAGE/output" | sed 's/^/  /'
-  fi
   hwlab_report <<<"$result"
+  if (( status )); then
+    echo
+    echo "end of the install log:"
+    if [[ -f $HWLAB_STAGE/varlog/omarchy-install.log ]]; then
+      tail -n 8 "$HWLAB_STAGE/varlog/omarchy-install.log" | sed 's/^/  /'
+    else
+      # Setup ended before it logged anything; its own output says why.
+      tail -n 8 "$HWLAB_STAGE/output" | sed 's/^/  /'
+    fi
+  fi
 fi
 exit "$status"

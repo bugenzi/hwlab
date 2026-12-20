@@ -15,10 +15,10 @@ Exits 1 when any laptop's setup fails.
 USAGE
 }
 
-omarchy=/usr/share/omarchy json=0 jobs=$(nproc) profiles=()
+omarchy="" json=0 jobs=$(nproc) profiles=()
 while (( $# )); do
   case $1 in
-    --omarchy) omarchy=$2; shift ;;
+    --omarchy) omarchy=${2:-}; [[ -n $omarchy ]] || hwlab_die "--omarchy needs an Omarchy tree"; shift ;;
     --json) json=1 ;;
     --jobs) jobs=$2; shift ;;
     -h | --help) usage; exit 0 ;;
@@ -26,7 +26,7 @@ while (( $# )); do
   esac
   shift
 done
-omarchy=$(hwlab_omarchy "$omarchy")
+omarchy=$(hwlab_omarchy "${omarchy:-$(hwlab_default_omarchy)}")
 if (( ! ${#profiles[@]} )); then
   mapfile -t profiles < <(basename -a -s .json "$HWLAB_PROFILES"/*.json)
 fi

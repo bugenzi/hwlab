@@ -38,5 +38,13 @@ output=$("$HWLAB" run fake -- lspci 2>&1) || status=$?
   fail "lspci fails as on a machine with no PCI bus" "$output"
 pass "lspci fails as on a machine with no PCI bus"
 
+
+# Results compare across machines, so this machine's user and kernel read as names.
+output=$("$HWLAB" run fake --report -- bash -c 'systemctl is-active fake.service; omarchy-pkg-present fake; usermod -aG fake "$USER"; mkinitcpio -k "$(uname -r)"' 2>&1)
+[[ $output == *"would run:"$'\n'"  usermod -aG fake \$USER"$'\n'"  mkinitcpio -k \$KERNEL"$'\n\n'* ]] ||
+  fail "a report leaves out calls that only ask, and names this machine's user and kernel" "$output"
+pass "a report leaves out calls that only ask, and names this machine's user and kernel"
+
+# Last, after every run above.
 [[ -z $(ls -A "${XDG_CACHE_HOME:-$HOME/.cache}/hwlab/runs") ]] || fail "runs leave no files behind"
 pass "runs leave no files behind"
