@@ -29,6 +29,20 @@ output=$("$HWLAB" run fake -- bash -c "$probe" 2>&1)
   fail "the sandbox shows the profile's CPU, memory, modules, devices, display and switches" "$output"
 pass "the sandbox shows the profile's CPU, memory, modules, devices, display and switches"
 
+# omarchy-apply-gpu-memory tells an APU from a discrete card by amdgpu's hwmon label, and
+# hibernation-drivers.sh resolves drivers with readlink -f, so the links must resolve.
+fake_laptop '{
+  pci: [{slot: "c4:00.0", vendor: "0x1002", device: "0x1586", class: "0x038000", driver: "amdgpu",
+         files: {"hwmon/hwmon0/in1_label": "vddnb"}}],
+  display: {drivers: ["amdgpu"]}
+}'
+output=$("$HWLAB" run fake -- bash -c '
+  echo "$(basename "$(readlink -f /sys/bus/pci/devices/0000:c4:00.0/driver)") $(cat /sys/bus/pci/devices/0000:c4:00.0/hwmon/hwmon*/in1_label)"
+  readlink -f /sys/class/drm/card0/device/driver' 2>&1)
+[[ $output == "amdgpu vddnb"$'\n'"/sys/bus/pci/drivers/amdgpu" ]] ||
+  fail "a PCI device has the profile's driver and deeper files, and drivers resolve" "$output"
+pass "a PCI device has the profile's driver and deeper files, and drivers resolve"
+
 # This machine has a CPU, memory and modules at least, and they mustn't show through.
 fake_laptop '{arch: "x86_64", input: []}'
 output=$("$HWLAB" run fake -- bash -c "$probe" 2>&1)

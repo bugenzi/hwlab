@@ -15,10 +15,12 @@ hwlab_stub() {
 
 # Writes each "<dir>\t<file>\t<value>" line on stdin as <root>/<dir>/<file>.
 hwlab_write_tree() {
-  local root=$1 dir file value
+  local root=$1 dir file value path
   while IFS=$'\t' read -r dir file value; do
-    [[ -d $root/$dir ]] || mkdir -p "$root/$dir"
-    printf '%s\n' "$value" >"$root/$dir/$file"
+    # A file can sit deeper than its directory, like hwmon/hwmon0/in1_label.
+    path=$root/$dir/$file
+    [[ -d ${path%/*} ]] || mkdir -p "${path%/*}"
+    printf '%s\n' "$value" >"$path"
   done
 }
 
@@ -30,11 +32,19 @@ hwlab_stage_hardware() {
   jq -r '.dmi // {} | to_entries[] | ".\t\(.key)\t\(.value)"' "$profile" |
     hwlab_write_tree "$root/sys/devices/virtual/dmi/id"
 
-  # Every PCI key but slot and lspci is a sysfs attribute. Real devices all have d3cold_allowed.
+  # Every PCI key but slot, lspci, driver and files is a sysfs attribute. Real devices all
+  # have d3cold_allowed. files are the device's deeper files, like amdgpu's hwmon labels.
   jq -r '.pci // [] | .[]
     | (.slot | if test("^[0-9a-f]{4}:") then . else "0000:" + . end) as $slot
-    | {d3cold_allowed: "1"} + del(.slot, .lspci) | to_entries[] | "\($slot)\t\(.key)\t\(.value)"' "$profile" |
+    | {d3cold_allowed: "1"} + del(.slot, .lspci, .driver, .files) + (.files // {})
+    | to_entries[] | "\($slot)\t\(.key)\t\(.value)"' "$profile" |
     hwlab_write_tree "$root/sys/bus/pci/devices"
+  # Linked where the real drivers are, so readlink -f resolves as it would on the laptop.
+  jq -r '.pci // [] | .[] | select(.driver)
+    | "\(.slot | if test("^[0-9a-f]{4}:") then . else "0000:" + . end)\t\(.driver)"' "$profile" |
+    while IFS=$'\t' read -r path name; do
+      ln -s "/sys/bus/pci/drivers/$name" "$root/sys/bus/pci/devices/$path/driver"
+    done
   if jq -e '.pci | length > 0' "$profile" >/dev/null; then
     jq -r '.pci[] | .lspci // "\(.slot | sub("^[0-9a-f]{4}:"; "")) Device [\(.class[2:6])]: Device [\(.vendor[2:]):\(.device[2:])]"' \
       "$profile" >"$HWLAB_STAGE/lspci"
@@ -108,7 +118,7 @@ hwlab_stage_hardware() {
   jq -r '.display.drivers // [] | to_entries[] | "card\(.key)/device\t\(.value)"' "$profile" |
     while IFS=$'\t' read -r path name; do
       mkdir -p "$root/sys/class/drm/$path"
-      ln -s "../../../bus/pci/drivers/$name" "$root/sys/class/drm/$path/driver"
+      ln -s "/sys/bus/pci/drivers/$name" "$root/sys/class/drm/$path/driver"
     done
   if jq -e '.display.edid' "$profile" >/dev/null; then
     mkdir -p "$root/sys/class/drm/card0-eDP-1"

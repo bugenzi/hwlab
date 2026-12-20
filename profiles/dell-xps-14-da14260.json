@@ -36,7 +36,8 @@
       "subsystem_vendor": "0x1028",
       "subsystem_device": "0x0db9",
       "revision": "0x04",
-      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Panther Lake [Arc B390] [8086:b080] (rev 04)"
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Panther Lake [Arc B390] [8086:b080] (rev 04)",
+      "driver": "xe"
     },
     {
       "slot": "0000:00:04.0",
@@ -140,7 +141,8 @@
       "subsystem_vendor": "0x8086",
       "subsystem_device": "0x4110",
       "revision": "0x01",
-      "lspci": "00:14.3 Network controller [0280]: Intel Corporation Core Ultra Processors (Series 3) CNVi Wi-Fi [8086:e440] (rev 01)"
+      "lspci": "00:14.3 Network controller [0280]: Intel Corporation Core Ultra Processors (Series 3) CNVi Wi-Fi [8086:e440] (rev 01)",
+      "driver": "iwlwifi"
     },
     {
       "slot": "0000:00:14.7",

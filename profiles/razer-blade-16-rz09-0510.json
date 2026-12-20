@@ -308,7 +308,8 @@
       "subsystem_vendor": "0x8086",
       "subsystem_device": "0x00f4",
       "revision": "0x1a",
-      "lspci": "6e:00.0 Network controller [0280]: Intel Corporation Wi-Fi 7(802.11be) AX1775*/AX1790*/BE20*/BE401/BE1750* 2x2 [8086:272b] (rev 1a)"
+      "lspci": "6e:00.0 Network controller [0280]: Intel Corporation Wi-Fi 7(802.11be) AX1775*/AX1790*/BE20*/BE401/BE1750* 2x2 [8086:272b] (rev 1a)",
+      "driver": "iwlwifi"
     },
     {
       "slot": "0000:6f:00.0",

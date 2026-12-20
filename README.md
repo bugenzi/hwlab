@@ -162,7 +162,7 @@ Each laptop is `profiles/<name>.json`, in the shape `hwlab capture` writes. Its 
 | `dmi` | `/sys/class/dmi/id/*` | `omarchy-hw-match` |
 | `cpu` | `/proc/cpuinfo`: `vendor_id`, `family`, `model`, `model_name`, `cpus` on x86; `implementer`, `part` on ARM | `omarchy-hw-intel`, `intel/lpmd.sh`, `intel/thermald.sh` |
 | `memory_kib` | `MemTotal` in `/proc/meminfo`, and `free` | `low-memory.sh` |
-| `pci` | `/sys/bus/pci/devices` and `lspci`; `null` for no PCI bus. Every key but `slot` and `lspci` is a sysfs attribute | `omarchy-hw-pci`, `nvidia.sh` |
+| `pci` | `/sys/bus/pci/devices` and `lspci`; `null` for no PCI bus. Every key but `slot`, `lspci`, `driver` and `files` is a sysfs attribute. `driver` is the bound driver's name, `files` the device's deeper files, such as amdgpu's `hwmon/hwmon0/in1_label`, which reads `vddnb` on an APU | `omarchy-hw-pci`, `nvidia.sh`, `gpu-memory.sh` |
 | `acpi` | `/sys/bus/acpi/devices/<HID>:<n>` | `nvidia.sh` (`NVDA0820`), `intel/ipu7-camera.sh` |
 | `i2c`, `usb` | `/sys/bus/i2c/devices`, `/sys/bus/usb/devices`. Without `i2c`, the I2C devices i2c-hid input names show (`VEN_06CB:00 06CB:D0B9 Touchpad` is `i2c-VEN_06CB:00`) | the Dell haptic touchpad, fingerprint readers |
 | `platform` | `/sys/devices/platform`, `/sys/bus/platform/devices` | |
@@ -202,7 +202,7 @@ To add a laptop, run `hwlab capture` on it, or build the file from a public `dmi
 
 hwlab emulates a laptop's identity, not its behavior. It shows what Omarchy would set up, not whether the Wi-Fi then works. These still come from the machine running hwlab:
 
-- Drivers, firmware, sleep and audio: `/sys/power`, `/proc/asound`, `/sys/devices/system/cpu`, and every device under `/sys/devices` that isn't a platform device or `soc0`.
+- Firmware, sleep and audio: `/sys/power`, `/proc/asound`, `/sys/devices/system/cpu`, and every device under `/sys/devices` that isn't a platform device or `soc0`. A PCI device's driver is only the name the profile gives; the shipped profiles leave NVIDIA and Broadcom cards without one, since which driver an install binds to them depends on the ISO.
 - Binaries. Only `uname` reports the profile's architecture: ARM-only tools such as `qcom-firmware-extract` aren't here, and there's no `/boot/dtbs`.
 - `/sys/firmware/efi`, so every laptop boots with UEFI if this machine does.
 - `/etc`, which setup reads from a copy of this machine's. One exception: the time zone, which sets the Wi-Fi country, is UTC on every run, so no country is set. `HWLAB_TIMEZONE=Europe/Berlin hwlab ...` runs in another.

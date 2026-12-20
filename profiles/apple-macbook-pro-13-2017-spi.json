@@ -37,7 +37,8 @@
       "subsystem_vendor": "0x106b",
       "subsystem_device": "0x0174",
       "revision": "0x06",
-      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Iris Plus Graphics 640 [8086:5926] (rev 06)"
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Iris Plus Graphics 640 [8086:5926] (rev 06)",
+      "driver": "i915"
     },
     {
       "slot": "0000:00:14.0",

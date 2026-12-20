@@ -38,7 +38,8 @@
       "subsystem_vendor": "0x106b",
       "subsystem_device": "0x011b",
       "revision": "0x09",
-      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation HD Graphics 6000 [8086:1626] (rev 09)"
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation HD Graphics 6000 [8086:1626] (rev 09)",
+      "driver": "i915"
     },
     {
       "slot": "0000:00:03.0",

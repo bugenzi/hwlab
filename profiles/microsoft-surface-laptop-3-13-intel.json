@@ -37,7 +37,8 @@
       "subsystem_vendor": "0x1414",
       "subsystem_device": "0x0035",
       "revision": "0x07",
-      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Iris Plus Graphics G7 [8086:8a52] (rev 07)"
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Iris Plus Graphics G7 [8086:8a52] (rev 07)",
+      "driver": "i915"
     },
     {
       "slot": "0000:00:04.0",
@@ -83,7 +84,8 @@
       "subsystem_vendor": "0x8086",
       "subsystem_device": "0x0074",
       "revision": "0x30",
-      "lspci": "00:14.3 Network controller [0280]: Intel Corporation Ice Lake-LP PCH CNVi WiFi [8086:34f0] (rev 30)"
+      "lspci": "00:14.3 Network controller [0280]: Intel Corporation Ice Lake-LP PCH CNVi WiFi [8086:34f0] (rev 30)",
+      "driver": "iwlwifi"
     },
     {
       "slot": "0000:00:15.0",

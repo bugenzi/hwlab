@@ -38,7 +38,8 @@
       "subsystem_vendor": "0x144d",
       "subsystem_device": "0xc890",
       "revision": "0x08",
-      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Meteor Lake-P [Intel Arc Graphics] [8086:7d55] (rev 08)"
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Meteor Lake-P [Intel Arc Graphics] [8086:7d55] (rev 08)",
+      "driver": "i915"
     },
     {
       "slot": "0000:00:04.0",
@@ -178,7 +179,8 @@
       "subsystem_vendor": "0x8086",
       "subsystem_device": "0x0094",
       "revision": "0x20",
-      "lspci": "00:14.3 Network controller [0280]: Intel Corporation Meteor Lake PCH CNVi WiFi [8086:7e40] (rev 20)"
+      "lspci": "00:14.3 Network controller [0280]: Intel Corporation Meteor Lake PCH CNVi WiFi [8086:7e40] (rev 20)",
+      "driver": "iwlwifi"
     },
     {
       "slot": "0000:00:15.0",

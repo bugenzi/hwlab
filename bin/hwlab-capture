@@ -40,9 +40,17 @@ pci=$(
   for dev in /sys/bus/pci/devices/*; do
     [[ -e $dev ]] || continue
     slot=${dev##*/}
+    driver=""
+    if [[ -L $dev/driver ]]; then driver=$(basename "$(readlink "$dev/driver")"); fi
+    # amdgpu labels an APU's northbridge voltage vddnb, which tells it from a discrete card.
+    files=$(for label in "$dev"/hwmon/hwmon*/in1_label; do
+      if [[ -r $label ]]; then jq -n --arg path "${label#"$dev"/}" --arg value "$(<"$label")" '{($path): $value}'; fi
+    done | jq -s 'add // {}')
     attributes "$dev" vendor device class subsystem_vendor subsystem_device revision |
       jq --arg slot "$slot" --arg lspci "$(grep "^${slot#0000:} " <<<"$lspci" || true)" \
-        '{slot: $slot} + . + (if $lspci != "" then {lspci: $lspci} else {} end)'
+        --arg driver "$driver" --argjson files "$files" \
+        '{slot: $slot} + . + (if $lspci != "" then {lspci: $lspci} else {} end)
+          + (if $driver != "" then {driver: $driver} else {} end) + (if $files != {} then {files: $files} else {} end)'
   done | jq -s '.'
 )
 

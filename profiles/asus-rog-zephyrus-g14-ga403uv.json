@@ -282,7 +282,8 @@
       "subsystem_vendor": "0x105b",
       "subsystem_device": "0xe0df",
       "revision": "0x00",
-      "lspci": "03:00.0 Network controller [0280]: MEDIATEK Corp. MT7922 802.11ax PCI Express Wireless Network Adapter [14c3:0616]"
+      "lspci": "03:00.0 Network controller [0280]: MEDIATEK Corp. MT7922 802.11ax PCI Express Wireless Network Adapter [14c3:0616]",
+      "driver": "mt7921e"
     },
     {
       "slot": "0000:04:00.0",
@@ -302,7 +303,11 @@
       "subsystem_vendor": "0x1043",
       "subsystem_device": "0x33a8",
       "revision": "0xcb",
-      "lspci": "65:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix3 [1002:1900] (rev cb)"
+      "lspci": "65:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix3 [1002:1900] (rev cb)",
+      "driver": "amdgpu",
+      "files": {
+        "hwmon/hwmon0/in1_label": "vddnb"
+      }
     },
     {
       "slot": "0000:65:00.1",

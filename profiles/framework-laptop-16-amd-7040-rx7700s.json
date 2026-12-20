@@ -280,7 +280,8 @@
       "subsystem_vendor": "0xf111",
       "subsystem_device": "0x0007",
       "revision": "0xc1",
-      "lspci": "03:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 33 [Radeon RX 7600/7600 XT/7600M XT/7600S/7700S / PRO W7600] [1002:7480] (rev c1)"
+      "lspci": "03:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 33 [Radeon RX 7600/7600 XT/7600M XT/7600S/7700S / PRO W7600] [1002:7480] (rev c1)",
+      "driver": "amdgpu"
     },
     {
       "slot": "0000:03:00.1",
@@ -310,7 +311,8 @@
       "subsystem_vendor": "0x14c3",
       "subsystem_device": "0xe616",
       "revision": "0x00",
-      "lspci": "05:00.0 Network controller [0280]: MEDIATEK Corp. MT7922 802.11ax PCI Express Wireless Network Adapter [14c3:0616]"
+      "lspci": "05:00.0 Network controller [0280]: MEDIATEK Corp. MT7922 802.11ax PCI Express Wireless Network Adapter [14c3:0616]",
+      "driver": "mt7921e"
     },
     {
       "slot": "0000:06:00.0",
@@ -330,7 +332,11 @@
       "subsystem_vendor": "0xf111",
       "subsystem_device": "0x0005",
       "revision": "0xc2",
-      "lspci": "c5:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 [1002:15bf] (rev c2)"
+      "lspci": "c5:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 [1002:15bf] (rev c2)",
+      "driver": "amdgpu",
+      "files": {
+        "hwmon/hwmon0/in1_label": "vddnb"
+      }
     },
     {
       "slot": "0000:c5:00.1",

@@ -242,7 +242,8 @@
       "subsystem_vendor": "0x105b",
       "subsystem_device": "0xe0f7",
       "revision": "0x01",
-      "lspci": "01:00.0 Network controller [0280]: Qualcomm Technologies, Inc WCN785x Wi-Fi 7(802.11be) 320MHz 2x2 [FastConnect 7800] [17cb:1107] (rev 01)"
+      "lspci": "01:00.0 Network controller [0280]: Qualcomm Technologies, Inc WCN785x Wi-Fi 7(802.11be) 320MHz 2x2 [FastConnect 7800] [17cb:1107] (rev 01)",
+      "driver": "ath12k_pci"
     },
     {
       "slot": "0000:02:00.0",
@@ -262,7 +263,11 @@
       "subsystem_vendor": "0xf111",
       "subsystem_device": "0x0006",
       "revision": "0xc4",
-      "lspci": "c1:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 [1002:15bf] (rev c4)"
+      "lspci": "c1:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 [1002:15bf] (rev c4)",
+      "driver": "amdgpu",
+      "files": {
+        "hwmon/hwmon0/in1_label": "vddnb"
+      }
     },
     {
       "slot": "0000:c1:00.1",

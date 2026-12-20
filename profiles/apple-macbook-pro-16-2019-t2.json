@@ -67,7 +67,8 @@
       "subsystem_vendor": "0x106b",
       "subsystem_device": "0x019c",
       "revision": "0x02",
-      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation CoffeeLake-H GT2 [UHD Graphics 630] [8086:3e9b] (rev 02)"
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation CoffeeLake-H GT2 [UHD Graphics 630] [8086:3e9b] (rev 02)",
+      "driver": "i915"
     },
     {
       "slot": "0000:00:12.0",
@@ -193,7 +194,8 @@
       "subsystem_vendor": "0x106b",
       "subsystem_device": "0x020f",
       "revision": "0x40",
-      "lspci": "03:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 14 [Radeon RX 5500/5500M / Pro 5500M] [1002:7340] (rev 40)"
+      "lspci": "03:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 14 [Radeon RX 5500/5500M / Pro 5500M] [1002:7340] (rev 40)",
+      "driver": "amdgpu"
     },
     {
       "slot": "0000:03:00.1",

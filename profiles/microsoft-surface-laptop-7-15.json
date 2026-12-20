@@ -31,7 +31,8 @@
       "vendor": "0x17cb",
       "device": "0x1107",
       "class": "0x028000",
-      "lspci": "0004:01:00.0 Network controller [0280]: Qualcomm Technologies, Inc WCN785x Wi-Fi 7(802.11be) 320MHz 2x2 [FastConnect 7800] [17cb:1107] (rev 01)"
+      "lspci": "0004:01:00.0 Network controller [0280]: Qualcomm Technologies, Inc WCN785x Wi-Fi 7(802.11be) 320MHz 2x2 [FastConnect 7800] [17cb:1107] (rev 01)",
+      "driver": "ath12k_pci"
     }
   ],
   "power_supply": {

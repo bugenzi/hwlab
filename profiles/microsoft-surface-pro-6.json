@@ -37,7 +37,8 @@
       "subsystem_vendor": "0x1414",
       "subsystem_device": "0x0026",
       "revision": "0x07",
-      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation UHD Graphics 620 [8086:5917] (rev 07)"
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation UHD Graphics 620 [8086:5917] (rev 07)",
+      "driver": "i915"
     },
     {
       "slot": "0000:00:04.0",
@@ -221,7 +222,8 @@
       "subsystem_vendor": "0x0008",
       "subsystem_device": "0x045e",
       "revision": "0x00",
-      "lspci": "01:00.0 Ethernet controller [0200]: Marvell Technology Group Ltd. 88W8897 [AVASTAR] 802.11ac Wireless [11ab:2b38]"
+      "lspci": "01:00.0 Ethernet controller [0200]: Marvell Technology Group Ltd. 88W8897 [AVASTAR] 802.11ac Wireless [11ab:2b38]",
+      "driver": "mwifiex_pcie"
     },
     {
       "slot": "0000:02:00.0",
