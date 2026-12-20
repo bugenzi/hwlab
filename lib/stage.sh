@@ -17,7 +17,7 @@ hwlab_stub() {
 hwlab_write_tree() {
   local root=$1 dir file value
   while IFS=$'\t' read -r dir file value; do
-    mkdir -p "$root/$dir"
+    [[ -d $root/$dir ]] || mkdir -p "$root/$dir"
     printf '%s\n' "$value" >"$root/$dir/$file"
   done
 }
@@ -201,11 +201,57 @@ hwlab_stage_create() {
   # laptop's. UTC, which names no country, unless HWLAB_TIMEZONE names one.
   [[ -e /usr/share/zoneinfo/$HWLAB_TIMEZONE ]] || hwlab_die "HWLAB_TIMEZONE: no time zone '$HWLAB_TIMEZONE'"
   ln -sfn "/usr/share/zoneinfo/$HWLAB_TIMEZONE" "$HWLAB_STAGE/rw/etc/localtime"
-  hwlab_snapshot >"$HWLAB_STAGE/before"
+  # Whatever changes from here on has a later ctime than this. The tick waits keep the
+  # copies above before it and setup's writes after it.
+  hwlab_tick
+  touch "$HWLAB_STAGE/marks/.start"
+  hwlab_tick
 }
 
-hwlab_snapshot() {
-  find "$HWLAB_STAGE/rw" ! -type d -printf '%P\t%s %T@ %m\n' | sort
+# Waits for the clock file times come from to tick, every few milliseconds.
+hwlab_tick() {
+  local probe=$HWLAB_STAGE/marks/.tick before
+  touch "$probe"
+  before=$(stat -c %z "$probe")
+  until touch "$probe" && [[ $(stat -c %z "$probe") != "$before" ]]; do
+    :
+  done
+}
+
+# What setup changed in the writable copies: "<kind>\t<path>" lines. A file changed
+# if its ctime is past the start and it differs from this machine's; a directory that
+# changed may have lost entries. Files only root can read were never copied, so their
+# absence isn't a deletion.
+hwlab_changes() {
+  local rw=$HWLAB_STAGE/rw type path entry
+  find "$rw" -mindepth 1 -cnewer "$HWLAB_STAGE/marks/.start" -printf '%y\t/%P\n' |
+    while IFS=$'\t' read -r type path; do
+      if [[ $type == "d" ]]; then
+        hwlab_fresh "$path" && continue
+        [[ -d $path && -r $path ]] || continue
+        for entry in "$path"/* "$path"/.*; do
+          [[ ${entry##*/} == "." || ${entry##*/} == ".." ]] && continue
+          [[ -e $entry || -L $entry ]] || continue
+          [[ -e $rw$entry || -L $rw$entry ]] && continue
+          [[ -r $entry || -L $entry ]] && printf 'deleted\t%s\n' "$entry"
+        done
+      elif hwlab_fresh "$path" || [[ ! -e $path && ! -L $path ]]; then
+        printf 'written\t%s\n' "$path"
+      elif [[ -L $path || -L $rw$path ]]; then
+        [[ $(readlink "$path") == "$(readlink "$rw$path")" ]] || printf 'changed\t%s\n' "$path"
+      elif ! cmp -s "$path" "$rw$path" || [[ $(stat -c %a "$path") != "$(stat -c %a "$rw$path")" ]]; then
+        printf 'changed\t%s\n' "$path"
+      fi
+    done | sort -t$'\t' -k2
+}
+
+# Whether a path lies in a directory each run starts empty.
+hwlab_fresh() {
+  local fresh
+  for fresh in "${HWLAB_FRESH[@]}"; do
+    [[ $1 == "$fresh" || $1 == "$fresh"/* ]] && return 0
+  done
+  return 1
 }
 
 hwlab_stage_remove() {
@@ -251,13 +297,7 @@ hwlab_result() {
 
   changes=$(
     {
-      hwlab_snapshot | awk -F'\t' '
-        NR == FNR { before[$1] = $2; next }
-        { after[$1] = $2 }
-        END {
-          for (p in before) if (!(p in after)) print "deleted\t/" p
-          for (p in after) if (!(p in before)) print "written\t/" p; else if (after[p] != before[p]) print "changed\t/" p
-        }' "$HWLAB_STAGE/before" - | sort -t$'\t' -k2
+      hwlab_changes
       find "$HWLAB_STAGE/varlog" -type f -printf 'written\t/var/log/%P\n' | sort -t$'\t' -k2
     } | while IFS=$'\t' read -r kind path; do
       file=$HWLAB_STAGE/rw$path
