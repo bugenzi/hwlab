@@ -16,12 +16,13 @@ fi
 STEP
   cat >"$dir/bin/omarchy-apply-hardware" <<'SETUP'
 #!/bin/bash
-step=$OMARCHY_PATH/install/hardware/fake.sh
-echo "[now] Starting: $step" >>/var/log/omarchy-install.log
-if ! bash -eE -c 'source "$1"' bash "$step"; then
-  echo "[now] Failed: $step (exit code: 1)" >>/var/log/omarchy-install.log
-  exit 1
-fi
+for step in "$OMARCHY_PATH"/install/hardware/*.sh; do
+  echo "[now] Starting: $step" >>/var/log/omarchy-install.log
+  if ! bash -eE -c 'source "$1"' bash "$step"; then
+    echo "[now] Failed: $step (exit code: 1)" >>/var/log/omarchy-install.log
+    exit 1
+  fi
+done
 SETUP
   chmod +x "$dir/bin/"*
 }
@@ -71,3 +72,14 @@ output=$(<"$TEST_TMP/diff.log")
 (( status == 0 )) && [[ $output == *"Failing before and after the change (1), so the steps after the failure aren't compared:"$'\n'"  broken  at fake.sh"* && $output == *"0 of 2 laptops differ, 1 failing before and after."* ]] ||
   fail "diff names the laptops that fail before and after, whose later steps it can't compare" "$output"
 pass "diff names the laptops that fail before and after, whose later steps it can't compare"
+
+# A step for a laptop no profile is, whose detector it calls, and a file setup never runs.
+cp -r "$TEST_TMP/before" "$TEST_TMP/untested"
+printf '#!/bin/bash\n[[ $(</sys/class/dmi/id/sys_vendor) == "OtherCorp" ]]\n' >"$TEST_TMP/untested/bin/omarchy-hw-other"
+chmod +x "$TEST_TMP/untested/bin/omarchy-hw-other"
+printf 'if omarchy-hw-other; then\n  omarchy-pkg-add other-driver\nfi\n' >"$TEST_TMP/untested/install/hardware/other.sh"
+echo "Notes" >"$TEST_TMP/untested/README.md"
+output=$("$HWLAB" diff "$TEST_TMP/before" --omarchy "$TEST_TMP/untested" 2>&1)
+[[ $output == *"  bin/omarchy-hw-other       runs on 2, acts on none  (via other.sh)"$'\n'"  install/hardware/other.sh  runs on 2, acts on none"$'\n'"  and 1 file hardware setup doesn't run"*"No laptop exercises bin/omarchy-hw-other, install/hardware/other.sh"*"0 of 2 laptops differ."* ]] ||
+  fail "diff names the changed files no laptop exercises, and the ones setup doesn't run" "$output"
+pass "diff names the changed files no laptop exercises, and the ones setup doesn't run"

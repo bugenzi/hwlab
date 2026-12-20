@@ -40,13 +40,13 @@ hwlab run <profile> --report -- <command>             # any command, as on that 
 
 `exit` is the setup's exit status, `-1` when the run couldn't report (then `error` says why). `failed_step` is the step that stopped the setup. `calls` are the commands it would have run, each with the step that ran it; `query: true` marks those that only ask about the machine. `changes` are the files it would have written, changed or deleted, with the contents of text files. The install user and kernel release read as `$USER` and `$KERNEL`.
 
-`diff --json` prints `{"base": ..., "laptops": [...]}`, one entry per laptop with `before` and `after` (`exit`, `failed_step`, `error`), `calls_added`, `calls_removed`, `files_added`, `files_removed`, `files_changed` (each with `before` and `after` contents), and `differs`, `regressed` and `fixed`.
+`diff --json` prints `{"base": ..., "laptops": [...]}`, one entry per laptop with `before` and `after` (`exit`, `failed_step`, `error`), `calls_added`, `calls_removed`, `files_added`, `files_removed`, `files_changed` (each with `before` and `after` contents), and `differs`, `regressed` and `fixed`. `touched` lists the files the change touches, each with the `steps` that run it (`setup` for the setup's own scripts, none when setup doesn't run it), and the laptops it `runs_on` and `acts_on`.
 
 ## Checking a change
 
 1. Run `hwlab diff <base> --json` in the checkout, where `<base>` is the commit the change builds on (usually `quattro`; `HEAD` for uncommitted changes only). It exits 1 when any laptop regressed.
 2. A change is right when the laptops it targets gain exactly the intended calls and file contents, and no other laptop `differs`. A laptop that `regressed` is a bug; run `hwlab apply-hardware <profile>` to see its install log.
-3. A step the change touches that acts on no laptop isn't tested by the diff. `hwlab coverage` lists those; say so, or add a profile for hardware it targets.
+3. A file in `touched` with steps but an empty `acts_on` isn't tested by the diff, and one with no steps isn't run by hardware setup at all, so "0 differ" says nothing about it. Say so, or add a profile for the hardware it targets.
 4. When the laptop in question has no profile, find one close to it with `hwlab ls` and `hwlab inspect`, and if it differs in a part the step reads (memory, CPU model, a PCI ID), run that one with `--set`, e.g. `--set '.memory_kib = 8000000'`. Say that none fits when that isn't enough. Don't conclude it works on a laptop hwlab can't represent.
 
 ## Reproducing a reported issue

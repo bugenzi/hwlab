@@ -29,7 +29,7 @@ Comparing quattro (9623d416d)
 3 of 25 laptops differ, 1 regressed.
 ```
 
-Each command and file is shown after the step that runs or writes it. Laptops a change leaves alone aren't shown, and laptops it treats alike are shown once. Here the MacBook's setup now stops early, so the thermald it would have enabled at the end goes too. All 25 laptops, before and after, take about a minute. Or see everything Omarchy sets up on one laptop:
+Each command and file is shown after the step that runs or writes it. Laptops a change leaves alone aren't shown, and laptops it treats alike are shown once. After the laptops, diff lists each file the change touches that hardware setup runs, with the laptops it acts on. A step that acts on none, such as one for an MSI laptop when there's no MSI profile, differs on none, and diff says the change isn't tested rather than letting "0 differ" pass for safe. Here the MacBook's setup now stops early, so the thermald it would have enabled at the end goes too. All 25 laptops, before and after, take about a minute. Or see everything Omarchy sets up on one laptop:
 
 ```
 $ hwlab apply-hardware razer

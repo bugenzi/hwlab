@@ -85,6 +85,61 @@ before_pid=$!
 check "$omarchy" "$work/after.json"
 wait "$before_pid"
 
+# The files the change touches, by path in the tree.
+manifest() {
+  (cd "$1" && find . -name .git -prune -o -type f -print0 | xargs -0 -r sha1sum) | LC_ALL=C sort
+}
+mapfile -t touched < <(LC_ALL=C comm -3 <(manifest "$base_tree") <(manifest "$omarchy") | sed 's/^\t//' | cut -c 45- | sort -u)
+
+# For each file hardware setup runs, the steps that run it: a step itself, then the omarchy
+# commands it names, and the ones they name. "setup" is the setup's own scripts, which run
+# on every laptop. Read forward from the steps, so it costs one grep however big the change.
+reached() {
+  local tree=$1
+  (
+    cd "$tree"
+    find install/hardware -name '*.sh' -printf '%p\tself\n' 2>/dev/null
+    grep -rowE 'omarchy-[A-Za-z0-9_-]+' install/hardware bin 2>/dev/null | sed 's/:/\t/' || true
+  ) | jq -Rn '
+    [inputs | split("\t")] as $rows
+    | ($rows | map(select(.[1] != "self")) | group_by(.[0])
+        | map({key: .[0][0], value: (map("bin/" + .[1]) | unique)}) | from_entries) as $names
+    | def closure: {seen: [.], todo: [.]}
+        | until(.todo == []; .todo[0] as $f | ((($names[$f] // []) - .seen) as $new
+            | .todo = .todo[1:] + $new | .seen += $new)) | .seen;
+    [($rows[] | select(.[1] == "self") | .[0] | select(. != "install/hardware/all.sh")
+       | {step: ltrimstr("install/hardware/"), files: closure}),
+     ({step: "setup", files: (["install/hardware/all.sh", "bin/omarchy-apply-hardware"] | map(closure[]) | unique)})]
+    | [.[] | .step as $step | .files[] | {file: ., step: $step}]
+    | group_by(.file) | map({key: .[0].file, value: map(.step) | unique}) | from_entries'
+}
+reached "$omarchy" >"$work/reached.after"
+reached "$base_tree" >"$work/reached.before"
+jq -s '.[0] as $a | .[1] as $b | ($a | keys) + ($b | keys) | unique
+  | map({key: ., value: ($a[.] + $b[.] | unique)}) | from_entries' "$work/reached.after" "$work/reached.before" >"$work/reach.json"
+
+# A file setup reads but doesn't run, like a udev rule a step installs, is reached by the
+# steps that run a file naming its path in the tree. Its bare name would match too much.
+touched_json=$(for file in "${touched[@]}"; do
+  if jq -e --arg f "$file" 'has($f)' "$work/reach.json" >/dev/null; then
+    jq -c --arg f "$file" '{path: $f, steps: .[$f]}' "$work/reach.json"
+  else
+    for tree in "$omarchy" "$base_tree"; do
+      jq -r 'keys[]' "$work/reach.json" | (cd "$tree" && xargs -r grep -lF -- "$file" 2>/dev/null) || true
+    done | sort -u | jq -Rn --arg f "$file" --slurpfile reach "$work/reach.json" \
+      '{path: $f, steps: ([inputs | $reach[0][.][]?] | unique)}'
+  fi
+done | jq -s '.')
+
+# Each touched file's steps, and the laptops they act on: the same test as hwlab coverage.
+touched_json=$(jq --slurpfile before "$work/before.json" --slurpfile after "$work/after.json" '
+  ($before[0] + $after[0]) as $results
+  | def acts($step): [$results[] | select($step == "setup"
+      or any(.calls[]?; .step == $step and (.query | not)) or any(.changes[]?; .step == $step)) | .profile] | unique;
+    def runs($step): [$results[] | select($step == "setup" or any(.steps[]?; . == $step)) | .profile] | unique;
+  map(. + {runs_on: ([.steps[] as $s | runs($s)[]] | unique), acts_on: ([.steps[] as $s | acts($s)[]] | unique)})' \
+  <<<"$touched_json")
+
 # The base tree sits at a different path, which results already name $OMARCHY_PATH.
 diffs=$(jq -n --slurpfile before "$work/before.json" --slurpfile after "$work/after.json" '
   def calls: [.calls[]? | select(.query | not) | {line: "\(.command) \(.args)", step}];
@@ -110,7 +165,7 @@ diffs=$(jq -n --slurpfile before "$work/before.json" --slurpfile after "$work/af
         or .files_added != [] or .files_removed != [] or .files_changed != [])]')
 
 if (( json )); then
-  jq --arg base "$base_name" '{base: $base, laptops: .}' <<<"$diffs"
+  jq --arg base "$base_name" --argjson touched "$touched_json" '{base: $base, touched: $touched, laptops: .}' <<<"$diffs"
 else
   outcome() {
     jq -r '"exit \(.exit)" + (if .error then " (\(.error))" elif .failed_step then " at \(.failed_step)" else "" end)'
@@ -164,6 +219,30 @@ else
       fi
     done
   done
+
+  # A change no laptop exercises differs on none, which is no evidence it's right.
+  jq -r --argjson laptops "$(jq length <<<"$diffs")" '
+    map(select(.steps != [])) as $setup | (map(select(.steps == [])) | length) as $other
+    | ($setup | map(.path | length) | max // 0) as $w
+    | select($setup != [])
+    | "", "What the change touches in hardware setup, and the laptops it acts on:",
+      ($setup[] | "  \(.path + " " * ($w - (.path | length)))  "
+        + (if .steps == ["setup"] then "setup itself, all \($laptops)"
+           elif .steps | index("setup") then "setup itself, all \($laptops)"
+           elif .acts_on == [] and .runs_on == [] then "runs on none"
+           elif .acts_on == [] then "runs on \(.runs_on | length), acts on none"
+           else "acts on \(.acts_on | length)/\($laptops)" end)
+        + (if (.path | startswith("install/hardware/")) or (.steps | index("setup")) then ""
+           elif .steps | length > 3 then "  (via \(.steps[:3] | join(", ")) and \(.steps | length - 3) more)"
+           else "  (via \(.steps | join(", ")))" end)),
+      (if $other > 0 then "  and \($other) file\(if $other > 1 then "s" else "" end) hardware setup doesn'"'"'t run" else empty end)' <<<"$touched_json"
+  if jq -e 'length > 0 and all(.steps == [])' <<<"$touched_json" >/dev/null; then
+    echo
+    echo "Hardware setup doesn't run any file the change touches, so no laptop can differ."
+  fi
+  jq -r 'map(select(.steps != [] and .steps != ["setup"] and .acts_on == []) | .path) | select(. != [])
+    | "", "No laptop exercises \(join(", ")): add a profile it should act on, with hwlab capture or extends." ' \
+    <<<"$touched_json"
 
   echo
   jq -r '
