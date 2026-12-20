@@ -75,7 +75,7 @@ done | jq -s '.')
 cpu=$(awk -F'\t*: ' '
   /^processor/ { n++ }
   n == 1 && /^(vendor_id|cpu family|model|model name|stepping|CPU implementer|CPU variant|CPU part|CPU revision)\t/ { print $1 "\t" $2 }
-  END { print "cpus\t" n }
+  END { if (n) print "cpus\t" n }
 ' /proc/cpuinfo | jq -Rn '[inputs | split("\t")] | map({
     (.[0] | {"vendor_id": "vendor_id", "cpu family": "family", "model": "model", "model name": "model_name",
       "stepping": "stepping", "CPU implementer": "implementer", "CPU variant": "variant", "CPU part": "part",
@@ -99,7 +99,7 @@ usb=$(
 # The internal panel's EDID up to its product code. The rest holds its serial number.
 display=$(
   drivers=$(for card in /sys/class/drm/card[0-9]; do
-    [[ -L $card/device/driver ]] && basename "$(readlink "$card/device/driver")"
+    if [[ -L $card/device/driver ]]; then basename "$(readlink "$card/device/driver")"; fi
   done | jq -Rn '[inputs]')
   edid=""
   for file in /sys/class/drm/card*-eDP-*/edid; do
@@ -123,7 +123,7 @@ soc0=$(attributes /sys/devices/soc0 family machine soc_id revision vendor foundr
 
 files=$(
   for file in "${HWLAB_CAPTURED_FILES[@]}"; do
-    [[ -r $file ]] && jq -n --arg path "$file" --arg value "$(<"$file")" '{($path): $value}'
+    if [[ -r $file ]]; then jq -n --arg path "$file" --arg value "$(<"$file")" '{($path): $value}'; fi
   done | jq -s 'add // {}'
 )
 
@@ -137,7 +137,9 @@ jq -n \
   --argjson acpi "$acpi" --argjson i2c "$i2c" --argjson usb "$usb" --argjson platform "$platform" \
   --argjson backlight "$backlight" --argjson display "$display" --argjson files "$files" '
   {
-    title: ([$dmi.sys_vendor, ($dmi.product_version // $dmi.product_name)] | map(select(.)) | join(" ")),
+    # Lenovo puts the model in product_version; other makers put a revision there, like "A7".
+    title: ([$dmi.sys_vendor, (if $dmi.sys_vendor == "LENOVO" then $dmi.product_version // $dmi.product_name
+      else $dmi.product_name end)] | map(select(.)) | join(" ")),
     source: $source, arch: $arch, cpu: $cpu, memory_kib: $memory_kib, dmi: $dmi, pci: $pci,
     power_supply: $power_supply, lid: $lid, input: $input, acpi: $acpi, i2c: $i2c, usb: $usb,
     platform: $platform, backlight: $backlight, display: $display, modules: $modules
