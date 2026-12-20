@@ -43,9 +43,9 @@ pass "diff fails on a laptop whose setup stops passing, and names the step"
   fail "diff shows the commands a change adds and removes, each with its step" "$output"
 pass "diff shows the commands a change adds and removes, each with its step"
 
-[[ $output == *"  ~ written  /etc/modprobe.d/fake.conf"$'\n'"      @@ -1 +1 @@"$'\n'"      -options fake mode=1"$'\n'"      +options fake mode=2"$'\n'* ]] ||
-  fail "diff shows how a written file's contents change" "$output"
-pass "diff shows how a written file's contents change"
+[[ $output == *"  ~ fake.sh  written  /etc/modprobe.d/fake.conf"$'\n'"      @@ -1 +1 @@"$'\n'"      -options fake mode=1"$'\n'"      +options fake mode=2"$'\n'* ]] ||
+  fail "diff shows how a written file's contents change, and the step that writes it" "$output"
+pass "diff shows how a written file's contents change, and the step that writes it"
 
 output=$("$HWLAB" diff "$TEST_TMP/before" --omarchy "$TEST_TMP/before" --json 2>&1)
 [[ $(jq -c '[.laptops[] | {profile, differs, regressed}]' <<<"$output") == '[{"profile":"broken","differs":false,"regressed":false},{"profile":"fake","differs":false,"regressed":false}]' ]] ||

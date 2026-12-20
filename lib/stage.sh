@@ -156,7 +156,7 @@ hwlab_stage_create() {
   HWLAB_STAGE=$(mktemp -d "$HWLAB_RUNS/$(basename "$profile" .json).XXXXXX")
   root=$HWLAB_STAGE/fake/root
   graft=$HWLAB_STAGE/fake/graft
-  mkdir -p "$HWLAB_STAGE"/{bin,rw,varlog,run}
+  mkdir -p "$HWLAB_STAGE"/{bin,rw,varlog,run,marks}
   # Under /proc, only /proc/acpi/button is a directory; the rest are single files.
   for path in "${HWLAB_FAKED[@]}"; do
     if [[ $path == /proc/* && $path != /proc/acpi/button ]]; then
@@ -181,6 +181,7 @@ hwlab_stage_create() {
   done
   hwlab_stub lspci "$HWLAB_STAGE/bin/lspci"
   hwlab_stub lsmod "$HWLAB_STAGE/bin/lsmod"
+  hwlab_stub step-hook "$HWLAB_STAGE/step-hook"
 
   # Reflinks make these copies nearly free on btrfs. Files only root can read are left out.
   for path in "${HWLAB_WRITABLE[@]}"; do
@@ -206,7 +207,7 @@ hwlab_sandbox() {
   local path=$HWLAB_STAGE/bin:$PATH
   [[ -n $omarchy ]] && path=$HWLAB_STAGE/bin:$omarchy/bin:$PATH
 
-  PATH=$path OMARCHY_PATH=${omarchy:-${OMARCHY_PATH:-}} \
+  PATH=$path OMARCHY_PATH=${omarchy:-${OMARCHY_PATH:-}} BASH_ENV=$HWLAB_STAGE/step-hook \
     unshare --user --map-root-user --mount --pid --fork --mount-proc \
     bash "$HWLAB_ROOT/lib/sandbox.sh" "$HWLAB_STAGE" "$omarchy" "$@"
 }
@@ -214,13 +215,26 @@ hwlab_sandbox() {
 # Text files up to this size have their contents in a result, so a diff shows what changed in them.
 HWLAB_CONTENT_MAX=65536
 
+# The setup step that last changed a file: the last one to start by the file's ctime.
+# A deleted file has none, so its directory's stands in. Logs are written between steps.
+hwlab_step_of() {
+  local kind=$1 path=$2 file ctime
+  [[ $path == /var/log/* ]] && return
+  file=$HWLAB_STAGE/rw$path
+  [[ $kind == "deleted" ]] && file=$(dirname "$file")
+  ctime=$(find "$file" -maxdepth 0 -printf '%C@' 2>/dev/null) || return
+  find "$HWLAB_STAGE/marks" -type f ! -name '.*' -printf '%C@\t%p\n' | sort -n |
+    awk -F'\t' -v t="$ctime" '$1 <= t { step = $2 } END { if (step != "") print step }' |
+    xargs -r cat
+}
+
 # What the run did, as JSON: its exit status, the setup steps from Omarchy's install
 # log, the commands it would have run, and the files it would have changed.
 # The Omarchy tree, the install user and the kernel release read as $OMARCHY_PATH,
 # $USER and $KERNEL, so results compare across machines.
 hwlab_result() {
   local profile=$1 status=$2 omarchy=${3:-} log=$HWLAB_STAGE/varlog/omarchy-install.log
-  local kind path file changes
+  local kind path file step changes
 
   changes=$(
     {
@@ -234,12 +248,15 @@ hwlab_result() {
       find "$HWLAB_STAGE/varlog" -type f -printf 'written\t/var/log/%P\n' | sort -t$'\t' -k2
     } | while IFS=$'\t' read -r kind path; do
       file=$HWLAB_STAGE/rw$path
+      step=$(hwlab_step_of "$kind" "$path")
       # Logs hold timestamps, so their contents would differ on every run.
       if [[ $kind != "deleted" && $path != /var/log/* && -f $file ]] &&
         (( $(stat -c %s "$file") <= HWLAB_CONTENT_MAX )) && { [[ ! -s $file ]] || grep -Iq . "$file"; }; then
-        jq -n --arg kind "$kind" --arg path "$path" --rawfile content "$file" '{kind: $kind, path: $path, content: $content}'
+        jq -n --arg kind "$kind" --arg path "$path" --arg step "$step" --rawfile content "$file" \
+          '{kind: $kind, path: $path, step: (if $step == "" then null else $step end), content: $content}'
       else
-        jq -n --arg kind "$kind" --arg path "$path" '{kind: $kind, path: $path}'
+        jq -n --arg kind "$kind" --arg path "$path" --arg step "$step" \
+          '{kind: $kind, path: $path, step: (if $step == "" then null else $step end)}'
       fi
     done | jq -s '.'
   )
@@ -286,19 +303,19 @@ hwlab_result() {
     }'
 }
 
-# The calls in a result that change the machine, one per line, each after its step.
-hwlab_report_calls() {
-  jq -r '[.calls[] | select(.query | not)] as $calls
-    | ($calls | map(.step // "" | length) | max // 0) as $width
-    | if $calls == [] then "  (nothing)" else
-        $calls[] | "  " + (if $width > 0 then .step // "" | . + " " * ($width - length) + "  " else "" end) + "\(.command) \(.args)"
-      end'
-}
-
-# The files in a result that setup changes. Omarchy's own install log is always written.
-hwlab_report_changes() {
-  jq -r '[.changes[] | select(.path != "/var/log/omarchy-install.log")]
-    | if . == [] then "  (nothing)" else .[] | "  \(.kind)  \(.path)" end'
+# The calls in a result that change the machine, and the files it changes, one per
+# line after the step responsible. Omarchy's own install log is always written.
+hwlab_report_lines() {
+  jq -r --arg section "$1" '
+    [.calls[] | select(.query | not)] as $calls
+    | [.changes[] | select(.path != "/var/log/omarchy-install.log")] as $changes
+    | ($calls + $changes | map(.step // "" | length) | max // 0) as $width
+    | def row($text): "  " + (if $width > 0 then .step // "" | . + " " * ($width - length) + "  " else "" end) + $text;
+    if $section == "calls" then
+      if $calls == [] then "  (nothing)" else $calls[] | row("\(.command) \(.args)") end
+    else
+      if $changes == [] then "  (nothing)" else $changes[] | row("\(.kind)  \(.path)") end
+    end'
 }
 
 hwlab_report() {
@@ -306,7 +323,7 @@ hwlab_report() {
   result=$(cat)
   jq -r '"", "== \(.title)", "exit status: \(.exit)" + (if .failed_step then ", failed at \(.failed_step)" else "" end)' <<<"$result"
   printf '\nwould run:\n'
-  hwlab_report_calls <<<"$result"
+  hwlab_report_lines calls <<<"$result"
   printf '\nwould change:\n'
-  hwlab_report_changes <<<"$result"
+  hwlab_report_lines changes <<<"$result"
 }

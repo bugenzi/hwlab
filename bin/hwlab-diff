@@ -136,15 +136,17 @@ else
       echo "  $(jq '.before' <<<"$laptop" | outcome) -> $(jq '.after' <<<"$laptop" | outcome)"
     fi
     jq -r '
-      ([.calls_removed[], .calls_added[]] | map(.step // "" | length) | max // 0) as $w
-      | def row($mark): "  \($mark) " + (if $w > 0 then .step // "" | . + " " * ($w - length) + "  " else "" end) + .line;
-      (.calls_removed[] | row("-")), (.calls_added[] | row("+")),
-      (.files_removed[] | "  - \(.kind)  \(.path)"),
-      (.files_added[] | "  + \(.kind)  \(.path)", (.content // empty | split("\n")[] | select(. != "") | "      \(.)"))' <<<"$laptop"
+      ([.calls_removed[], .calls_added[], .files_removed[], .files_added[], .files_changed[].after]
+        | map(.step // "" | length) | max // 0) as $w
+      | def row($mark; $text): "  \($mark) " + (if $w > 0 then .step // "" | . + " " * ($w - length) + "  " else "" end) + $text;
+      (.calls_removed[] | row("-"; .line)), (.calls_added[] | row("+"; .line)),
+      (.files_removed[] | row("-"; "\(.kind)  \(.path)")),
+      (.files_added[] | row("+"; "\(.kind)  \(.path)"), (.content // empty | split("\n")[] | select(. != "") | "      \(.)"))' <<<"$laptop"
+    width=$(jq '[.calls_removed[], .calls_added[], .files_removed[], .files_added[], .files_changed[].after] | map(.step // "" | length) | max // 0' <<<"$laptop")
     changed=$(jq '.files_changed | length' <<<"$laptop")
     for (( f = 0; f < changed; f++ )); do
       file=$(jq ".files_changed[$f]" <<<"$laptop")
-      echo "  ~ $(jq -r '.after.kind + "  " + .path' <<<"$file")"
+      jq -r --argjson w "$width" '"  ~ " + (if $w > 0 then .after.step // "" | . + " " * ($w - length) + "  " else "" end) + .after.kind + "  " + .path' <<<"$file"
       if jq -e '.before.content and .after.content' <<<"$file" >/dev/null; then
         content_diff "$file"
       fi
