@@ -37,8 +37,16 @@ jobs:
           jq -r '.[] | if .exit == 0 then "ok    \(.profile)" else "FAIL  \(.profile) (\(.error // .failed_step // "exit \(.exit)"))" end' results.json
           exit $status
 
+      - name: Which laptops each hardware step acts on
+        if: always()
+        run: |
+          bin/hwlab coverage --omarchy omarchy | tee coverage.txt
+          { echo '```'; cat coverage.txt; echo '```'; } >>"$GITHUB_STEP_SUMMARY"
+
       - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: hwlab-results
-          path: results.json
+          path: |
+            results.json
+            coverage.txt

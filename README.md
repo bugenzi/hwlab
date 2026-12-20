@@ -2,7 +2,7 @@
 
 Run [Omarchy](https://omarchy.org)'s hardware setup as if it were on a laptop you don't have.
 
-Omarchy configures itself per machine: a Razer gets the NVIDIA drivers and OpenRazer, a T2 MacBook its T2 kernel, a Snapdragon laptop its firmware and kernel parameters. hwlab lets you see what that setup does on 24 laptops without owning any of them: what a change to it does on each one, or the bug someone reported from a laptop you've never touched.
+Omarchy configures itself per machine: a Razer gets the NVIDIA drivers and OpenRazer, a T2 MacBook its T2 kernel, a Snapdragon laptop its firmware and kernel parameters. hwlab lets you see what that setup does on 25 laptops without owning any of them: what a change to it does on each one, or the bug someone reported from a laptop you've never touched.
 
 Change a hardware step, then see what the change does on every laptop:
 
@@ -17,18 +17,19 @@ Comparing quattro (9623d416d)
   REGRESSED
   its install log: hwlab apply-hardware apple-macbook-pro-16-2019-t2 --omarchy /home/you/omarchy
   exit 0 -> exit 1 at apple/fix-mbp16-1-gpu-order.sh
+  - helpers/flush-packages.sh  systemctl enable thermald.service
 
 == asus-rog-zephyrus-g14-ga403uv  ASUS ROG Zephyrus G14 (2024, GA403UV, Ryzen 9 8945HS, RTX 4060)
 == razer-blade-16-rz09-0510  Razer Blade 16 (2024, RZ09-0510, Core i9-14900HX, RTX 4090)
-  ~ written  /etc/modprobe.d/nvidia.conf
+  ~ nvidia.sh  written  /etc/modprobe.d/nvidia.conf
       @@ -1 +1 @@
       -options nvidia_drm modeset=1
       +options nvidia_drm modeset=1 fbdev=1
 
-3 of 24 laptops differ, 1 regressed.
+3 of 25 laptops differ, 1 regressed.
 ```
 
-Laptops a change leaves alone aren't shown, and laptops it treats alike are shown once. All 24 laptops, before and after, take about a minute. Or see everything Omarchy sets up on one laptop:
+Each command and file is shown after the step that runs or writes it. Laptops a change leaves alone aren't shown, and laptops it treats alike are shown once. Here the MacBook's setup now stops early, so the thermald it would have enabled at the end goes too. All 25 laptops, before and after, take about a minute. Or see everything Omarchy sets up on one laptop:
 
 ```
 $ hwlab apply-hardware razer
@@ -37,26 +38,32 @@ $ hwlab apply-hardware razer
 exit status: 0
 
 would run:
-  razer.sh               omarchy-pkg-add linux-omarchy-openrazer openrazer-driver
-  razer.sh               groupadd -rf openrazer
-  razer.sh               usermod -aG openrazer $USER
-  network.sh             systemctl disable iwd.service systemd-networkd.service ...
-  network.sh             systemctl mask systemd-networkd-wait-online.service
-  bluetooth.sh           systemctl enable bluetooth.service
-  nvidia.sh              omarchy-pkg-add linux-omarchy-nvidia-open nvidia-utils libva-nvidia-driver nvidia-container-toolkit
-  intel/sof-firmware.sh  omarchy-pkg-add sof-firmware
+  razer.sh                   omarchy-pkg-add linux-omarchy-openrazer openrazer-driver
+  razer.sh                   groupadd -rf openrazer
+  razer.sh                   usermod -aG openrazer $USER
+  network.sh                 systemctl disable iwd.service systemd-networkd.service ...
+  network.sh                 systemctl mask systemd-networkd-wait-online.service
+  bluetooth.sh               systemctl enable bluetooth.service
+  nvidia.sh                  omarchy-pkg-add linux-omarchy-nvidia-open nvidia-utils libva-nvidia-driver nvidia-container-toolkit
+  intel/lpmd.sh              omarchy-pkg-add intel-lpmd
+  intel/thermald.sh          omarchy-pkg-add thermald
+  intel/sof-firmware.sh      omarchy-pkg-add sof-firmware
+  helpers/flush-packages.sh  systemctl enable intel_lpmd.service thermald.service
 
 would change:
-  written  /etc/mkinitcpio.conf.d/nvidia.conf
-  written  /etc/modprobe.d/iwlwifi-disable-eht.conf
-  written  /etc/modprobe.d/nvidia.conf
+  nvidia.sh                  written  /etc/mkinitcpio.conf.d/nvidia.conf
+  intel/fix-wifi7-eht.sh     written  /etc/modprobe.d/iwlwifi-disable-eht.conf
+  nvidia.sh                  written  /etc/modprobe.d/nvidia.conf
+  low-memory.sh              written  /etc/sysctl.d/99-omarchy-watermark.conf
 ```
 
 ## How it works
 
-A profile describes a laptop the way software sees it: its DMI strings, CPU, memory, PCI, ACPI, I2C, USB and platform devices, power supplies, lid, input devices, display, loaded modules and, on ARM, its device tree. hwlab runs Omarchy in a sandbox where `/sys`, `/proc` and `uname -m` report that laptop, and nothing of the machine running hwlab: what a profile leaves out reads as absent. So a laptop's result is the same on every machine that runs it.
+A profile describes a laptop the way software sees it: its DMI strings, CPU, memory, PCI, ACPI, I2C, USB and platform devices, power supplies, lid, input devices, display, loaded modules and, on ARM, its device tree. hwlab runs Omarchy in a sandbox where `/sys`, `/proc` and `uname -m` report that laptop, and nothing of the machine running hwlab: what a profile leaves out reads as absent. So a laptop's result is all but the same on every machine that runs it; what still comes from this machine is listed under [What it doesn't emulate](#what-it-doesnt-emulate).
 
 Nothing inside reaches the real system. `/etc` and `/usr/lib/systemd/system-sleep` are throwaway copies, `/var/log` and `/var/lib/omarchy` start empty, as on a fresh install, and commands that change the machine (`pacman`, `systemctl`, `modprobe`, `mkinitcpio`, `omarchy-pkg-add`, the boot loader tools) are recorded instead of run. It needs no root: the sandbox is an unprivileged user and mount namespace. A laptop takes about two seconds.
+
+The sandbox keeps setup from changing the machine by mistake; it is not a security boundary. Code in it runs as you, can read your files and reach the network, so run only Omarchy trees you'd run anyway. To check a pull request from someone you don't know, run it in CI (below), where the runner is thrown away.
 
 ## Install
 
