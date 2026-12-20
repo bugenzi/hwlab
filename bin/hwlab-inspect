@@ -22,4 +22,4 @@ jq -r '
   (.input // [] | .[] | "  input: \(.name)"),
   (.device_tree // empty | "  device tree: \(.model // "")\n    compatible: \(.compatible | join(", "))"),
   (.soc0 // {} | to_entries[] | "  soc0 \(.key): \(.value)")
-' "$profile"
+' < <(hwlab_resolve "$profile")

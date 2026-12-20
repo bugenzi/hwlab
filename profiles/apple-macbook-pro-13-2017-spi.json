@@ -1,6 +1,6 @@
 {
   "title": "Apple MacBookPro14,1 (13-inch, 2017, two Thunderbolt 3 ports)",
-  "source": "DMI and lspci from linux-hardware.org probe hwid 00023B1DF4D6 (github.com/linuxhw/LsPCI and linuxhw/DMI, Fedora 39, kernel 6.7.7 t2). Power supplies, lid and input names filled by hand (applespi names its devices 'Apple SPI Keyboard'/'Apple SPI Touchpad'), not captured.",
+  "source": "DMI and lspci from linux-hardware.org probe hwid 00023B1DF4D6 (github.com/linuxhw/LsPCI and linuxhw/DMI, Fedora 39, kernel 6.7.7 t2). Power supplies, lid and input names filled by hand (applespi names its devices 'Apple SPI Keyboard'/'Apple SPI Touchpad'), not captured. CPU and memory filled in by hand: Core i5-7360U, 8 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "x86_64",
   "dmi": {
     "bios_date": "10/30/2019",
@@ -37,7 +37,8 @@
       "subsystem_vendor": "0x106b",
       "subsystem_device": "0x0174",
       "revision": "0x06",
-      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Iris Plus Graphics 640 [8086:5926] (rev 06)"
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Iris Plus Graphics 640 [8086:5926] (rev 06)",
+      "driver": "i915"
     },
     {
       "slot": "0000:00:14.0",
@@ -299,7 +300,8 @@
   "input": [
     {
       "name": "Lid Switch",
-      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000",
+      "sw": "1"
     },
     {
       "name": "Power Button",
@@ -325,5 +327,13 @@
       "name": "HDA Intel PCH Headphone",
       "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
     }
-  ]
+  ],
+  "cpu": {
+    "vendor_id": "GenuineIntel",
+    "family": 6,
+    "model": 142,
+    "model_name": "Intel(R) Core(TM) i5-7360U CPU @ 2.30GHz",
+    "cpus": 4
+  },
+  "memory_kib": 8053063
 }

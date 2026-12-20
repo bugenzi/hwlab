@@ -1,6 +1,6 @@
 {
   "title": "Samsung Galaxy Book4 Pro 16 (NP960XGK, Intel Meteor Lake)",
-  "source": "DMI and lspci from linux-hardware.org probe hwid 9D5ED94729DF (github.com/linuxhw/LsPCI and linuxhw/DMI, Fedora 41, kernel 6.11.4). Power supplies, lid and input names filled by hand, not captured.",
+  "source": "DMI and lspci from linux-hardware.org probe hwid 9D5ED94729DF (github.com/linuxhw/LsPCI and linuxhw/DMI, Fedora 41, kernel 6.11.4). Power supplies, lid and input names filled by hand, not captured. CPU and memory filled in by hand: Core Ultra 7 155H (Meteor Lake, model 170), 16 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "x86_64",
   "dmi": {
     "bios_date": "10/30/2024",
@@ -38,7 +38,8 @@
       "subsystem_vendor": "0x144d",
       "subsystem_device": "0xc890",
       "revision": "0x08",
-      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Meteor Lake-P [Intel Arc Graphics] [8086:7d55] (rev 08)"
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Meteor Lake-P [Intel Arc Graphics] [8086:7d55] (rev 08)",
+      "driver": "i915"
     },
     {
       "slot": "0000:00:04.0",
@@ -178,7 +179,8 @@
       "subsystem_vendor": "0x8086",
       "subsystem_device": "0x0094",
       "revision": "0x20",
-      "lspci": "00:14.3 Network controller [0280]: Intel Corporation Meteor Lake PCH CNVi WiFi [8086:7e40] (rev 20)"
+      "lspci": "00:14.3 Network controller [0280]: Intel Corporation Meteor Lake PCH CNVi WiFi [8086:7e40] (rev 20)",
+      "driver": "iwlwifi"
     },
     {
       "slot": "0000:00:15.0",
@@ -300,7 +302,8 @@
   "input": [
     {
       "name": "Lid Switch",
-      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000",
+      "sw": "1"
     },
     {
       "name": "Power Button",
@@ -338,5 +341,13 @@
       "name": "sof-hda-dsp Headphone",
       "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
     }
-  ]
+  ],
+  "cpu": {
+    "vendor_id": "GenuineIntel",
+    "family": 6,
+    "model": 170,
+    "model_name": "Intel(R) Core(TM) Ultra 7 155H",
+    "cpus": 22
+  },
+  "memory_kib": 16106127
 }

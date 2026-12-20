@@ -1,6 +1,6 @@
 {
   "title": "ASUS ROG Zephyrus G14 (2024, GA403UV, Ryzen 9 8945HS, RTX 4060)",
-  "source": "DMI and PCI from linux-hardware.org probe of computer A50C544F595B (github.com/linuxhw/DMI and linuxhw/LsPCI, Notebook/ASUSTek Computer/ROG/ROG Zephyrus G14 GA403UV_GA403UV, NixOS 25.05, kernel 6.12.1). Power supplies, lid and input names filled in by hand (the N-KEY keyboard is ASUS's usual 0b05:19b6).",
+  "source": "DMI and PCI from linux-hardware.org probe of computer A50C544F595B (github.com/linuxhw/DMI and linuxhw/LsPCI, Notebook/ASUSTek Computer/ROG/ROG Zephyrus G14 GA403UV_GA403UV, NixOS 25.05, kernel 6.12.1). Power supplies, lid and input names filled in by hand (the N-KEY keyboard is ASUS's usual 0b05:19b6). CPU and memory filled in by hand: Ryzen 9 8945HS, 16 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "x86_64",
   "dmi": {
     "bios_date": "06/05/2024",
@@ -282,7 +282,8 @@
       "subsystem_vendor": "0x105b",
       "subsystem_device": "0xe0df",
       "revision": "0x00",
-      "lspci": "03:00.0 Network controller [0280]: MEDIATEK Corp. MT7922 802.11ax PCI Express Wireless Network Adapter [14c3:0616]"
+      "lspci": "03:00.0 Network controller [0280]: MEDIATEK Corp. MT7922 802.11ax PCI Express Wireless Network Adapter [14c3:0616]",
+      "driver": "mt7921e"
     },
     {
       "slot": "0000:04:00.0",
@@ -302,7 +303,11 @@
       "subsystem_vendor": "0x1043",
       "subsystem_device": "0x33a8",
       "revision": "0xcb",
-      "lspci": "65:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix3 [1002:1900] (rev cb)"
+      "lspci": "65:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix3 [1002:1900] (rev cb)",
+      "driver": "amdgpu",
+      "files": {
+        "hwmon/hwmon0/in1_label": "vddnb"
+      }
     },
     {
       "slot": "0000:65:00.1",
@@ -445,7 +450,8 @@
   "input": [
     {
       "name": "Lid Switch",
-      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000",
+      "sw": "1"
     },
     {
       "name": "Power Button",
@@ -479,5 +485,13 @@
       "name": "HD-Audio Generic Headphone",
       "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
     }
-  ]
+  ],
+  "cpu": {
+    "vendor_id": "AuthenticAMD",
+    "family": 25,
+    "model": 117,
+    "model_name": "AMD Ryzen 9 8945HS w/ Radeon 780M Graphics",
+    "cpus": 16
+  },
+  "memory_kib": 16106127
 }

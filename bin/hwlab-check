@@ -7,11 +7,13 @@ source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../lib/hwlab.sh"
 
 usage() {
   cat <<USAGE
-Usage: hwlab check [--omarchy DIR] [--json] [--jobs N] [profile...]
+Usage: hwlab check [--omarchy DIR] [--set JQ] [--json] [--jobs N] [profile...]
 
 Runs apply-hardware on the named laptops, or on all of them, side by side.
 Prints one line per laptop, or with --json an array of apply-hardware's results.
 Exits 1 when any laptop's setup fails.
+
+--set JQ changes every laptop before it runs, as in --set '.memory_kib = 8000000'.
 USAGE
 }
 
@@ -21,8 +23,12 @@ while (( $# )); do
     --omarchy) omarchy=${2:-}; [[ -n $omarchy ]] || hwlab_die "--omarchy needs an Omarchy tree"; shift ;;
     --json) json=1 ;;
     --jobs) jobs=$2; shift ;;
+    --set) hwlab_set "${2:-}"; shift ;;
     -h | --help) usage; exit 0 ;;
-    *) profiles+=("$(basename "$(hwlab_profile "$1")" .json)") ;;
+    *)
+      file=$(hwlab_profile "$1") || exit 1
+      profiles+=("$(basename "$file" .json)")
+      ;;
   esac
   shift
 done

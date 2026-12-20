@@ -1,6 +1,6 @@
 {
   "title": "Apple MacBookAir7,2 (13-inch, Early 2015)",
-  "source": "DMI and lspci from linux-hardware.org probe hwid 0019A8B5165D (github.com/linuxhw/LsPCI and linuxhw/DMI, Debian 12, kernel 6.1.0-9). Power supplies, lid and input names filled by hand (USB keyboard/trackpad 05ac:0291 driven by hid-apple and bcm5974), not captured.",
+  "source": "DMI and lspci from linux-hardware.org probe hwid 0019A8B5165D (github.com/linuxhw/LsPCI and linuxhw/DMI, Debian 12, kernel 6.1.0-9). Power supplies, lid and input names filled by hand (USB keyboard/trackpad 05ac:0291 driven by hid-apple and bcm5974), not captured. CPU and memory filled in by hand: Core i5-5250U, 8 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "x86_64",
   "dmi": {
     "bios_date": "01/12/2023",
@@ -38,7 +38,8 @@
       "subsystem_vendor": "0x106b",
       "subsystem_device": "0x011b",
       "revision": "0x09",
-      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation HD Graphics 6000 [8086:1626] (rev 09)"
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation HD Graphics 6000 [8086:1626] (rev 09)",
+      "driver": "i915"
     },
     {
       "slot": "0000:00:03.0",
@@ -286,7 +287,8 @@
   "input": [
     {
       "name": "Lid Switch",
-      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000",
+      "sw": "1"
     },
     {
       "name": "Power Button",
@@ -312,5 +314,13 @@
       "name": "HDA Intel PCH Headphone",
       "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
     }
-  ]
+  ],
+  "cpu": {
+    "vendor_id": "GenuineIntel",
+    "family": 6,
+    "model": 61,
+    "model_name": "Intel(R) Core(TM) i5-5250U CPU @ 1.60GHz",
+    "cpus": 4
+  },
+  "memory_kib": 8053063
 }

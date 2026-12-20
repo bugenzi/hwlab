@@ -1,0 +1,6 @@
+{
+  "extends": "framework-laptop-13-amd-7040-wcn7850",
+  "title": "Framework Laptop 13 (AMD Ryzen 7040)",
+  "source": "The Framework 13 AMD 7040 profile with the Wi-Fi card it ships with, a MediaTek MT7922 (14c3:0616) per Framework's spec sheet, in place of the owner's Qualcomm WCN7850. Its subsystem IDs are left out; the rest is that profile's.",
+  "set": ".pci |= map(if .class == \"0x028000\" then {slot, class, vendor: \"0x14c3\", device: \"0x0616\", revision: \"0x00\", lspci: \"01:00.0 Network controller [0280]: MEDIATEK Corp. MT7922 802.11ax PCI Express Wireless Network Adapter [14c3:0616]\"} else . end)"
+}

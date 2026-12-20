@@ -1,0 +1,18 @@
+# Sourced by every non-interactive bash in the sandbox, as BASH_ENV, so it must cost
+# nothing and change nothing. Omarchy runs each setup step as `bash -c 'source "$1"'
+# <step>`; for those it leaves a marker whose ctime orders the step among the files
+# setup changes. Ctime, because a copy can keep an old mtime but never an old ctime.
+if [[ ${BASH_EXECUTION_STRING:-} == 'source "$1"' && ${1:-} == */install/*.sh ]]; then
+  # File times come from a clock that ticks every few milliseconds. Waiting for the
+  # next tick puts the step before strictly before the marker; this step's files may
+  # share the marker's time, which counts as after it.
+  _hwlab_probe=@STAGE@/marks/.tick
+  touch "$_hwlab_probe"
+  _hwlab_before=$(stat -c %z "$_hwlab_probe")
+  until touch "$_hwlab_probe" && [[ $(stat -c %z "$_hwlab_probe") != "$_hwlab_before" ]]; do
+    :
+  done
+  _hwlab_step=${1##*/install/}
+  printf '%s\n' "${_hwlab_step#hardware/}" >"@STAGE@/marks/${EPOCHREALTIME/./}"
+  unset _hwlab_probe _hwlab_before _hwlab_step
+fi

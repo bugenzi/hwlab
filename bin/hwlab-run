@@ -8,11 +8,13 @@ source "$HWLAB_ROOT/lib/stage.sh"
 
 usage() {
   cat <<USAGE
-Usage: hwlab run <profile> [--omarchy DIR] [--report] [--keep] [-- command...]
+Usage: hwlab run <profile> [--omarchy DIR] [--set JQ] [--report] [--keep] [-- command...]
 
 Starts an interactive shell, or runs the command, where /sys and /proc report the
 laptop. --omarchy puts that Omarchy tree first on PATH, --report lists what the
 command would have run and changed, --keep leaves the run's files in place.
+
+--set JQ changes every laptop before it runs, as in --set '.memory_kib = 8000000'.
 USAGE
 }
 
@@ -22,6 +24,7 @@ while (( $# )); do
     --omarchy) omarchy=$(hwlab_omarchy "$2"); shift ;;
     --report) report=1 ;;
     --keep) keep=1 ;;
+    --set) hwlab_set "${2:-}"; shift ;;
     -h | --help) usage; exit 0 ;;
     --) shift; break ;;
     *) profile=$1 ;;

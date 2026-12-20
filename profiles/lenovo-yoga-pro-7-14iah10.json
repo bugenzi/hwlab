@@ -1,6 +1,6 @@
 {
   "title": "LENOVO Yoga Pro 7 14IAH10 (83KF, Intel Arrow Lake-H)",
-  "source": "Partly hand-built. From omacom/omarchy#6110 (a real 83KF): product name 83KF, board LNVNB161216, BIOS QGCN31WW of 2025-09-17, GPU 'Arrow Lake-P [Arc Pro 130T/140T]', audio 00:1f.3 Arrow Lake cAVS 8086:7728. Wi-Fi Intel BE200 (8086:272b) from notebookcheck.net's spec page; 84 Wh battery and Realtek ALC3306 from Lenovo PSREF. GPU 8086:7d51, the other SoC/PCH devices (copied from a Meteor Lake-P probe, whose SoC tile Arrow Lake-H shares), subsystem IDs, product_sku/board_vendor strings in Lenovo's usual pattern, power supplies and input names are filled in by hand.",
+  "source": "Partly hand-built. From omacom/omarchy#6110 (a real 83KF): product name 83KF, board LNVNB161216, BIOS QGCN31WW of 2025-09-17, GPU 'Arrow Lake-P [Arc Pro 130T/140T]', audio 00:1f.3 Arrow Lake cAVS 8086:7728. Wi-Fi Intel BE200 (8086:272b) from notebookcheck.net's spec page; 84 Wh battery and Realtek ALC3306 from Lenovo PSREF. GPU 8086:7d51, the other SoC/PCH devices (copied from a Meteor Lake-P probe, whose SoC tile Arrow Lake-H shares), subsystem IDs, product_sku/board_vendor strings in Lenovo's usual pattern, power supplies and input names are filled in by hand. CPU and memory filled in by hand: Core Ultra 7 255H (Arrow Lake-H, model 197), 32 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "x86_64",
   "dmi": {
     "bios_date": "09/17/2025",
@@ -38,7 +38,8 @@
       "subsystem_vendor": "0x17aa",
       "subsystem_device": "0x3e3c",
       "revision": "0x03",
-      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Arrow Lake-P [Arc Pro 130T/140T] [8086:7d51] (rev 03)"
+      "lspci": "00:02.0 VGA compatible controller [0300]: Intel Corporation Arrow Lake-P [Arc Pro 130T/140T] [8086:7d51] (rev 03)",
+      "driver": "i915"
     },
     {
       "slot": "0000:00:04.0",
@@ -258,7 +259,8 @@
       "subsystem_vendor": "0x8086",
       "subsystem_device": "0x00f4",
       "revision": "0x1a",
-      "lspci": "01:00.0 Network controller [0280]: Intel Corporation Wi-Fi 7(802.11be) AX1775*/AX1790*/BE20*/BE401/BE1750* 2x2 [8086:272b] (rev 1a)"
+      "lspci": "01:00.0 Network controller [0280]: Intel Corporation Wi-Fi 7(802.11be) AX1775*/AX1790*/BE20*/BE401/BE1750* 2x2 [8086:272b] (rev 1a)",
+      "driver": "iwlwifi"
     },
     {
       "slot": "0000:02:00.0",
@@ -290,7 +292,8 @@
   "input": [
     {
       "name": "Lid Switch",
-      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000",
+      "sw": "1"
     },
     {
       "name": "Power Button",
@@ -332,5 +335,13 @@
       "name": "sof-hda-dsp Headphone",
       "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
     }
-  ]
+  ],
+  "cpu": {
+    "vendor_id": "GenuineIntel",
+    "family": 6,
+    "model": 197,
+    "model_name": "Intel(R) Core(TM) Ultra 7 255H",
+    "cpus": 16
+  },
+  "memory_kib": 32212254
 }

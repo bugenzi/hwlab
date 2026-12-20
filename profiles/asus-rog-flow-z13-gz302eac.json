@@ -1,6 +1,6 @@
 {
   "title": "ASUS ROG Flow Z13 (2025, GZ302EAC, Ryzen AI Max+ 395)",
-  "source": "DMI: sys_vendor 'ASUS', product_family 'ROG Flow Z13', BIOS GZ302EAC.304 as reported in omacom/omarchy#8329 (comment by the owner); product_name/board_name follow ASUS's '<family> <model>_<model>' pattern (assumed). PCI: subsystem 1043:1fb3 and ACP at c4:00.5 rev 70 from CachyOS/linux-cachyos#880; GPU 1002:1586 and NPU 1022:17f0 are the Strix Halo IDs; Wi-Fi MT7925 (14c3:7925); bus layout, bridges and USB controller IDs filled in by hand from the Strix Halo family in pci.ids. Detachable keyboard 0b05:1a30 from omacom/omarchy#5452. Names from the host's hwdata pci.ids.",
+  "source": "DMI: sys_vendor 'ASUS', product_family 'ROG Flow Z13', BIOS GZ302EAC.304 as reported in omacom/omarchy#8329 (comment by the owner); product_name/board_name follow ASUS's '<family> <model>_<model>' pattern (assumed). PCI: subsystem 1043:1fb3 and ACP at c4:00.5 rev 70 from CachyOS/linux-cachyos#880; GPU 1002:1586 and NPU 1022:17f0 are the Strix Halo IDs; Wi-Fi MT7925 (14c3:7925); bus layout, bridges and USB controller IDs filled in by hand from the Strix Halo family in pci.ids. Detachable keyboard 0b05:1a30 from omacom/omarchy#5452. Names from the host's hwdata pci.ids. CPU and memory filled in by hand: Ryzen AI Max+ 395, 32 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "x86_64",
   "dmi": {
     "bios_vendor": "American Megatrends International, LLC.",
@@ -159,7 +159,8 @@
       "subsystem_vendor": "0x14c3",
       "subsystem_device": "0x7925",
       "revision": "0x00",
-      "lspci": "c2:00.0 Network controller [0280]: MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe Wireless Network Adapter [Filogic 360] [14c3:7925]"
+      "lspci": "c2:00.0 Network controller [0280]: MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe Wireless Network Adapter [Filogic 360] [14c3:7925]",
+      "driver": "mt7925e"
     },
     {
       "slot": "0000:c3:00.0",
@@ -179,7 +180,11 @@
       "subsystem_vendor": "0x1043",
       "subsystem_device": "0x1fb3",
       "revision": "0xc1",
-      "lspci": "c4:00.0 Display controller [0380]: Advanced Micro Devices, Inc. [AMD/ATI] Strix Halo [Radeon Graphics / Radeon 8050S Graphics / Radeon 8060S Graphics] [1002:1586] (rev c1)"
+      "lspci": "c4:00.0 Display controller [0380]: Advanced Micro Devices, Inc. [AMD/ATI] Strix Halo [Radeon Graphics / Radeon 8050S Graphics / Radeon 8060S Graphics] [1002:1586] (rev c1)",
+      "driver": "amdgpu",
+      "files": {
+        "hwmon/hwmon0/in1_label": "vddnb"
+      }
     },
     {
       "slot": "0000:c4:00.1",
@@ -340,5 +345,13 @@
       "name": "Intel HID switches",
       "id": "Bus=0019 Vendor=0000 Product=0000 Version=0000"
     }
-  ]
+  ],
+  "cpu": {
+    "vendor_id": "AuthenticAMD",
+    "family": 26,
+    "model": 112,
+    "model_name": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "cpus": 32
+  },
+  "memory_kib": 32212254
 }

@@ -1,6 +1,6 @@
 {
   "title": "Generic ARM laptop without a PCI bus",
-  "source": "modeled on omacom/omarchy#19603: lspci fails on machines with no PCI bus",
+  "source": "modeled on omacom/omarchy#19603: lspci fails on machines with no PCI bus CPU and memory filled in by hand: four Cortex-A72 cores, 4 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "aarch64",
   "dmi": {
     "sys_vendor": "Generic",
@@ -12,9 +12,29 @@
   },
   "pci": null,
   "power_supply": {
-    "BAT0": {"type": "Battery", "technology": "Li-poly"},
-    "AC": {"type": "Mains"}
+    "BAT0": {
+      "type": "Battery",
+      "technology": "Li-poly"
+    },
+    "AC": {
+      "type": "Mains"
+    }
   },
-  "lid": ["LID0"],
-  "input": [{"name": "Generic Keyboard"}, {"name": "Generic Touchpad"}]
+  "lid": [
+    "LID0"
+  ],
+  "input": [
+    {
+      "name": "Generic Keyboard"
+    },
+    {
+      "name": "Generic Touchpad"
+    }
+  ],
+  "cpu": {
+    "implementer": "0x41",
+    "part": "0xd08",
+    "cpus": 4
+  },
+  "memory_kib": 4026531
 }

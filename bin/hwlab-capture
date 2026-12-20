@@ -40,9 +40,17 @@ pci=$(
   for dev in /sys/bus/pci/devices/*; do
     [[ -e $dev ]] || continue
     slot=${dev##*/}
+    driver=""
+    if [[ -L $dev/driver ]]; then driver=$(basename "$(readlink "$dev/driver")"); fi
+    # amdgpu labels an APU's northbridge voltage vddnb, which tells it from a discrete card.
+    files=$(for label in "$dev"/hwmon/hwmon*/in1_label; do
+      if [[ -r $label ]]; then jq -n --arg path "${label#"$dev"/}" --arg value "$(<"$label")" '{($path): $value}'; fi
+    done | jq -s 'add // {}')
     attributes "$dev" vendor device class subsystem_vendor subsystem_device revision |
       jq --arg slot "$slot" --arg lspci "$(grep "^${slot#0000:} " <<<"$lspci" || true)" \
-        '{slot: $slot} + . + (if $lspci != "" then {lspci: $lspci} else {} end)'
+        --arg driver "$driver" --argjson files "$files" \
+        '{slot: $slot} + . + (if $lspci != "" then {lspci: $lspci} else {} end)
+          + (if $driver != "" then {driver: $driver} else {} end) + (if $files != {} then {files: $files} else {} end)'
   done | jq -s '.'
 )
 
@@ -60,10 +68,55 @@ if [[ -d /proc/acpi/button/lid ]]; then
   lid=$(find /proc/acpi/button/lid -mindepth 1 -maxdepth 1 -printf '%f\n' | jq -Rn '[inputs]')
 fi
 
+# Each input device's switch capabilities ride along, so a lid switch shows as one.
 input=$(awk -F'Name=' '
   /^I:/ { id = substr($0, 4) }
-  /^N:/ { gsub(/"/, "", $2); printf "%s\t%s\n", $2, id }
-' /proc/bus/input/devices | jq -Rn '[inputs | split("\t") | {name: .[0], id: .[1]}]')
+  /^N:/ { gsub(/"/, "", $2); name = $2 }
+  /^S: Sysfs=/ { sysfs = substr($0, 10) }
+  /^$/ && name != "" { printf "%s\t%s\t%s\n", name, id, sysfs; name = "" }
+' /proc/bus/input/devices | while IFS=$'\t' read -r name id sysfs; do
+  sw=$(cat "/sys$sysfs/capabilities/sw" 2>/dev/null || echo 0)
+  jq -n --arg name "$name" --arg id "$id" --arg sw "$sw" '{name: $name, id: $id} + (if $sw != "0" then {sw: $sw} else {} end)'
+done | jq -s '.')
+
+# The fields Omarchy's detectors read, not the whole of /proc/cpuinfo.
+cpu=$(awk -F'\t*: ' '
+  /^processor/ { n++ }
+  n == 1 && /^(vendor_id|cpu family|model|model name|stepping|CPU implementer|CPU variant|CPU part|CPU revision)\t/ { print $1 "\t" $2 }
+  END { if (n) print "cpus\t" n }
+' /proc/cpuinfo | jq -Rn '[inputs | split("\t")] | map({
+    (.[0] | {"vendor_id": "vendor_id", "cpu family": "family", "model": "model", "model name": "model_name",
+      "stepping": "stepping", "CPU implementer": "implementer", "CPU variant": "variant", "CPU part": "part",
+      "CPU revision": "revision", "cpus": "cpus"}[.]):
+    (if .[0] | IN("cpu family", "model", "stepping", "CPU revision", "cpus") then .[1] | tonumber else .[1] end)
+  }) | add')
+memory_kib=$(awk '$1 == "MemTotal:" { print $2 }' /proc/meminfo)
+modules=$(cut -d' ' -f1 /proc/modules | sort | jq -Rn '[inputs]')
+acpi=$(find /sys/bus/acpi/devices -mindepth 1 -maxdepth 1 -printf '%f\n' 2>/dev/null | sort | jq -Rn '[inputs]')
+i2c=$(find /sys/bus/i2c/devices -mindepth 1 -maxdepth 1 -name 'i2c-*:*' -printf '%f\n' 2>/dev/null | sort | jq -Rn '[inputs]')
+platform=$(find /sys/bus/platform/devices -mindepth 1 -maxdepth 1 -printf '%f\n' 2>/dev/null | sort | jq -Rn '[inputs]')
+backlight=$(find /sys/class/backlight -mindepth 1 -maxdepth 1 -printf '%f\n' 2>/dev/null | sort | jq -Rn '[inputs]')
+# A USB device's serial number names one unit, so it's left out.
+usb=$(
+  for dev in /sys/bus/usb/devices/*; do
+    [[ ${dev##*/} =~ ^[0-9]+-[0-9.]+$ ]] || continue
+    attributes "$dev" idVendor idProduct product manufacturer
+  done | jq -s '.'
+)
+
+# The internal panel's EDID up to its product code. The rest holds its serial number.
+display=$(
+  drivers=$(for card in /sys/class/drm/card[0-9]; do
+    if [[ -L $card/device/driver ]]; then basename "$(readlink "$card/device/driver")"; fi
+  done | jq -Rn '[inputs]')
+  edid=""
+  for file in /sys/class/drm/card*-eDP-*/edid; do
+    [[ -r $file ]] || continue
+    edid=$(head -c 12 "$file" | xxd -p)
+    [[ -n $edid ]] && break
+  done
+  jq -n --argjson drivers "$drivers" --arg edid "$edid" '{drivers: $drivers} + (if $edid != "" then {edid: $edid} else {} end)'
+)
 
 device_tree=null
 if [[ -r /sys/firmware/devicetree/base/compatible ]]; then
@@ -76,19 +129,32 @@ fi
 # soc0/serial_number names one chip, so it's left out.
 soc0=$(attributes /sys/devices/soc0 family machine soc_id revision vendor foundry_id)
 
+files=$(
+  for file in "${HWLAB_CAPTURED_FILES[@]}"; do
+    if [[ -r $file ]]; then jq -n --arg path "$file" --arg value "$(<"$file")" '{($path): $value}'; fi
+  done | jq -s 'add // {}'
+)
+
 mkdir -p "$HWLAB_PROFILES"
 jq -n \
   --arg source "captured with hwlab capture on $(date +%F)" \
   --arg arch "$(uname -m)" \
   --argjson dmi "$dmi" --argjson pci "$pci" --argjson power_supply "$power_supply" \
-  --argjson lid "$lid" --argjson input "$input" --argjson device_tree "$device_tree" --argjson soc0 "$soc0" '
+  --argjson lid "$lid" --argjson input "$input" --argjson device_tree "$device_tree" --argjson soc0 "$soc0" \
+  --argjson cpu "$cpu" --argjson memory_kib "${memory_kib:-null}" --argjson modules "$modules" \
+  --argjson acpi "$acpi" --argjson i2c "$i2c" --argjson usb "$usb" --argjson platform "$platform" \
+  --argjson backlight "$backlight" --argjson display "$display" --argjson files "$files" '
   {
-    title: ([$dmi.sys_vendor, ($dmi.product_version // $dmi.product_name)] | map(select(.)) | join(" ")),
-    source: $source, arch: $arch, dmi: $dmi, pci: $pci,
-    power_supply: $power_supply, lid: $lid, input: $input
+    # Lenovo puts the model in product_version; other makers put a revision there, like "A7".
+    title: ([$dmi.sys_vendor, (if $dmi.sys_vendor == "LENOVO" then $dmi.product_version // $dmi.product_name
+      else $dmi.product_name end)] | map(select(.)) | join(" ")),
+    source: $source, arch: $arch, cpu: $cpu, memory_kib: $memory_kib, dmi: $dmi, pci: $pci,
+    power_supply: $power_supply, lid: $lid, input: $input, acpi: $acpi, i2c: $i2c, usb: $usb,
+    platform: $platform, backlight: $backlight, display: $display, modules: $modules
   }
+  + (if $files != {} then {files: $files} else {} end)
   + (if $device_tree then {device_tree: $device_tree} else {} end)
   + (if $soc0 != {} then {soc0: $soc0} else {} end)' >"$out"
 
 echo "Captured $(hwlab_title "$out") to $out, without serial numbers, UUIDs, asset tags or firmware versions."
-echo "Its input devices and power supplies include anything plugged in; remove accessories that aren't part of the laptop."
+echo "Its input devices, USB devices and power supplies include anything plugged in; remove accessories that aren't part of the laptop."

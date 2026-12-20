@@ -1,0 +1,73 @@
+#!/bin/bash
+
+# hwlab:summary=Show which laptops each hardware step acts on, and which steps none exercises
+
+set -euo pipefail
+source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../lib/hwlab.sh"
+
+usage() {
+  cat <<USAGE
+Usage: hwlab coverage [--omarchy DIR] [--set JQ] [--json] [--jobs N]
+
+Runs every laptop, then lists each step under install/hardware with the laptops
+it acts on: runs a command that changes the machine, or writes a file. The steps
+no laptop exercises are the hardware hwlab can't yet say anything about; a
+profile for a laptop with that hardware would.
+
+--set JQ changes every laptop before it runs, as in --set '.memory_kib = 8000000'.
+USAGE
+}
+
+omarchy="" json=0 jobs=$(nproc)
+while (( $# )); do
+  case $1 in
+    --omarchy) omarchy=${2:-}; [[ -n $omarchy ]] || hwlab_die "--omarchy needs an Omarchy tree"; shift ;;
+    --json) json=1 ;;
+    --jobs) jobs=$2; shift ;;
+    --set) hwlab_set "${2:-}"; shift ;;
+    -h | --help) usage; exit 0 ;;
+    *) hwlab_die "coverage takes no profiles; it runs them all. See hwlab coverage --help" ;;
+  esac
+  shift
+done
+omarchy=$(hwlab_omarchy "${omarchy:-$(hwlab_default_omarchy)}")
+
+results=$(mktemp)
+trap 'rm -f "$results"' EXIT
+"$HWLAB_ROOT/bin/hwlab-check" --omarchy "$omarchy" --json --jobs "$jobs" >"$results" 2>/dev/null || true
+jq -e 'type == "array"' "$results" >/dev/null 2>&1 || hwlab_die "running the laptops failed"
+
+coverage=$(
+  find "$omarchy/install/hardware" -name '*.sh' ! -name all.sh -printf '%P\n' | sort |
+    jq -Rn --slurpfile results "$results" '
+      $results[0] as $laptops
+      | [inputs] | map(. as $step | {
+          step: .,
+          acts_on: [$laptops[] | select(
+            any(.calls[]?; .step == $step and (.query | not)) or any(.changes[]?; .step == $step)
+          ) | .profile],
+          runs_on: [$laptops[] | select(any(.steps[]?; . == $step)) | .profile]
+        })
+      | {laptops: ($laptops | length), steps: .}'
+)
+
+if (( json )); then
+  echo "$coverage"
+  exit 0
+fi
+
+jq -r '
+  .laptops as $n
+  | [.steps[] | select(.acts_on != [])] as $acting
+  | [.steps[] | select(.acts_on == [] and .runs_on != [])] as $idle
+  | [.steps[] | select(.runs_on == [])] as $skipped
+  | ($acting | map(.step | length) | max // 0) as $w
+  | "Steps that act on a laptop (\($acting | length)):",
+    ($acting[] | "  \(.step + " " * ($w - (.step | length)))  \(.acts_on | length)/\($n)  "
+      + (if (.acts_on | length) == $n then "all" else .acts_on | join(" ") end)),
+    "",
+    "Steps that run but act on no laptop (\($idle | length)): hardware no profile has, or a profile gets wrong:",
+    ($idle[] | "  \(.step)"),
+    "",
+    "Steps no laptop runs (\($skipped | length)): kept to platforms no profile is on, or run from another step:",
+    ($skipped[] | "  \(.step)")' <<<"$coverage"

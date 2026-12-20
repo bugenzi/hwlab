@@ -10,13 +10,15 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/hwlab.sh"
 mount --make-rprivate /
 
 # Sysfs takes no new entries, even from root, so a directory that needs one is
-# rebuilt in the stage: the fake entries, with every real one bound back beside them.
+# rebuilt in the stage: the fake entries, with every real one bound back beside them
+# but those named after it, which the profile alone may show.
 graft() {
   local real=$1 new=$2 entry name
+  shift 2
 
   for entry in "$real"/*; do
     name=${entry##*/}
-    [[ -e $new/$name || -L $new/$name ]] && continue
+    [[ -e $new/$name || -L $new/$name || " $* " == *" $name "* ]] && continue
 
     if [[ -L $entry ]]; then
       cp -P "$entry" "$new/$name"
@@ -32,20 +34,57 @@ graft() {
   mount --rbind "$new" "$real"
 }
 
-[[ -d $stage/fake/devices ]] && graft /sys/devices "$stage/fake/devices"
-[[ -d $stage/fake/firmware ]] && graft /sys/firmware "$stage/fake/firmware"
+# Lays a stage's version of a path over the machine's. A machine without the path at
+# all (a VM has no ACPI buttons) gets it grafted onto its nearest existing directory.
+overlay() {
+  local fake=$1 path=$2 base new
+  if [[ -e $path ]]; then
+    mount --bind "$fake" "$path"
+    return
+  fi
+
+  base=${path%/*}
+  while [[ ! -d $base ]]; do
+    base=${base%/*}
+  done
+  new=$stage/fake/parent$base
+  mkdir -p "$new"
+  if [[ -d $fake ]]; then
+    mkdir -p "$new${path#"$base"}"
+  else
+    mkdir -p "$(dirname "$new${path#"$base"}")"
+    : >"$new${path#"$base"}"
+  fi
+  mount --bind "$fake" "$new${path#"$base"}"
+  graft "$base" "$new"
+}
+
+# The machine's own device tree never shows: an ARM machine would pass it to x86 laptops.
+graft /sys/firmware "$stage/fake/graft/sys/firmware" devicetree
+graft /sys/devices "$stage/fake/graft/sys/devices"
 [[ -f $stage/uname ]] && mount --bind "$stage/uname" /usr/bin/uname
 
-mount --bind "$stage/fake/dmi" /sys/devices/virtual/dmi/id
-mount --bind "$stage/fake/pci" /sys/bus/pci/devices
-mount --bind "$stage/fake/power_supply" /sys/class/power_supply
-mount --bind "$stage/fake/input_devices" /proc/bus/input/devices
-[[ -d /proc/acpi/button ]] && mount --bind "$stage/fake/acpi_button" /proc/acpi/button
+for path in "${HWLAB_FAKED[@]}"; do
+  overlay "$stage/fake/root$path" "$path"
+done
 
 # Host root isn't mapped into the namespace, so its files stay read-only here:
 # setup writes to throwaway copies instead.
+# A shared directory is held aside before the copy covers it, then put back read-only.
+for path in "${HWLAB_SHARED[@]}"; do
+  if [[ -d $path && -d $stage/rw$path ]]; then
+    mkdir -p "$stage/shared$path"
+    mount --bind "$path" "$stage/shared$path"
+  fi
+done
 for path in "${HWLAB_WRITABLE[@]}"; do
-  [[ -d $stage/rw$path ]] && mount --bind "$stage/rw$path" "$path"
+  [[ -d $stage/rw$path ]] && overlay "$stage/rw$path" "$path"
+done
+for path in "${HWLAB_SHARED[@]}"; do
+  if [[ -d $stage/shared$path ]]; then
+    mount --bind "$stage/shared$path" "$path"
+    mount -o remount,bind,ro "$path" 2>/dev/null || true
+  fi
 done
 mount --bind "$stage/varlog" /var/log
 # Runtime state such as lock files (omarchy-apply-wifi-country locks /run/omarchy-timezone.lock)

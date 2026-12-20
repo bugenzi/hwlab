@@ -1,6 +1,6 @@
 {
   "title": "HP ZBook Ultra G3a 16 (Ryzen AI Max+ PRO 495, Radeon 8065S)",
-  "source": "DMI product name 'HP ZBook Ultra G3a 16 inch Mobile Workstation PC', family '103C_5336AN HP ZBook', BIOS 'Y86 Ver. 01.01.07' (2026-09-16) and board 8F6D from omacom/omarchy#19697, #19233 and #20060. PCI: NVMe at c3:00.0 (#19233), MediaTek MT7925 combo (#20060), GPU 1002:1586 and NPU 1022:17f0 rev 11 on the PRO 495 (warpfront/hipfire#966); bus layout, bridges and USB controller IDs filled in by hand from the Strix Halo family in pci.ids. Power supplies and input names filled in by hand.",
+  "source": "DMI product name 'HP ZBook Ultra G3a 16 inch Mobile Workstation PC', family '103C_5336AN HP ZBook', BIOS 'Y86 Ver. 01.01.07' (2026-09-16) and board 8F6D from omacom/omarchy#19697, #19233 and #20060. PCI: NVMe at c3:00.0 (#19233), MediaTek MT7925 combo (#20060), GPU 1002:1586 and NPU 1022:17f0 rev 11 on the PRO 495 (warpfront/hipfire#966); bus layout, bridges and USB controller IDs filled in by hand from the Strix Halo family in pci.ids. Power supplies and input names filled in by hand. CPU and memory filled in by hand: Ryzen AI Max+ PRO 495, 64 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "x86_64",
   "dmi": {
     "bios_vendor": "HP",
@@ -159,7 +159,8 @@
       "subsystem_vendor": "0x14c3",
       "subsystem_device": "0x7925",
       "revision": "0x00",
-      "lspci": "c2:00.0 Network controller [0280]: MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe Wireless Network Adapter [Filogic 360] [14c3:7925]"
+      "lspci": "c2:00.0 Network controller [0280]: MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe Wireless Network Adapter [Filogic 360] [14c3:7925]",
+      "driver": "mt7925e"
     },
     {
       "slot": "0000:c3:00.0",
@@ -179,7 +180,11 @@
       "subsystem_vendor": "0x103c",
       "subsystem_device": "0x8f6d",
       "revision": "0xc1",
-      "lspci": "c4:00.0 Display controller [0380]: Advanced Micro Devices, Inc. [AMD/ATI] Strix Halo [Radeon Graphics / Radeon 8050S Graphics / Radeon 8060S Graphics] [1002:1586] (rev c1)"
+      "lspci": "c4:00.0 Display controller [0380]: Advanced Micro Devices, Inc. [AMD/ATI] Strix Halo [Radeon Graphics / Radeon 8050S Graphics / Radeon 8060S Graphics] [1002:1586] (rev c1)",
+      "driver": "amdgpu",
+      "files": {
+        "hwmon/hwmon0/in1_label": "vddnb"
+      }
     },
     {
       "slot": "0000:c4:00.1",
@@ -312,7 +317,8 @@
   "input": [
     {
       "name": "Lid Switch",
-      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000",
+      "sw": "1"
     },
     {
       "name": "Power Button",
@@ -342,5 +348,13 @@
       "name": "HD-Audio Generic Headphone",
       "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
     }
-  ]
+  ],
+  "cpu": {
+    "vendor_id": "AuthenticAMD",
+    "family": 26,
+    "model": 112,
+    "model_name": "AMD RYZEN AI MAX+ PRO 495 w/ Radeon 8065S",
+    "cpus": 32
+  },
+  "memory_kib": 64424509
 }

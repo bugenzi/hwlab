@@ -13,6 +13,6 @@ source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../lib/hwlab.sh"
       .arch // "?",
       (.pci | if length > 0 then length else "none" end),
       ([.power_supply[]? | select(.type == "Battery")] | if length > 0 then "yes" else "no" end)
-    ] | @tsv' "$profile"
+    ] | @tsv' < <(hwlab_resolve "$profile")
   done
 } | column -t -s $'\t'

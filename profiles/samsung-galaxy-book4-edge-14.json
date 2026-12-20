@@ -1,6 +1,6 @@
 {
   "title": "Samsung Galaxy Book4 Edge 14 (NP944XMA, X1E-80-100)",
-  "source": "DMI from the NP944XMA hwids in birkskyum/arewearmyet issue #1; device tree from omacom/omarchy-pkgs linux-omarchy-aarch64 (x1e80100-samsung-galaxy-book4-edge-14.dts; not upstream yet), same as birkskyum/arewearmyet device-trees/samsung-galaxy-book4-edge-14. Snapdragon laptops have no ACPI lid: the lid is a gpio-keys switch in the device tree. Power supplies are the names qcom_battmgr registers. PCI lists only the WCN7850 Wi-Fi card the device tree describes (slot assumed); NVMe and root ports are left out. soc0 per the kernel's socinfo (QCOM_ID_X1E80100 = 555). No serials.",
+  "source": "DMI from the NP944XMA hwids in birkskyum/arewearmyet issue #1; device tree from omacom/omarchy-pkgs linux-omarchy-aarch64 (x1e80100-samsung-galaxy-book4-edge-14.dts; not upstream yet), same as birkskyum/arewearmyet device-trees/samsung-galaxy-book4-edge-14. Snapdragon laptops have no ACPI lid: the lid is a gpio-keys switch in the device tree. Power supplies are the names qcom_battmgr registers. PCI lists only the WCN7850 Wi-Fi card the device tree describes (slot assumed); NVMe and root ports are left out. soc0 per the kernel's socinfo (QCOM_ID_X1E80100 = 555). No serials. CPU and memory filled in by hand: X1E-80-100 (Oryon, implementer 0x51 part 0x001), 16 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "aarch64",
   "dmi": {
     "sys_vendor": "SAMSUNG ELECTRONICS CO., LTD.",
@@ -35,7 +35,8 @@
       "vendor": "0x17cb",
       "device": "0x1107",
       "class": "0x028000",
-      "lspci": "0004:01:00.0 Network controller [0280]: Qualcomm Technologies, Inc WCN785x Wi-Fi 7(802.11be) 320MHz 2x2 [FastConnect 7800] [17cb:1107] (rev 01)"
+      "lspci": "0004:01:00.0 Network controller [0280]: Qualcomm Technologies, Inc WCN785x Wi-Fi 7(802.11be) 320MHz 2x2 [FastConnect 7800] [17cb:1107] (rev 01)",
+      "driver": "ath12k_pci"
     }
   ],
   "power_supply": {
@@ -53,7 +54,14 @@
   "lid": [],
   "input": [
     {
-      "name": "gpio-keys"
+      "name": "gpio-keys",
+      "sw": "1"
     }
-  ]
+  ],
+  "cpu": {
+    "implementer": "0x51",
+    "part": "0x001",
+    "cpus": 12
+  },
+  "memory_kib": 16106127
 }
