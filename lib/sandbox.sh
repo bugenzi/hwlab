@@ -48,6 +48,9 @@ for path in "${HWLAB_WRITABLE[@]}"; do
   [[ -d $stage/rw$path ]] && mount --bind "$stage/rw$path" "$path"
 done
 mount --bind "$stage/varlog" /var/log
+# Runtime state such as lock files (omarchy-apply-wifi-country locks /run/omarchy-timezone.lock)
+# goes to an empty /run of the run's own. It is gone at reboot anyway, so it is not reported.
+mount --bind "$stage/run" /run
 
 # Recorded commands are also bound over the real ones, for callers that use a full path
 # or a clean PATH. A bind over a symlink lands on its target, so a multi-call binary

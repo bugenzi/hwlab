@@ -41,7 +41,7 @@ hwlab_stage_create() {
   local profile=$1 fake host arch path name
   HWLAB_STAGE=$(mktemp -d "$HWLAB_RUNS/$(basename "$profile" .json).XXXXXX")
   fake=$HWLAB_STAGE/fake
-  mkdir -p "$fake"/{dmi,pci,power_supply,acpi_button/lid} "$HWLAB_STAGE"/{bin,rw,varlog}
+  mkdir -p "$fake"/{dmi,pci,power_supply,acpi_button/lid} "$HWLAB_STAGE"/{bin,rw,varlog,run}
 
   jq -r '.dmi // {} | to_entries[] | ".\t\(.key)\t\(.value)"' "$profile" | hwlab_write_tree "$fake/dmi"
 
