@@ -47,7 +47,7 @@ hwlab run <profile> --report -- <command>             # any command, as on that 
 1. Run `hwlab diff <base> --json` in the checkout, where `<base>` is the commit the change builds on (usually `quattro`; `HEAD` for uncommitted changes only). It exits 1 when any laptop regressed.
 2. A change is right when the laptops it targets gain exactly the intended calls and file contents, and no other laptop `differs`. A laptop that `regressed` is a bug; run `hwlab apply-hardware <profile>` to see its install log.
 3. A step the change touches that acts on no laptop isn't tested by the diff. `hwlab coverage` lists those; say so, or add a profile for hardware it targets.
-4. When the laptop in question has no profile, find one close to it with `hwlab ls` and `hwlab inspect`, or say that none fits. Don't conclude it works on a laptop hwlab can't represent.
+4. When the laptop in question has no profile, find one close to it with `hwlab ls` and `hwlab inspect`, and if it differs in a part the step reads (memory, CPU model, a PCI ID), run that one with `--set`, e.g. `--set '.memory_kib = 8000000'`. Say that none fits when that isn't enough. Don't conclude it works on a laptop hwlab can't represent.
 
 ## Reproducing a reported issue
 

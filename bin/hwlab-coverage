@@ -7,12 +7,14 @@ source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../lib/hwlab.sh"
 
 usage() {
   cat <<USAGE
-Usage: hwlab coverage [--omarchy DIR] [--json] [--jobs N]
+Usage: hwlab coverage [--omarchy DIR] [--set JQ] [--json] [--jobs N]
 
 Runs every laptop, then lists each step under install/hardware with the laptops
 it acts on: runs a command that changes the machine, or writes a file. The steps
 no laptop exercises are the hardware hwlab can't yet say anything about; a
 profile for a laptop with that hardware would.
+
+--set JQ changes every laptop before it runs, as in --set '.memory_kib = 8000000'.
 USAGE
 }
 
@@ -22,6 +24,7 @@ while (( $# )); do
     --omarchy) omarchy=${2:-}; [[ -n $omarchy ]] || hwlab_die "--omarchy needs an Omarchy tree"; shift ;;
     --json) json=1 ;;
     --jobs) jobs=$2; shift ;;
+    --set) hwlab_set "${2:-}"; shift ;;
     -h | --help) usage; exit 0 ;;
     *) hwlab_die "coverage takes no profiles; it runs them all. See hwlab coverage --help" ;;
   esac

@@ -170,6 +170,8 @@ hwlab_stage_create() {
   done
   mkdir -p "$graft/sys/devices/platform" "$graft/sys/firmware"
 
+  hwlab_resolve "$profile" >"$HWLAB_STAGE/profile.json"
+  profile=$HWLAB_STAGE/profile.json
   hwlab_stage_hardware "$profile" "$root" "$graft"
   host=$(uname -m)
   arch=$(jq -r '.arch // empty' "$profile")
@@ -274,7 +276,7 @@ hwlab_result() {
 
   jq -n \
     --arg profile "$(basename "$profile" .json)" \
-    --arg title "$(hwlab_title "$profile")" \
+    --arg title "$(hwlab_title "$profile")${HWLAB_SET:+ [--set $HWLAB_SET]}" \
     --argjson exit "$status" \
     --rawfile calls <(cat "$HWLAB_STAGE/calls.log" 2>/dev/null) \
     --argjson changes "$changes" \

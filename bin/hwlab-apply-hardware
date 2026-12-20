@@ -8,12 +8,14 @@ source "$HWLAB_ROOT/lib/stage.sh"
 
 usage() {
   cat <<USAGE
-Usage: hwlab apply-hardware <profile> [--omarchy DIR] [--json] [--keep]
+Usage: hwlab apply-hardware <profile> [--omarchy DIR] [--set JQ] [--json] [--keep]
 
 Runs omarchy-apply-hardware from the Omarchy tree as if on the laptop, then lists
 what it would have installed, enabled and written, each after the step that did it.
 --json prints that as one JSON object. The tree is the Omarchy checkout you're in,
 else the installed /usr/share/omarchy.
+
+--set JQ changes every laptop before it runs, as in --set '.memory_kib = 8000000'.
 USAGE
 }
 
@@ -23,6 +25,7 @@ while (( $# )); do
     --omarchy) omarchy=${2:-}; [[ -n $omarchy ]] || hwlab_die "--omarchy needs an Omarchy tree"; shift ;;
     --keep) keep=1 ;;
     --json) json=1 ;;
+    --set) hwlab_set "${2:-}"; shift ;;
     -h | --help) usage; exit 0 ;;
     *) profile=$1 ;;
   esac

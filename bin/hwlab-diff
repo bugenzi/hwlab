@@ -7,7 +7,7 @@ source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../lib/hwlab.sh"
 
 usage() {
   cat <<USAGE
-Usage: hwlab diff <base> [--omarchy DIR] [--json] [--jobs N] [profile...]
+Usage: hwlab diff <base> [--omarchy DIR] [--set JQ] [--json] [--jobs N] [profile...]
 
 Runs the hardware setup of two Omarchy trees on every laptop, or the named ones,
 and shows each laptop whose result differs: the commands it would run, the files
@@ -22,6 +22,8 @@ included. The checkout is the one you're in, or --omarchy DIR.
   hwlab diff /usr/share/omarchy        the checkout against the installed Omarchy
 
 Exits 1 when a laptop whose setup passed on <base> fails after the change.
+
+--set JQ changes every laptop before it runs, as in --set '.memory_kib = 8000000'.
 USAGE
 }
 
@@ -31,6 +33,7 @@ while (( $# )); do
     --omarchy) omarchy=${2:-}; [[ -n $omarchy ]] || hwlab_die "--omarchy needs an Omarchy tree"; shift ;;
     --json) json=1 ;;
     --jobs) jobs=$2; shift ;;
+    --set) hwlab_set "${2:-}"; shift ;;
     -h | --help) usage; exit 0 ;;
     *)
       if [[ -z $base ]]; then
@@ -47,6 +50,9 @@ if [[ -z $base ]]; then
   exit 1
 fi
 omarchy=$(hwlab_omarchy "${omarchy:-$(hwlab_default_omarchy)}")
+for profile in "${profiles[@]}"; do
+  hwlab_profile "$profile" >/dev/null || exit 1
+done
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT

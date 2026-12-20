@@ -66,8 +66,39 @@ hwlab_profile() {
   esac
 }
 
+# A profile as runs see it: merged over the profile it extends, if any, with what
+# --set changes (HWLAB_SET, a jq program, so it reaches the runs check starts).
+hwlab_resolve() {
+  local file=$1 json base depth=0
+  json=$(<"$file")
+  while base=$(jq -r '.extends // empty' <<<"$json") && [[ -n $base ]]; do
+    (( ++depth <= 8 )) || hwlab_die "${file##*/}: extends goes more than 8 deep"
+    [[ -f $HWLAB_PROFILES/$base.json ]] || hwlab_die "${file##*/}: extends '$base', which isn't a profile"
+    # Objects merge and arrays replace; a variant's set, a jq program, edits what's inherited.
+    json=$(jq -s '.[1].set as $set | (.[0] * (.[1] | del(.extends, .set))) | if $set then {set: $set} + . else . end' \
+      "$HWLAB_PROFILES/$base.json" - <<<"$json")
+    if jq -e '.set' <<<"$json" >/dev/null; then
+      json=$(jq "del(.set) | $(jq -r '.set' <<<"$json")" <<<"$json") ||
+        hwlab_die "${file##*/}: its set isn't a jq program that changes a profile"
+    fi
+  done
+  if [[ -n ${HWLAB_SET:-} ]]; then
+    jq "$HWLAB_SET" <<<"$json"
+  else
+    echo "$json"
+  fi
+}
+
+# Adds a --set change, failing now if it isn't jq rather than in every run.
+hwlab_set() {
+  [[ -n ${1:-} ]] || hwlab_die "--set needs a jq expression, such as '.memory_kib = 8000000'"
+  jq -n "{} | $1" >/dev/null 2>&1 || hwlab_die "--set: '$1' isn't a jq expression that changes a profile"
+  HWLAB_SET+="${HWLAB_SET:+ | }$1"
+  export HWLAB_SET
+}
+
 hwlab_title() {
-  jq -r '.title // ([.dmi.sys_vendor, (.dmi.product_version // .dmi.product_name)] | map(select(.)) | join(" "))' "$1"
+  hwlab_resolve "$1" | jq -r '.title // ([.dmi.sys_vendor, (.dmi.product_version // .dmi.product_name)] | map(select(.)) | join(" "))'
 }
 
 hwlab_omarchy() {

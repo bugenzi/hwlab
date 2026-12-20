@@ -80,6 +80,7 @@ hwlab diff quattro razer z13                # just these laptops
 hwlab apply-hardware z13                    # everything the setup does on one laptop
 hwlab check                                 # every laptop's setup passes; exits 1 if any fails
 hwlab coverage                              # which laptops each step acts on, and which steps none does
+hwlab diff quattro --set '.memory_kib = 8000000'   # every laptop, as if it had 8 GB
 
 hwlab ls                                    # the laptops
 hwlab inspect slim-7x                       # one laptop; any unique part of its name works
@@ -164,6 +165,19 @@ Each laptop is `profiles/<name>.json`, in the shape `hwlab capture` writes. Its 
 | `backlight` | `/sys/class/backlight` | |
 | `modules` | `/proc/modules` and `lsmod` | `fix-surface-keyboard.sh` |
 | `files` | any single attribute under the paths above, such as `/sys/devices/platform/thinkpad_acpi/dytc_lapmode` | `intel/thermald.sh` |
+
+A variant of a laptop extends its profile: its own fields merge over the other's (objects merge, arrays replace), then its `set`, a jq program, edits what it inherited. `framework-laptop-13-amd-7040` is the owner's WCN7850 Framework with the MediaTek Wi-Fi it ships with:
+
+```json
+{
+  "extends": "framework-laptop-13-amd-7040-wcn7850",
+  "title": "Framework Laptop 13 (AMD Ryzen 7040)",
+  "source": "...",
+  "set": ".pci |= map(if .class == \"0x028000\" then {slot, class, vendor: \"0x14c3\", device: \"0x0616\"} else . end)"
+}
+```
+
+For a variant you only need once, `--set` takes the same jq on any command and applies it to every laptop in the run.
 
 ARM laptops are told apart by their device tree:
 
