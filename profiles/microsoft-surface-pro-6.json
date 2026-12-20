@@ -1,6 +1,6 @@
 {
   "title": "Microsoft Surface Pro 6 (Intel Kaby Lake R, Marvell Wi-Fi)",
-  "source": "DMI and lspci from linux-hardware.org probe hwid 289D8715C794 (github.com/linuxhw/LsPCI and linuxhw/DMI, OpenMandriva 4.3, kernel 5.16.7). Power supplies and input names filled by hand after linux-surface docs (USB Type Cover 045e:096f, IPTS touchscreen), not captured; no ACPI lid, as on a tablet.",
+  "source": "DMI and lspci from linux-hardware.org probe hwid 289D8715C794 (github.com/linuxhw/LsPCI and linuxhw/DMI, OpenMandriva 4.3, kernel 5.16.7). Power supplies and input names filled by hand after linux-surface docs (USB Type Cover 045e:096f, IPTS touchscreen), not captured; no ACPI lid, as on a tablet. CPU and memory filled in by hand: Core i5-8250U, 8 GB, a common configuration of the model; MemTotal as 96% of it. Modules: only pinctrl_sunrisepoint, the pinctrl driver of its PCH, filled in by hand.",
   "arch": "x86_64",
   "dmi": {
     "bios_date": "05.07.2014",
@@ -285,5 +285,16 @@
       "name": "HDA Intel PCH Headphone",
       "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
     }
+  ],
+  "cpu": {
+    "vendor_id": "GenuineIntel",
+    "family": 6,
+    "model": 142,
+    "model_name": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+    "cpus": 8
+  },
+  "memory_kib": 8053063,
+  "modules": [
+    "pinctrl_sunrisepoint"
   ]
 }

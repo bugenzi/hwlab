@@ -1,6 +1,6 @@
 {
   "title": "ASUS Zenbook S 14 (2026, UX5406AA, Panther Lake)",
-  "source": "DMI BIOS 'UX5406AA.300' (2025-12-18) and audio subsystem 1043:1464 from omacom/omarchy#5557; product/board strings follow the UX5406SA's linux-hardware.org probes ('ASUS Zenbook S 14 UX5406SA_UX5406SA', family 'ASUS Zenbook S 14'). PCI is filled in by hand from Panther Lake IDs: the GPU is assumed to be the Arc B390 (8086:b080, Core Ultra X7 358H) and Wi-Fi the BE211 CNVi (8086:e440); neither is confirmed for this model. Power supplies and input names filled in by hand.",
+  "source": "DMI BIOS 'UX5406AA.300' (2025-12-18) and audio subsystem 1043:1464 from omacom/omarchy#5557; product/board strings follow the UX5406SA's linux-hardware.org probes ('ASUS Zenbook S 14 UX5406SA_UX5406SA', family 'ASUS Zenbook S 14'). PCI is filled in by hand from Panther Lake IDs: the GPU is assumed to be the Arc B390 (8086:b080, Core Ultra X7 358H) and Wi-Fi the BE211 CNVi (8086:e440); neither is confirmed for this model. Power supplies and input names filled in by hand. CPU and memory filled in by hand: Panther Lake (model 204), 32 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "x86_64",
   "dmi": {
     "bios_vendor": "American Megatrends International, LLC.",
@@ -261,7 +261,8 @@
   "input": [
     {
       "name": "Lid Switch",
-      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000",
+      "sw": "1"
     },
     {
       "name": "Power Button",
@@ -295,5 +296,13 @@
       "name": "sof-soundwire Headphone",
       "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
     }
-  ]
+  ],
+  "cpu": {
+    "vendor_id": "GenuineIntel",
+    "family": 6,
+    "model": 204,
+    "model_name": "Intel(R) Core(TM) Ultra X7 358H",
+    "cpus": 16
+  },
+  "memory_kib": 32212254
 }

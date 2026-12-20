@@ -1,6 +1,6 @@
 {
   "title": "Dell XPS 14 (2026, DA14260, Core Ultra X7 358H, Arc B390)",
-  "source": "DMI from inxi in omacom/omarchy#17357/#17358 (product 'XPS 14 DA14260', board 0VRKYR A00, SKU 0DB9, BIOS 1.12.0 08/31/2026). PCI from the same issues and #9922/#21166: GPU 8086:b080, IPU 8086:b05d and HD Audio 8086:e428 (subsystem 1028:0db9), BE211 CNVi 8086:e440 (subsystem 8086:4110), CNVi Bluetooth 8086:e476 at 00:14.7. The other Panther Lake functions, NVMe, power supplies and input names are filled in by hand (PTL-H IDs from pci.ids); the haptic touchpad's exact product ID is not public, so its name is representative. Names from the host's pci.ids.",
+  "source": "DMI from inxi in omacom/omarchy#17357/#17358 (product 'XPS 14 DA14260', board 0VRKYR A00, SKU 0DB9, BIOS 1.12.0 08/31/2026). PCI from the same issues and #9922/#21166: GPU 8086:b080, IPU 8086:b05d and HD Audio 8086:e428 (subsystem 1028:0db9), BE211 CNVi 8086:e440 (subsystem 8086:4110), CNVi Bluetooth 8086:e476 at 00:14.7. The other Panther Lake functions, NVMe, power supplies and input names are filled in by hand (PTL-H IDs from pci.ids); the haptic touchpad's exact product ID is not public, so its name is representative. Names from the host's pci.ids. CPU and memory filled in by hand: Core Ultra X7 358H (Panther Lake, model 204), 32 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "x86_64",
   "dmi": {
     "bios_vendor": "Dell Inc.",
@@ -261,7 +261,8 @@
   "input": [
     {
       "name": "Lid Switch",
-      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000",
+      "sw": "1"
     },
     {
       "name": "Power Button",
@@ -307,5 +308,13 @@
       "name": "sof-soundwire HDMI/DP,pcm=5",
       "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
     }
-  ]
+  ],
+  "cpu": {
+    "vendor_id": "GenuineIntel",
+    "family": 6,
+    "model": 204,
+    "model_name": "Intel(R) Core(TM) Ultra X7 358H",
+    "cpus": 16
+  },
+  "memory_kib": 32212254
 }

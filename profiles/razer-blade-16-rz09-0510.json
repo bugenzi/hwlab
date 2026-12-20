@@ -1,6 +1,6 @@
 {
   "title": "Razer Blade 16 (2024, RZ09-0510, Core i9-14900HX, RTX 4090)",
-  "source": "DMI and PCI from linux-hardware.org probe of computer E8F595BE10A6 (github.com/linuxhw/DMI and linuxhw/LsPCI, Notebook/Razer/Blade/Blade 16 - RZ09-0510, Arch, kernel 6.10.8-zen). The iGPU is absent from the probe (dGPU-only MUX mode). Power supplies, lid and input names filled in by hand.",
+  "source": "DMI and PCI from linux-hardware.org probe of computer E8F595BE10A6 (github.com/linuxhw/DMI and linuxhw/LsPCI, Notebook/Razer/Blade/Blade 16 - RZ09-0510, Arch, kernel 6.10.8-zen). The iGPU is absent from the probe (dGPU-only MUX mode). Power supplies, lid and input names filled in by hand. CPU and memory filled in by hand: Core i9-14900HX (Raptor Lake, model 183), 32 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "x86_64",
   "dmi": {
     "bios_date": "12/14/2023",
@@ -341,7 +341,8 @@
   "input": [
     {
       "name": "Lid Switch",
-      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000",
+      "sw": "1"
     },
     {
       "name": "Power Button",
@@ -387,5 +388,13 @@
       "name": "HDA NVidia HDMI/DP,pcm=3",
       "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
     }
-  ]
+  ],
+  "cpu": {
+    "vendor_id": "GenuineIntel",
+    "family": 6,
+    "model": 183,
+    "model_name": "Intel(R) Core(TM) i9-14900HX",
+    "cpus": 32
+  },
+  "memory_kib": 32212254
 }

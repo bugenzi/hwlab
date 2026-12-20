@@ -1,6 +1,6 @@
 {
   "title": "Apple MacBookPro16,1 (16-inch, 2019, T2)",
-  "source": "DMI and lspci from linux-hardware.org probe hwid FD3CE2B826A3 (github.com/linuxhw/LsPCI and linuxhw/DMI, NixOS 24.05, kernel 6.9.8); the probe's external Thunderbolt 4 dock (0a:00.0-0c:00.0) dropped. Power supplies, lid and input names filled by hand from t2linux docs (keyboard/trackpad 05ac:0340 via apple-bce/t2bce), not captured.",
+  "source": "DMI and lspci from linux-hardware.org probe hwid FD3CE2B826A3 (github.com/linuxhw/LsPCI and linuxhw/DMI, NixOS 24.05, kernel 6.9.8); the probe's external Thunderbolt 4 dock (0a:00.0-0c:00.0) dropped. Power supplies, lid and input names filled by hand from t2linux docs (keyboard/trackpad 05ac:0340 via apple-bce/t2bce), not captured. CPU and memory filled in by hand: Core i7-9750H, 16 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "x86_64",
   "dmi": {
     "bios_date": "04/17/2024",
@@ -415,7 +415,8 @@
   "input": [
     {
       "name": "Lid Switch",
-      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000",
+      "sw": "1"
     },
     {
       "name": "Power Button",
@@ -457,5 +458,13 @@
       "name": "Apple Inc. Headset Jack",
       "id": "Bus=0003 Vendor=05ac Product=8103 Version=0110"
     }
-  ]
+  ],
+  "cpu": {
+    "vendor_id": "GenuineIntel",
+    "family": 6,
+    "model": 158,
+    "model_name": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+    "cpus": 12
+  },
+  "memory_kib": 16106127
 }

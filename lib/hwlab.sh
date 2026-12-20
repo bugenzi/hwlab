@@ -17,6 +17,21 @@ HWLAB_RECORDED=(
 # Directories setup writes to. Each run gets a throwaway copy, and its changes are reported.
 HWLAB_WRITABLE=(/etc /usr/lib/systemd/system-sleep)
 
+# What the sandbox shows of the machine, each replaced by the profile's: what a profile
+# leaves out reads as absent, never as the machine running hwlab.
+HWLAB_FAKED=(
+  /sys/devices/virtual/dmi/id /sys/bus/pci/devices /sys/class/power_supply
+  /sys/bus/acpi/devices /sys/bus/i2c/devices /sys/bus/usb/devices /sys/bus/platform/devices
+  /sys/class/drm /sys/class/backlight /sys/class/input
+  /proc/cpuinfo /proc/meminfo /proc/modules /proc/bus/input/devices /proc/acpi/button
+)
+# Directories that take the profile's entries beside the machine's, for those that hold
+# more than hardware. Their hardware subdirectories (soc0, platform) are the profile's alone.
+HWLAB_GRAFTED=(/sys/devices /sys/firmware)
+
+# Single attributes Omarchy's setup reads that no profile field covers. Capture records them.
+HWLAB_CAPTURED_FILES=(/sys/devices/platform/thinkpad_acpi/dytc_lapmode)
+
 # DMI fields never captured: those that name one physical unit rather than the model,
 # and firmware versions, which tell how out of date a machine is. Only Omarchy's N1x
 # setup reads a firmware version; such a profile states it by hand.

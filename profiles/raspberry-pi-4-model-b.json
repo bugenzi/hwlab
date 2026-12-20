@@ -1,6 +1,6 @@
 {
   "title": "Raspberry Pi 4 Model B",
-  "source": "device tree from torvalds/linux arch/arm/boot/dts/broadcom/bcm2711-rpi-4-b.dts; DMI as the Raspberry Pi UEFI firmware fills it (tianocore/edk2-platforms Platform/RaspberryPi/Drivers/PlatformSmbiosDxe; chassis 35 = embedded PC; BIOS strings vary by build, so left out); PCI: the BCM2711 PCIe bridge and the VL805 USB 3 controller behind it. No battery, no lid. No serials.",
+  "source": "device tree from torvalds/linux arch/arm/boot/dts/broadcom/bcm2711-rpi-4-b.dts; DMI as the Raspberry Pi UEFI firmware fills it (tianocore/edk2-platforms Platform/RaspberryPi/Drivers/PlatformSmbiosDxe; chassis 35 = embedded PC; BIOS strings vary by build, so left out); PCI: the BCM2711 PCIe bridge and the VL805 USB 3 controller behind it. No battery, no lid. No serials. CPU and memory filled in by hand: BCM2711 (four Cortex-A72 cores), 4 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "aarch64",
   "dmi": {
     "sys_vendor": "Raspberry Pi Foundation",
@@ -35,5 +35,11 @@
   ],
   "power_supply": {},
   "lid": [],
-  "input": []
+  "input": [],
+  "cpu": {
+    "implementer": "0x41",
+    "part": "0xd08",
+    "cpus": 4
+  },
+  "memory_kib": 4026531
 }

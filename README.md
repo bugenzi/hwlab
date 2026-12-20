@@ -54,7 +54,7 @@ would change:
 
 ## How it works
 
-A profile describes a laptop the way software sees it: its DMI strings, PCI devices, power supplies, lid, input devices and, on ARM, its device tree. hwlab runs Omarchy in a sandbox where `/sys`, `/proc` and `uname -m` report that laptop.
+A profile describes a laptop the way software sees it: its DMI strings, CPU, memory, PCI, ACPI, I2C, USB and platform devices, power supplies, lid, input devices, display, loaded modules and, on ARM, its device tree. hwlab runs Omarchy in a sandbox where `/sys`, `/proc` and `uname -m` report that laptop, and nothing of the machine running hwlab: what a profile leaves out reads as absent. So a laptop's result is the same on every machine that runs it.
 
 Nothing inside reaches the real system. `/etc` and `/usr/lib/systemd/system-sleep` are throwaway copies, `/var/log` starts empty, and commands that change the machine (`pacman`, `systemctl`, `modprobe`, `mkinitcpio`, `omarchy-pkg-add`, the boot loader tools) are recorded instead of run. It needs no root: the sandbox is an unprivileged user and mount namespace. A laptop takes about two seconds.
 
@@ -144,7 +144,23 @@ The job shows what the pull request changes on each laptop, and fails when it br
 
 ## Profiles
 
-Each laptop is `profiles/<name>.json`, in the shape `hwlab capture` writes. Its `source` says where the data came from: a captured machine, a public [linux-hardware.org](https://linux-hardware.org) probe, a kernel device tree, an Omarchy issue. `pci: null` means the laptop has no PCI bus. Every PCI key besides `slot` and `lspci` becomes a sysfs attribute of the device.
+Each laptop is `profiles/<name>.json`, in the shape `hwlab capture` writes. Its `source` says where the data came from: a captured machine, a public [linux-hardware.org](https://linux-hardware.org) probe, a kernel device tree, an Omarchy issue, and what was filled in by hand.
+
+| Field | Becomes | Read by, for example |
+|---|---|---|
+| `dmi` | `/sys/class/dmi/id/*` | `omarchy-hw-match` |
+| `cpu` | `/proc/cpuinfo`: `vendor_id`, `family`, `model`, `model_name`, `cpus` on x86; `implementer`, `part` on ARM | `omarchy-hw-intel`, `intel/lpmd.sh`, `intel/thermald.sh` |
+| `memory_kib` | `MemTotal` in `/proc/meminfo`, and `free` | `low-memory.sh` |
+| `pci` | `/sys/bus/pci/devices` and `lspci`; `null` for no PCI bus. Every key but `slot` and `lspci` is a sysfs attribute | `omarchy-hw-pci`, `nvidia.sh` |
+| `acpi` | `/sys/bus/acpi/devices/<HID>:<n>` | `nvidia.sh` (`NVDA0820`), `intel/ipu7-camera.sh` |
+| `i2c`, `usb` | `/sys/bus/i2c/devices`, `/sys/bus/usb/devices` | the Dell haptic touchpad, fingerprint readers |
+| `platform` | `/sys/devices/platform`, `/sys/bus/platform/devices` | |
+| `power_supply`, `lid` | `/sys/class/power_supply`, `/proc/acpi/button/lid` | `omarchy-battery-present`, `omarchy-hw-laptop` |
+| `input` | `/proc/bus/input/devices` and `/sys/class/input`; `sw` is a device's switch capabilities, `"1"` for a lid switch | `fix-synaptic-touchpad.sh`, `omarchy-hw-laptop` |
+| `display` | `drivers`: one `/sys/class/drm/card<n>` per GPU driver; `edid`: the internal panel's EDID up to its product code, in hex | `vulkan.sh`, the XPS OLED and Snapdragon panel checks |
+| `backlight` | `/sys/class/backlight` | |
+| `modules` | `/proc/modules` and `lsmod` | `fix-surface-keyboard.sh` |
+| `files` | any single attribute under the paths above, such as `/sys/devices/platform/thinkpad_acpi/dytc_lapmode` | `intel/thermald.sh` |
 
 ARM laptops are told apart by their device tree:
 
@@ -156,16 +172,16 @@ ARM laptops are told apart by their device tree:
 
 `compatible` and `model` are the root node's, from the board's `.dts` in the kernel tree (`arch/arm64/boot/dts/`). `soc0` becomes `/sys/devices/soc0`, which the Surface Pro 11 setup reads to tell its LCD model from its OLED one.
 
-To add a laptop, run `hwlab capture` on it, or build the file from a public `dmidecode` and `lspci -nn` dump and name the dump in `source`. `capture` leaves out serial numbers, UUIDs, asset tags and firmware versions. It does record whatever is plugged in, so unplug accessories first or remove them from the file.
+To add a laptop, run `hwlab capture` on it, or build the file from a public `dmidecode` and `lspci -nn` dump and name the dump in `source`. `capture` leaves out serial numbers, UUIDs, asset tags, firmware versions and all of the EDID past the panel's product code. It does record whatever is plugged in, so unplug accessories first or remove them from the file. Every profile states `cpu` and `memory_kib`; `test/profiles-test.sh` checks this.
 
 ## What it doesn't emulate
 
 hwlab emulates a laptop's identity, not its behavior. It shows what Omarchy would set up, not whether the Wi-Fi then works. These still come from the machine running hwlab:
 
-- Drivers, firmware, loaded modules, sleep, audio and displays. `lsmod` lists this machine's modules, so `fix-surface-keyboard.sh` picks this machine's `pinctrl_*`.
-- `/proc/cpuinfo`, `/proc/meminfo`, ACPI devices and I2C devices, so `intel/lpmd.sh`, `intel/thermald.sh`, `low-memory.sh`, `intel/ipu7-camera.sh`, `nvidia.sh`'s powerd step and the Dell haptic touchpad follow this machine. Results for these steps differ between machines.
+- Drivers, firmware, sleep and audio: `/sys/power`, `/proc/asound`, `/sys/devices/system/cpu`, and every device under `/sys/devices` that isn't a platform device or `soc0`.
 - Binaries. Only `uname` reports the profile's architecture: ARM-only tools such as `qcom-firmware-extract` aren't here, and there's no `/boot/dtbs`.
-- `/proc/device-tree`, which procfs won't take. Omarchy falls back to `/sys/firmware/devicetree/base`, which hwlab provides.
+- `/sys/firmware/efi`, so every laptop boots with UEFI if this machine does.
+- `/proc/device-tree`, which procfs won't take. Omarchy falls back to `/sys/firmware/devicetree/base`, which hwlab provides; this machine's own device tree never shows.
 
 `/usr` and `/var/lib` are read-only apart from the copies above, so a step that writes there fails in hwlab even though it would work on the laptop.
 

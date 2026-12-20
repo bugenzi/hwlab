@@ -1,6 +1,6 @@
 {
   "title": "Framework Laptop 13 (AMD Ryzen 7040) with Qualcomm WCN7850 Wi-Fi 7",
-  "source": "DMI and PCI from linux-hardware.org probe of computer FC500C7CE115 (github.com/linuxhw/DMI and linuxhw/LsPCI, Notebook/Framework/Laptop/Laptop 13, Arch, kernel 6.8.1). The owner swapped the stock MT7922 for a Qualcomm WCN7850 (17cb:1107). Power supplies, lid and input names filled in by hand.",
+  "source": "DMI and PCI from linux-hardware.org probe of computer FC500C7CE115 (github.com/linuxhw/DMI and linuxhw/LsPCI, Notebook/Framework/Laptop/Laptop 13, Arch, kernel 6.8.1). The owner swapped the stock MT7922 for a Qualcomm WCN7850 (17cb:1107). Power supplies, lid and input names filled in by hand. CPU and memory filled in by hand: Ryzen 7 7840U, 32 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "x86_64",
   "dmi": {
     "bios_date": "10/17/2023",
@@ -415,7 +415,8 @@
   "input": [
     {
       "name": "Lid Switch",
-      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000",
+      "sw": "1"
     },
     {
       "name": "Power Button",
@@ -449,5 +450,13 @@
       "name": "HD-Audio Generic Headphone Mic",
       "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
     }
-  ]
+  ],
+  "cpu": {
+    "vendor_id": "AuthenticAMD",
+    "family": 25,
+    "model": 116,
+    "model_name": "AMD Ryzen 7 7840U w/ Radeon 780M Graphics",
+    "cpus": 16
+  },
+  "memory_kib": 32212254
 }

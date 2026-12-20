@@ -1,6 +1,6 @@
 {
   "title": "Microsoft Surface Laptop 3 (13.5-inch, Intel Ice Lake)",
-  "source": "DMI and lspci from linux-hardware.org probe hwid 1C7E565DCB2D (github.com/linuxhw/LsPCI and linuxhw/DMI, Manjaro 21.2, kernel 5.15.7). Power supplies, lid and input names filled by hand after linux-surface docs (keyboard and touchpad are HID devices behind the Surface Aggregator Module), not captured.",
+  "source": "DMI and lspci from linux-hardware.org probe hwid 1C7E565DCB2D (github.com/linuxhw/LsPCI and linuxhw/DMI, Manjaro 21.2, kernel 5.15.7). Power supplies, lid and input names filled by hand after linux-surface docs (keyboard and touchpad are HID devices behind the Surface Aggregator Module), not captured. CPU and memory filled in by hand: Core i5-1035G7, 8 GB, a common configuration of the model; MemTotal as 96% of it. Modules: only pinctrl_icelake, the pinctrl driver of its PCH, filled in by hand.",
   "arch": "x86_64",
   "dmi": {
     "bios_date": "04/30/2021",
@@ -213,7 +213,8 @@
   "input": [
     {
       "name": "Lid Switch",
-      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000"
+      "id": "Bus=0019 Vendor=0000 Product=0005 Version=0000",
+      "sw": "1"
     },
     {
       "name": "Power Button",
@@ -247,5 +248,16 @@
       "name": "sof-hda-dsp Headphone",
       "id": "Bus=0000 Vendor=0000 Product=0000 Version=0000"
     }
+  ],
+  "cpu": {
+    "vendor_id": "GenuineIntel",
+    "family": 6,
+    "model": 126,
+    "model_name": "Intel(R) Core(TM) i5-1035G7 CPU @ 1.20GHz",
+    "cpus": 8
+  },
+  "memory_kib": 8053063,
+  "modules": [
+    "pinctrl_icelake"
   ]
 }

@@ -22,6 +22,120 @@ hwlab_write_tree() {
   done
 }
 
+# Writes the profile's hardware as the kernel would show it, under <root> for the
+# replaced paths and <graft> for the grafted ones.
+hwlab_stage_hardware() {
+  local profile=$1 root=$2 graft=$3 path content
+
+  jq -r '.dmi // {} | to_entries[] | ".\t\(.key)\t\(.value)"' "$profile" |
+    hwlab_write_tree "$root/sys/devices/virtual/dmi/id"
+
+  # Every PCI key but slot and lspci is a sysfs attribute. Real devices all have d3cold_allowed.
+  jq -r '.pci // [] | .[]
+    | (.slot | if test("^[0-9a-f]{4}:") then . else "0000:" + . end) as $slot
+    | {d3cold_allowed: "1"} + del(.slot, .lspci) | to_entries[] | "\($slot)\t\(.key)\t\(.value)"' "$profile" |
+    hwlab_write_tree "$root/sys/bus/pci/devices"
+  if jq -e '.pci | length > 0' "$profile" >/dev/null; then
+    jq -r '.pci[] | .lspci // "\(.slot | sub("^[0-9a-f]{4}:"; "")) Device [\(.class[2:6])]: Device [\(.vendor[2:]):\(.device[2:])]"' \
+      "$profile" >"$HWLAB_STAGE/lspci"
+  fi
+
+  jq -r '.power_supply // {} | to_entries[] | .key as $supply | .value | to_entries[] | "\($supply)\t\(.key)\t\(.value)"' \
+    "$profile" | hwlab_write_tree "$root/sys/class/power_supply"
+
+  jq -r '.lid // [] | .[] | "lid/\(.)\tstate\tstate:      open"' "$profile" | hwlab_write_tree "$root/proc/acpi/button"
+
+  jq -r '.input // [] | to_entries
+    | map("I: \(.value.id // "Bus=0011 Vendor=0001 Product=0001 Version=0001")\nN: Name=\"\(.value.name)\"\nH: Handlers=event\(.key)\n")
+    | join("\n")' "$profile" >"$root/proc/bus/input/devices"
+  # sw is the device's switch capabilities as sysfs prints them: "1" for a lid switch.
+  jq -r '.input // [] | to_entries[] | "input\(.key)\tname\t\(.value.name)", "input\(.key)/capabilities\tsw\t\(.value.sw // "0")"' \
+    "$profile" | hwlab_write_tree "$root/sys/class/input"
+  for path in "$root"/sys/class/input/input*; do
+    [[ -d $path ]] || continue
+    mkdir "$root/sys/class/input/event${path##*/input}"
+    ln -s "../${path##*/}" "$root/sys/class/input/event${path##*/input}/device"
+  done
+
+  # The device tree as the kernel shows it: strings NUL-terminated, lists NUL-separated.
+  if jq -e '.device_tree' "$profile" >/dev/null; then
+    mkdir -p "$graft/sys/firmware/devicetree/base"
+    jq -j '.device_tree.compatible[] | ., "\u0000"' "$profile" >"$graft/sys/firmware/devicetree/base/compatible"
+    jq -j '.device_tree.model // empty | ., "\u0000"' "$profile" >"$graft/sys/firmware/devicetree/base/model"
+  fi
+  jq -r '.soc0 // {} | to_entries[] | "soc0\t\(.key)\t\(.value)"' "$profile" | hwlab_write_tree "$graft/sys/devices"
+
+  # x86 lists vendor, family and model; ARM its implementer and part. One entry per CPU.
+  jq -r '.cpu // empty | . as $c | range(.cpus // 1) as $n
+    | if $c.vendor_id then
+        "processor\t: \($n)\nvendor_id\t: \($c.vendor_id)\ncpu family\t: \($c.family)\nmodel\t\t: \($c.model)\nmodel name\t: \($c.model_name // "")\nstepping\t: \($c.stepping // 0)\n"
+      else
+        "processor\t: \($n)\nCPU implementer\t: \($c.implementer)\nCPU architecture: 8\nCPU variant\t: \($c.variant // "0x0")\nCPU part\t: \($c.part)\nCPU revision\t: \($c.revision // 0)\n"
+      end' "$profile" >"$root/proc/cpuinfo"
+
+  # What free and the setup's own awk read. A fresh boot: most of it free.
+  jq -r '.memory_kib // empty | . as $t
+    | ["MemTotal", $t], ["MemFree", ($t * 3 / 4 | floor)], ["MemAvailable", ($t * 7 / 8 | floor)],
+      ["Buffers", 0], ["Cached", ($t / 8 | floor)], ["SwapCached", 0], ["Shmem", 0], ["SReclaimable", 0],
+      ["SwapTotal", 0], ["SwapFree", 0]
+    | "\(.[0]):\(" " * (16 - (.[0] | length)))\(.[1]) kB"' "$profile" >"$root/proc/meminfo"
+
+  jq -r '.modules // [] | .[] | "\(.) 16384 0 - Live 0x0000000000000000"' "$profile" >"$root/proc/modules"
+
+  # An ACPI device is <HID>:<instance>; a bare HID is instance 00. Present and enabled.
+  jq -r '.acpi // [] | .[] | (if test(":") then . else . + ":00" end) as $dev
+    | "\($dev)\thid\t\($dev | sub(":.*"; ""))", "\($dev)\tstatus\t15"' "$profile" |
+    hwlab_write_tree "$root/sys/bus/acpi/devices"
+
+  jq -r '.i2c // [] | .[] | "\(.)\tname\t\(sub("^i2c-"; ""))"' "$profile" | hwlab_write_tree "$root/sys/bus/i2c/devices"
+
+  jq -r '.usb // [] | to_entries[] | "1-\(.key + 1)" as $dev | .value | to_entries[] | "\($dev)\t\(.key)\t\(.value)"' \
+    "$profile" | hwlab_write_tree "$root/sys/bus/usb/devices"
+
+  jq -r '.platform // [] | .[] | "\(.)\tdriver_override\t(null)"' "$profile" | hwlab_write_tree "$graft/sys/devices/platform"
+  for path in "$graft"/sys/devices/platform/*; do
+    [[ -d $path ]] && ln -s "../../../devices/platform/${path##*/}" "$root/sys/bus/platform/devices/${path##*/}"
+  done
+
+  jq -r '.backlight // [] | .[] | "\(.)\tbrightness\t100", "\(.)\tmax_brightness\t100"' "$profile" |
+    hwlab_write_tree "$root/sys/class/backlight"
+
+  # One card per GPU driver, the first driving the internal panel. Only the EDID's
+  # identifying start is kept; the rest of its 128 bytes are zero.
+  jq -r '.display.drivers // [] | to_entries[] | "card\(.key)/device\t\(.value)"' "$profile" |
+    while IFS=$'\t' read -r path name; do
+      mkdir -p "$root/sys/class/drm/$path"
+      ln -s "../../../bus/pci/drivers/$name" "$root/sys/class/drm/$path/driver"
+    done
+  if jq -e '.display.edid' "$profile" >/dev/null; then
+    mkdir -p "$root/sys/class/drm/card0-eDP-1"
+    echo connected >"$root/sys/class/drm/card0-eDP-1/status"
+    jq -r '.display.edid' "$profile" | head -c 256 | xxd -r -p >"$root/sys/class/drm/card0-eDP-1/edid"
+    truncate -s 128 "$root/sys/class/drm/card0-eDP-1/edid"
+  fi
+
+  # Single attributes no field above covers, under any path the sandbox replaces.
+  while IFS= read -r -d '' path && IFS= read -r -d '' content; do
+    hwlab_faked "$path" || hwlab_die "files: hwlab doesn't replace $path; it can write under ${HWLAB_FAKED[*]} ${HWLAB_GRAFTED[*]/%//platform}"
+    if [[ $path == /sys/devices/platform/* ]]; then
+      mkdir -p "$(dirname "$graft$path")"
+      printf '%s\n' "$content" >"$graft$path"
+    else
+      mkdir -p "$(dirname "$root$path")"
+      printf '%s\n' "$content" >"$root$path"
+    fi
+  done < <(jq -j '.files // {} | to_entries[] | .key, "\u0000", .value, "\u0000"' "$profile")
+}
+
+# Whether a path lies in what the sandbox replaces with the profile's hardware.
+hwlab_faked() {
+  local path=$1 faked
+  for faked in "${HWLAB_FAKED[@]}" /sys/devices/platform; do
+    [[ $path == "$faked"/* ]] && return 0
+  done
+  return 1
+}
+
 # Stages a profile for a run. The stage is removed when the command exits, unless kept.
 hwlab_stage_begin() {
   local profile=$1 keep=$2
@@ -38,40 +152,22 @@ hwlab_stage_begin() {
 }
 
 hwlab_stage_create() {
-  local profile=$1 fake host arch path name
+  local profile=$1 root graft host arch path name
   HWLAB_STAGE=$(mktemp -d "$HWLAB_RUNS/$(basename "$profile" .json).XXXXXX")
-  fake=$HWLAB_STAGE/fake
-  mkdir -p "$fake"/{dmi,pci,power_supply,acpi_button/lid} "$HWLAB_STAGE"/{bin,rw,varlog,run}
+  root=$HWLAB_STAGE/fake/root
+  graft=$HWLAB_STAGE/fake/graft
+  mkdir -p "$HWLAB_STAGE"/{bin,rw,varlog,run}
+  # Under /proc, only /proc/acpi/button is a directory; the rest are single files.
+  for path in "${HWLAB_FAKED[@]}"; do
+    if [[ $path == /proc/* && $path != /proc/acpi/button ]]; then
+      mkdir -p "$(dirname "$root$path")"
+    else
+      mkdir -p "$root$path"
+    fi
+  done
+  mkdir -p "$graft/sys/devices/platform" "$graft/sys/firmware"
 
-  jq -r '.dmi // {} | to_entries[] | ".\t\(.key)\t\(.value)"' "$profile" | hwlab_write_tree "$fake/dmi"
-
-  # Every PCI key but slot and lspci is a sysfs attribute. Real devices all have d3cold_allowed.
-  jq -r '.pci // [] | .[]
-    | (.slot | if test("^[0-9a-f]{4}:") then . else "0000:" + . end) as $slot
-    | {d3cold_allowed: "1"} + del(.slot, .lspci) | to_entries[] | "\($slot)\t\(.key)\t\(.value)"' "$profile" |
-    hwlab_write_tree "$fake/pci"
-  if jq -e '.pci | length > 0' "$profile" >/dev/null; then
-    jq -r '.pci[] | .lspci // "\(.slot | sub("^[0-9a-f]{4}:"; "")) Device [\(.class[2:6])]: Device [\(.vendor[2:]):\(.device[2:])]"' \
-      "$profile" >"$HWLAB_STAGE/lspci"
-  fi
-
-  jq -r '.power_supply // {} | to_entries[] | .key as $supply | .value | to_entries[] | "\($supply)\t\(.key)\t\(.value)"' \
-    "$profile" | hwlab_write_tree "$fake/power_supply"
-
-  jq -r '.lid // [] | .[] | "\(.)\tstate\tstate:      open"' "$profile" | hwlab_write_tree "$fake/acpi_button/lid"
-
-  jq -r '.input // [] | to_entries
-    | map("I: \(.value.id // "Bus=0011 Vendor=0001 Product=0001 Version=0001")\nN: Name=\"\(.value.name)\"\nH: Handlers=event\(.key)\n")
-    | join("\n")' "$profile" >"$fake/input_devices"
-
-  # The device tree as the kernel shows it: strings NUL-terminated, lists NUL-separated.
-  if jq -e '.device_tree' "$profile" >/dev/null; then
-    mkdir -p "$fake/firmware/devicetree/base"
-    jq -j '.device_tree.compatible[] | ., "\u0000"' "$profile" >"$fake/firmware/devicetree/base/compatible"
-    jq -j '.device_tree.model // empty | ., "\u0000"' "$profile" >"$fake/firmware/devicetree/base/model"
-  fi
-  jq -r '.soc0 // {} | to_entries[] | "soc0\t\(.key)\t\(.value)"' "$profile" | hwlab_write_tree "$fake/devices"
-
+  hwlab_stage_hardware "$profile" "$root" "$graft"
   host=$(uname -m)
   arch=$(jq -r '.arch // empty' "$profile")
   if [[ -n $arch && $arch != "$host" ]]; then
@@ -84,6 +180,7 @@ hwlab_stage_create() {
     ln -s ../record "$HWLAB_STAGE/bin/$name"
   done
   hwlab_stub lspci "$HWLAB_STAGE/bin/lspci"
+  hwlab_stub lsmod "$HWLAB_STAGE/bin/lsmod"
 
   # Reflinks make these copies nearly free on btrfs. Files only root can read are left out.
   for path in "${HWLAB_WRITABLE[@]}"; do
@@ -171,7 +268,7 @@ hwlab_result() {
       | ($words[0] // "") as $verb
       | .command as $c
       | ($c | IN("sudo", "omarchy-pkg-present", "omarchy-pkg-missing"))
-        or (($c | IN("pacman", "yay", "paru")) and (.args | test("^-[QT]")))
+        or (($c | IN("pacman", "yay", "paru")) and (.args | test("^-([QT]|S[ilsgp]+( |$))")))
         or ($c == "systemctl" and ($verb | IN("is-active", "is-enabled", "is-failed", "status", "show", "cat", "list-units", "list-unit-files")))
         or ($c == "udevadm" and $verb == "info")
         or ($c == "rfkill" and ($verb | IN("", "list")))

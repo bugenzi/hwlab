@@ -1,6 +1,6 @@
 {
   "title": "Lenovo ThinkPad T14s Gen 6 (Snapdragon, 21N1, LCD)",
-  "source": "DMI from ubuntu/stubble hwids/txt/x1e78100-lenovo-thinkpad-t14s-21n1.txt; device tree from torvalds/linux arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dts. Snapdragon laptops have no ACPI lid: the lid is a gpio-keys switch in the device tree. Power supplies are the names qcom_battmgr registers. PCI lists only the WCN7850 Wi-Fi card the device tree describes (slot assumed); NVMe and root ports are left out. soc0 per the kernel's socinfo (QCOM_ID_X1E80100 = 555). No serials.",
+  "source": "DMI from ubuntu/stubble hwids/txt/x1e78100-lenovo-thinkpad-t14s-21n1.txt; device tree from torvalds/linux arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dts. Snapdragon laptops have no ACPI lid: the lid is a gpio-keys switch in the device tree. Power supplies are the names qcom_battmgr registers. PCI lists only the WCN7850 Wi-Fi card the device tree describes (slot assumed); NVMe and root ports are left out. soc0 per the kernel's socinfo (QCOM_ID_X1E80100 = 555). No serials. CPU and memory filled in by hand: X1E-78-100 (Oryon, implementer 0x51 part 0x001), 32 GB, a common configuration of the model; MemTotal as 96% of it.",
   "arch": "aarch64",
   "dmi": {
     "sys_vendor": "LENOVO",
@@ -54,7 +54,14 @@
   "lid": [],
   "input": [
     {
-      "name": "gpio-keys"
+      "name": "gpio-keys",
+      "sw": "1"
     }
-  ]
+  ],
+  "cpu": {
+    "implementer": "0x51",
+    "part": "0x001",
+    "cpus": 12
+  },
+  "memory_kib": 32212254
 }

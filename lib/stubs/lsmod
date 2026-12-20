@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# lsmod for the profile's modules. The real one also reads /sys/module, which
+# holds this machine's modules, not the profile's.
+
+printf '%-19s %8s  %s\n' Module Size "Used by"
+while read -r name size used _; do
+  printf '%-19s %8s  %s\n' "$name" "$size" "$used"
+done </proc/modules
