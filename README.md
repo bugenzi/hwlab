@@ -2,32 +2,54 @@
 
 Run [Omarchy](https://omarchy.org)'s hardware setup as if it were on a laptop you don't have.
 
-Omarchy configures itself per machine: a Razer gets the NVIDIA drivers and OpenRazer, a T2 MacBook its T2 kernel, a Snapdragon laptop its firmware and kernel parameters. hwlab lets you see what that setup does on 24 laptops without owning any of them. It's useful for checking a change to the hardware setup, or reproducing a bug someone reported from a laptop you've never touched.
+Omarchy configures itself per machine: a Razer gets the NVIDIA drivers and OpenRazer, a T2 MacBook its T2 kernel, a Snapdragon laptop its firmware and kernel parameters. hwlab lets you see what that setup does on 24 laptops without owning any of them: what a change to it does on each one, or the bug someone reported from a laptop you've never touched.
+
+Change a hardware step, then see what the change does on every laptop:
 
 ```
-$ hwlab apply-hardware razer --omarchy ~/omarchy
-steps run:
-  asus-rog.sh
-  framework16.sh
-  razer.sh
-  ...
+$ cd ~/omarchy
+$ hwlab diff quattro
+hwlab: running the Omarchy checkout at /home/you/omarchy
+Comparing quattro (9623d416d)
+     with /home/you/omarchy
+
+== apple-macbook-pro-16-2019-t2  Apple MacBookPro16,1 (16-inch, 2019, T2)
+  REGRESSED
+  its install log: hwlab apply-hardware apple-macbook-pro-16-2019-t2 --omarchy /home/you/omarchy
+  exit 0 -> exit 1 at apple/fix-mbp16-1-gpu-order.sh
+
+== asus-rog-zephyrus-g14-ga403uv  ASUS ROG Zephyrus G14 (2024, GA403UV, Ryzen 9 8945HS, RTX 4060)
+== razer-blade-16-rz09-0510  Razer Blade 16 (2024, RZ09-0510, Core i9-14900HX, RTX 4090)
+  ~ written  /etc/modprobe.d/nvidia.conf
+      @@ -1 +1 @@
+      -options nvidia_drm modeset=1
+      +options nvidia_drm modeset=1 fbdev=1
+
+3 of 24 laptops differ, 1 regressed.
+```
+
+Laptops a change leaves alone aren't shown, and laptops it treats alike are shown once. All 24 laptops, before and after, take about a minute. Or see everything Omarchy sets up on one laptop:
+
+```
+$ hwlab apply-hardware razer
 
 == Razer Blade 16 (2024, RZ09-0510, Core i9-14900HX, RTX 4090)
 exit status: 0
 
 would run:
-  omarchy-pkg-add linux-omarchy-openrazer openrazer-driver
-  groupadd -rf openrazer
-  usermod -aG openrazer you
-  ...
-  omarchy-pkg-add linux-omarchy-nvidia-open nvidia-utils libva-nvidia-driver nvidia-container-toolkit
-  omarchy-pkg-add sof-firmware
+  razer.sh               omarchy-pkg-add linux-omarchy-openrazer openrazer-driver
+  razer.sh               groupadd -rf openrazer
+  razer.sh               usermod -aG openrazer $USER
+  network.sh             systemctl disable iwd.service systemd-networkd.service ...
+  network.sh             systemctl mask systemd-networkd-wait-online.service
+  bluetooth.sh           systemctl enable bluetooth.service
+  nvidia.sh              omarchy-pkg-add linux-omarchy-nvidia-open nvidia-utils libva-nvidia-driver nvidia-container-toolkit
+  intel/sof-firmware.sh  omarchy-pkg-add sof-firmware
 
 would change:
   written  /etc/mkinitcpio.conf.d/nvidia.conf
   written  /etc/modprobe.d/iwlwifi-disable-eht.conf
   written  /etc/modprobe.d/nvidia.conf
-  written  /var/log/omarchy-install.log
 ```
 
 ## How it works
@@ -47,22 +69,33 @@ ln -s "$PWD/hwlab/bin/hwlab" ~/.local/bin/hwlab
 
 ## Use
 
+Run these from an Omarchy checkout and they run it; elsewhere they run the installed `/usr/share/omarchy`. `--omarchy DIR` names a tree explicitly.
+
 ```sh
+hwlab diff quattro                          # your branch against quattro, on every laptop
+hwlab diff HEAD                             # just your uncommitted changes
+hwlab diff /usr/share/omarchy               # the checkout against the installed Omarchy
+hwlab diff quattro razer z13                # just these laptops
+
+hwlab apply-hardware z13                    # everything the setup does on one laptop
+hwlab check                                 # every laptop's setup passes; exits 1 if any fails
+
 hwlab ls                                    # the laptops
 hwlab inspect slim-7x                       # one laptop; any unique part of its name works
-hwlab apply-hardware z13 --omarchy ~/omarchy
-hwlab check --omarchy ~/omarchy             # every laptop side by side; exits 1 if any fails
 hwlab run razer                             # a shell on that laptop
 hwlab run arm --report -- some-script       # what a script would run and change there
 hwlab capture my-laptop                     # this machine as a profile
 ```
 
-`--omarchy` points at an Omarchy checkout; the default is the installed `/usr/share/omarchy`.
+`diff` takes the tree before the change as a git ref of the checkout, or a directory, and the checkout as it is now, uncommitted changes included, as the tree after. For each laptop whose result differs it shows the commands added and removed, each after the step that runs it, the files written or no longer written, and a diff of each file's contents. It exits 1 when a laptop whose setup passed before fails after, and 0 otherwise. Both trees run on the same machine, so whatever hwlab doesn't emulate is the same on both sides and doesn't show up as a difference.
+
+Reports leave out calls that only ask about the machine (`systemctl is-active`, `pacman -Q`, `omarchy-pkg-present`); `--json` keeps them, marked `"query": true`.
 
 For example, on a machine with no PCI bus `lspci` fails, and before omacom/omarchy#19603 was fixed that stopped the setup:
 
 ```
 $ hwlab apply-hardware arm-board-no-pci --omarchy <omarchy before 87ad67b>
+...
 end of the install log:
   [..] Starting: .../install/hardware/fix-bcm43xx.sh
   pcilib: Cannot open /proc/bus/pci
@@ -72,9 +105,40 @@ end of the install log:
 
 ## In CI and for agents
 
-`hwlab check` runs every laptop in parallel, about 25 seconds for all of them, and exits 1 if any laptop's setup fails. `apply-hardware --json` and `check --json` give each laptop's result as JSON: its exit status, the setup steps, the step that failed, the commands it would have run and the files it would have changed. Paths into the Omarchy tree read as `$OMARCHY_PATH`, so results from different machines compare.
+`diff --json`, `check --json` and `apply-hardware --json` give results as JSON: each laptop's exit status, the setup steps, the step that failed, the commands it would have run with the step that ran each, and the files it would have changed with their contents (text files up to 64 KiB). Paths into the Omarchy tree, the install user and the kernel release read as `$OMARCHY_PATH`, `$USER` and `$KERNEL`, so results from different machines compare.
 
-`.github/workflows/test.yml` runs the tests, then checks every laptop against Omarchy's `quattro` branch on each push and once a day. GitHub's Ubuntu runners need `kernel.apparmor_restrict_unprivileged_userns=0` for the sandbox; the workflow sets it.
+To check every pull request to Omarchy, add a workflow like this to it:
+
+```yaml
+name: hardware
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  hwlab:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v5
+        with:
+          repository: bugenzi/hwlab
+          path: .hwlab
+      # Ubuntu's AppArmor blocks unprivileged user namespaces, which the sandbox is made of.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: What this pull request does on each laptop
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          status=0
+          .hwlab/bin/hwlab diff "$BASE" --omarchy . >hwlab.txt || status=$?
+          cat hwlab.txt
+          { echo '```'; cat hwlab.txt; echo '```'; } >>"$GITHUB_STEP_SUMMARY"
+          exit $status
+```
+
+The job shows what the pull request changes on each laptop, and fails when it breaks one. hwlab's own `.github/workflows/test.yml` runs its tests, then checks every laptop against Omarchy's `quattro` branch on each push and once a day.
 
 `skills/hwlab/SKILL.md` tells an AI agent when and how to use hwlab. Copy it to `~/.claude/skills/hwlab/` for Claude Code.
 

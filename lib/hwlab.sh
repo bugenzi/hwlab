@@ -53,7 +53,20 @@ hwlab_title() {
 
 hwlab_omarchy() {
   local dir
+  [[ -n $1 ]] || hwlab_die "--omarchy needs an Omarchy tree"
   dir=$(realpath -- "$1")
   [[ -x $dir/bin/omarchy-hw-match ]] || hwlab_die "$dir isn't an Omarchy tree (no bin/omarchy-hw-match)"
   echo "$dir"
+}
+
+# The Omarchy tree to run when none is named: the checkout the user is in, else the installed one.
+hwlab_default_omarchy() {
+  local top
+  top=$(git rev-parse --show-toplevel 2>/dev/null) || top=""
+  if [[ -n $top && -x $top/bin/omarchy-hw-match ]]; then
+    echo "hwlab: running the Omarchy checkout at $top" >&2
+    echo "$top"
+  else
+    echo /usr/share/omarchy
+  fi
 }
